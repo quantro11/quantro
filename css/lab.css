@@ -290,6 +290,30 @@ nav.sc {
   border-bottom: 1px solid var(--hairline);
   margin-bottom: 24px;
 }
+
+.lab-method-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 14px 16px;
+  margin: 0 0 18px;
+  border: 1px solid rgba(0, 200, 240, .16);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(0, 200, 240, .055), rgba(255, 255, 255, .025));
+  font-family: var(--fm);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+.lab-method-title { color: var(--text); font-weight: 600; margin-right: 5px; }
+.lab-method { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.lab-method i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; background: var(--muted); }
+.lab-method.live i { background: #27d17f; box-shadow: 0 0 8px rgba(39, 209, 127, .6); }
+.lab-method.sim i { background: var(--cyan); }
+.lab-method.model i { background: #d1925c; }
+.lab-method-link { margin-left: auto; color: var(--cyan); text-decoration: none; }
+.lab-method-link:hover { text-decoration: underline; }
+@media (max-width: 620px) { .lab-method-link { width: 100%; margin-left: 0; padding-top: 3px; } }
 .tools-intro h2 {
   font-family: var(--fd);
   font-size: clamp(30px, 4vw, 46px);
