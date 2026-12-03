@@ -121,7 +121,7 @@ Python SDK (`python/quantro/`) kurulumu ve testleri:
 
 ```bash
 pip install git+https://github.com/quantro11/quantro.git
-PYTHONPATH=python pytest python/tests/ -v   # 20 Python SDK birim testi
+npm run test:python                         # 20 Python SDK ve bilimsel invariant testi
 quantro --help
 ```
 

@@ -1,6 +1,6 @@
-name: İlklerimiz Kanıt Doğrulama
+name: Ürün Kanıt Doğrulama
 
-# "Türkiye'de ilklerimiz" iddialarının kanıtlarını otomatik doğrular.
+# Ürün özellikleri ve kanıt kayıtlarını otomatik doğrular.
 # ANU çökerse / npm kaydı kaybolursa / bir dil eksik kalırsa iddia
 # düşer ve site kendi reklamını kendi denetler.
 on:

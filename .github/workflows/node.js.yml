@@ -70,9 +70,7 @@ jobs:
       - name: Ruff statik kontrol (Python SDK)
         run: ruff check --select E9,F821,F811,F401,F841,B python/ setup.py
       - name: Python SDK birim testleri
-        env:
-          PYTHONPATH: python
-        run: pytest python/tests/ -v
+        run: npm run test:python
       - name: Paket kurulum ve CLI duman testi
         run: pip install --no-deps -e . && quantro --help >/dev/null
 
