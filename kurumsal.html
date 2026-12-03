@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr" data-i18n-lang>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quantro kurumsal demo: kuantum ve astrofizik eğitimini etkileşimli laboratuvara dönüştüren açık kaynak platform.">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Quantro · Kurumsal Demo ve Kullanım Alanları</title>
+  <style>
+    .corp-wrap{max-width:1050px;margin:0 auto;padding:72px 24px 96px}
+    .corp-kicker{font:500 12px/1.4 var(--fm,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+    .corp-hero h1{max-width:820px;font-size:clamp(38px,7vw,78px);line-height:.98;margin:16px 0 22px}
+    .corp-lead{max-width:760px;font-size:19px;line-height:1.65;color:rgba(255,255,255,.72)}
+    .corp-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 56px}
+    .corp-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid rgba(0,200,240,.35);border-radius:8px;color:#fff;text-decoration:none;background:rgba(0,200,240,.08)}
+    .corp-btn.primary{background:var(--cyan);color:#061017;border-color:var(--cyan);font-weight:700}
+    .corp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 64px}
+    .corp-card{padding:20px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:rgba(255,255,255,.035)}
+    .corp-card h2,.corp-card h3{margin:0 0 10px;font-size:18px}
+    .corp-card p,.corp-card li{color:rgba(255,255,255,.68);line-height:1.55}
+    .corp-card ul{padding-left:20px;margin-bottom:0}
+    .corp-section{margin-top:58px}.corp-section>h2{font-size:30px;margin-bottom:10px}.corp-section>p{max-width:760px;color:rgba(255,255,255,.7);line-height:1.65}
+    .corp-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;counter-reset:module}
+    .corp-module{counter-increment:module;padding:15px 16px 15px 48px;border:1px solid rgba(255,255,255,.09);border-radius:8px;position:relative;color:rgba(255,255,255,.78);line-height:1.45}
+    .corp-module:before{content:counter(module,decimal-leading-zero);position:absolute;left:16px;top:15px;color:var(--cyan);font:600 12px var(--fm,monospace)}
+    .corp-module strong{display:block;color:#fff;margin-bottom:4px}
+    .corp-quote{border-left:3px solid var(--cyan);padding:18px 22px;margin:26px 0;background:rgba(0,200,240,.055);font-size:18px;line-height:1.6}
+    .corp-note{font-size:13px;color:rgba(255,255,255,.52);line-height:1.6}
+  </style>
+</head>
+<body>
+  <nav id="nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Quantro ana sayfa"><span class="nav-mark" aria-hidden="true">Q</span><span class="nav-word">Quantro</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li><li><a href="quantro-lab.html">Lab</a></li><li><a href="docs.html">Docs</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li>
+    </ul>
+    <div class="tubelight"><a href="iletisim.html" class="nav-cta">İletişim</a></div>
+  </div></nav>
+  <main id="main-content" class="corp-wrap">
+    <section class="corp-hero">
+      <div class="corp-kicker">Quantro · Kurumsal demo dosyası</div>
+      <h1>Kuantum bilimini tarayıcıda deneyime dönüştürün.</h1>
+      <p class="corp-lead">Quantro; kuantum mekaniği, kuantum bilişim ve astrofizik konularını etkileşimli laboratuvar araçlarıyla sunan, açık kaynaklı ve genişletilebilir bir eğitim/AR-GE platformudur.</p>
+      <div class="corp-actions"><a class="corp-btn primary" href="quantro-lab.html">Canlı Lab’ı Aç</a><a class="corp-btn" href="docs.html">Teknik Docs</a><a class="corp-btn" href="iletisim.html">Pilot Görüşmesi</a></div>
+    </section>
+
+    <section class="corp-grid" aria-label="Quantro değerleri">
+      <article class="corp-card"><h2>Vizyon</h2><p>Soyut kuantum ve kozmoloji kavramlarını gözlemlenebilir, denenebilir ve paylaşılabilir hale getirmek.</p></article>
+      <article class="corp-card"><h2>Değer</h2><p>Tek bir sitede eğitim, canlı veri, simülasyon ve geliştirici araçlarını bir araya getirmek.</p></article>
+      <article class="corp-card"><h2>Model</h2><p>Açık kaynak MIT lisansı, statik web mimarisi, serverless API ve Python/JavaScript SDK erişimi.</p></article>
+    </section>
+
+    <section class="corp-section"><h2>13 interaktif modül</h2><p>Her modül farklı bir bilimsel kavramı görselleştirir. Satış demosunda önce müşterinin ilgi alanına göre modül seçilir; ardından deney yapılır ve sonuç gerçek dünya kullanımına bağlanır.</p>
+      <div class="corp-modules">
+        <div class="corp-module"><strong>ANU Kuantum Rastgelelik</strong>Fiziksel kuantum kaynağından gelen rastgeleliği ve istatistiksel testi gösterir.</div>
+        <div class="corp-module"><strong>Kübit Devre Simülatörü</strong>H, X, Z ve CNOT kapılarıyla kübit durumlarını ve Bell durumunu deneyimler.</div>
+        <div class="corp-module"><strong>Evren Yaşı ve Genişleme</strong>Friedmann denklemi ve kozmolojik parametrelerle evren modelini inceler.</div>
+        <div class="corp-module"><strong>BB84 Anahtar Dağıtımı</strong>Dinleme girişiminin hata oranıyla fark edilebildiği kuantum kriptografi protokolünü simüle eder.</div>
+        <div class="corp-module"><strong>Belirsizlik İlkesi</strong>Konum ve momentum ölçümlerindeki temel fiziksel sınırı açıklar.</div>
+        <div class="corp-module"><strong>Kara Delik Termodinamiği</strong>Kütle, yarıçap, sıcaklık ve entropi ilişkilerini hesaplatır.</div>
+        <div class="corp-module"><strong>Doppler ve Kızıla Kayma</strong>Hareket ve kozmik uzaklaşmanın ışık frekansına etkisini gösterir.</div>
+        <div class="corp-module"><strong>Kuantum Işınlanma</strong>Maddeyi değil, dolaşıklıkla kuantum durumunun aktarımını anlatır.</div>
+        <div class="corp-module"><strong>Bloch Küresi</strong>Tek kübitin durumunu üç boyutlu geometrik olarak görselleştirir.</div>
+        <div class="corp-module"><strong>Schrödinger’in Kedisi</strong>Süperpozisyon ve dekoherens kavramlarını düşünce deneyiyle açıklar.</div>
+        <div class="corp-module"><strong>Kuantum Tünelleme</strong>Füzyon, STM ve flash bellek bağlantılarıyla bariyer geçişini gösterir.</div>
+        <div class="corp-module"><strong>Çift Yarık Girişimi</strong>Tek tek parçacıklardan zamanla girişim deseninin nasıl oluştuğunu gösterir.</div>
+        <div class="corp-module"><strong>Kuantum Yürüyüşü</strong>Olasılık genliklerinin klasik yürüyüşten farklı yayılımını simüle eder.</div>
+      </div>
+    </section>
+
+    <section class="corp-section"><h2>Kuruma sağladığı değer</h2><div class="corp-grid">
+      <article class="corp-card"><h3>Üniversiteler</h3><p>Sınıfta veya uzaktan eğitimde sanal kuantum laboratuvarı; öğrenciye deney, öğretmene anlatım aracı.</p></article>
+      <article class="corp-card"><h3>AR-GE ekipleri</h3><p>Yeni fikirleri hızlı prototipleme, kavram doğrulama ve teknik sunumlarda görsel anlatım.</p></article>
+      <article class="corp-card"><h3>Teknoloji şirketleri</h3><p>Çalışan farkındalığı, kuantum güvenliği eğitimi ve gelecekteki ürün fikirleri için ortak keşif alanı.</p></article>
+    </div></section>
+
+    <section class="corp-section"><h2>Dürüst teknik çerçeve</h2><div class="corp-quote">Quantro, ANU’nun kuantum rastgelelik servisini kullanır ve kuantum devrelerini yazılımsal olarak simüle eder. Bu, tek başına gerçek bir kuantum bilgisayara/QPU’ya bağlanıldığı anlamına gelmez. Platformun gücü; gerçek kuantum kaynak verisini, simülasyonu ve eğitimi aynı deneyim içinde birleştirmesidir.</div><p class="corp-note">Bu açıklama, satış görüşmesinde teknik güvenilirliği korumak için özellikle eklenmiştir. “Türkiye’nin ilk” gibi karşılaştırmalı iddialar yalnızca bağımsız kanıtla birlikte kullanılmalıdır.</p></section>
+  </main>
+  <footer><div class="footer-inner"><a href="index.html" class="footer-logo">Q<span>U</span>ANTRO</a><span class="footer-copy">© <span id="fyear">2026</span> Quantro · R&amp;D Center</span></div></footer>
+</body>
+</html>
