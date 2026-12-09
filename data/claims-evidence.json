@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-08T16:54:30.297Z",
+  "uretim": "2026-12-09T19:07:37.417Z",
   "surum": 1,
   "ozet": {
     "iddia": 3,
@@ -57,19 +57,15 @@
           "etiket": "Bağımsız arşiv (web.archive.org) — üçüncü taraf zaman damgası",
           "url": "https://web.archive.org",
           "makineDogrulama": "wayback",
-          "durum": "dogrulandi",
-          "sonuc": {
-            "dogrulukDogru": true,
-            "deger": "Arsiv kaydi 2026-09-26 - sayfa acik, icerik dogrulandi",
-            "kanit": "Bagimsiz arsiv (web.archive.org), sitenin 2026-09-26 tarihinde yayinda oldugunu ve icerigin o tarihten beri erisilebilir oldugunu dogruluyor.",
-            "url": "https://web.archive.org/web/20260926093349/https://quantro-1.vercel.app/"
-          }
+          "durum": "bilinmiyor",
+          "sonuc": null,
+          "hata": "arsiv HTTP 429"
         }
       ],
       "ozet": {
         "toplam": 4,
-        "dogrulanan": 4,
-        "bilinmiyor": 0,
+        "dogrulanan": 3,
+        "bilinmiyor": 1,
         "yanlis": 0,
         "durum": "dogrulandi"
       }
