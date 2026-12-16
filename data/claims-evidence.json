@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-16T01:23:08.145Z",
+  "uretim": "2026-12-16T16:08:03.808Z",
   "surum": 1,
   "ozet": {
     "iddia": 3,
@@ -59,7 +59,7 @@
           "makineDogrulama": "wayback",
           "durum": "bilinmiyor",
           "sonuc": null,
-          "hata": "fetch failed"
+          "hata": "arsiv HTTP 429"
         }
       ],
       "ozet": {
