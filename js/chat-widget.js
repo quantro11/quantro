@@ -7,15 +7,19 @@
 
   const CSS = `
 #qtr-chat{position:fixed;right:20px;bottom:20px;z-index:9998;font-family:var(--fb,sans-serif)}
-#qtr-chat .qtr-btn{width:48px;height:48px;border-radius:2px;border:1px solid rgba(212,168,83,.45);
-background:rgba(18,20,24,.95);color:var(--cyan,#d4a853);
-cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.55);
-transition:background .2s ease,color .2s ease,transform .18s ease}
-#qtr-chat .qtr-btn:hover{transform:translateY(-1px);background:var(--cyan,#d4a853);color:var(--void,#0b0c0e)}
+#qtr-chat .qtr-btn{width:50px;height:50px;border-radius:9999px;border:1px solid rgba(255,226,196,.38);
+background:linear-gradient(180deg,#e3aa77 0%,#bd7b43 100%);color:#0b0a09;
+cursor:pointer;display:flex;align-items:center;justify-content:center;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 6px 20px rgba(0,0,0,.55),0 10px 26px rgba(189,123,67,.25);
+transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s ease,box-shadow .18s ease}
+#qtr-chat .qtr-btn:hover{transform:translateY(-2px);filter:brightness(1.07);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(0,0,0,.62),0 12px 30px rgba(209,146,92,.35)}
+#qtr-chat .qtr-btn:active{transform:translateY(0) scale(.96)}
 #qtr-chat .qtr-btn svg{width:22px;height:22px;fill:currentColor}
-#qtr-chat .qtr-win{position:absolute;right:0;bottom:60px;width:350px;max-width:calc(100vw - 32px);
-height:460px;max-height:calc(100vh - 110px);background:rgba(11,12,14,.98);border:1px solid rgba(212,168,83,.34);
-border-top:2px solid var(--cyan,#d4a853);border-radius:2px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+#qtr-chat .qtr-win{position:absolute;right:0;bottom:62px;width:356px;max-width:calc(100vw - 32px);
+height:466px;max-height:calc(100vh - 110px);background:rgba(14,15,19,.98);border:1px solid rgba(255,255,255,.12);
+border-radius:18px;display:none;flex-direction:column;overflow:hidden;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 56px rgba(0,0,0,.78)}
 #qtr-chat.open .qtr-win{display:flex}
 #qtr-chat .qtr-head{padding:14px 16px;border-bottom:1px solid rgba(236,231,221,.11);display:flex;
 align-items:center;justify-content:space-between;background:rgba(18,20,24,.9)}
@@ -27,16 +31,17 @@ align-items:center;justify-content:space-between;background:rgba(18,20,24,.9)}
 #qtr-chat .qtr-bot{align-self:flex-start;background:rgba(25,28,34,.9);border:1px solid rgba(236,231,221,.11);color:var(--text,#ece7dd)}
 #qtr-chat .qtr-me{align-self:flex-end;background:rgba(212,168,83,.14);border:1px solid rgba(212,168,83,.36);color:var(--text,#ece7dd)}
 #qtr-chat form{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(236,231,221,.11)}
-#qtr-chat input{flex:1;padding:10px 12px;border-radius:2px;border:1px solid rgba(236,231,221,.14);
-background:rgba(18,20,24,.9);color:var(--text,#ece7dd);font-size:13.5px;font-family:inherit}
-#qtr-chat input:focus{outline:none;border-color:var(--cyan,#d4a853)}
-#qtr-chat button.send{padding:0 14px;border-radius:2px;border:1px solid rgba(212,168,83,.4);
-background:var(--cyan,#d4a853);color:var(--void,#0b0c0e);cursor:pointer;font-size:13px;font-weight:600}
+#qtr-chat input{flex:1;padding:10px 15px;border-radius:9999px;border:1px solid rgba(255,255,255,.13);
+background:rgba(18,20,24,.95);color:var(--text,#ece7dd);font-size:13.5px;font-family:inherit}
+#qtr-chat input:focus{outline:none;border-color:var(--cyan,#d1925c)}
+#qtr-chat button.send{padding:0 16px;border-radius:9999px;border:1px solid rgba(255,226,196,.38);
+background:linear-gradient(180deg,#e3aa77 0%,#bd7b43 100%);color:#0b0a09;cursor:pointer;font-size:14px;font-weight:600;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.35)}
 #qtr-chat button.send:disabled{opacity:.45;cursor:default}
 #qtr-chat .qtr-note{padding:6px 12px 0;font-size:10.5px;color:var(--muted,#9e988c);text-align:center}
-#qtr-chat .qtr-think{font-style:italic;color:var(--cyan,#d4a853);font-size:12.5px}
-#qtr-chat .qtr-again{margin-top:6px;padding:5px 10px;border-radius:2px;border:1px solid rgba(212,168,83,.4);
-background:rgba(212,168,83,.12);color:var(--cyan,#d4a853);cursor:pointer;font-size:12px}
+#qtr-chat .qtr-think{font-style:italic;color:var(--cyan,#d1925c);font-size:12.5px}
+#qtr-chat .qtr-again{margin-top:6px;padding:6px 14px;border-radius:9999px;border:1px solid rgba(209,146,92,.45);
+background:rgba(209,146,92,.12);color:#e2a976;cursor:pointer;font-size:12px}
 #qtr-chat .qtr-again:hover{background:rgba(212,168,83,.22)}
 @media (max-width:480px){#qtr-chat .qtr-win{width:calc(100vw - 24px);height:min(70vh,520px)}}`;
 

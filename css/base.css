@@ -432,3 +432,122 @@ body {
 .no-entropy body {
   background: var(--void);
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   QUANTRO — PREMIUM ROUNDED BUTTON SYSTEM (TÜM SİTE GENELİ)
+   Köşeli 2px butonlardan zamansız, derin, yuvarlak kapsül (pill)
+   tasarımına geçiş: üst speküler ışık + anodize derinlik + dokunsal tepki.
+   ═══════════════════════════════════════════════════════════════════ */
+.btn,
+.btn-p,
+.btn-g,
+.btn-r,
+.nb,
+.nav-cta,
+.qc-btn,
+.qtr-copy-btn,
+.qtr-cmdk-btn,
+.qtr-tab-btn,
+.qtr-lang-btn,
+.qlab-xp,
+.gate-btn,
+button[type="submit"],
+a.btn {
+  border-radius: 9999px !important;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease !important;
+}
+
+.btn,
+.btn-g,
+.nb,
+.qc-btn.qc-reject,
+.qtr-copy-btn,
+.qtr-cmdk-btn,
+.qlab-xp,
+.gate-btn {
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 6px 16px rgba(0, 0, 0, 0.22) !important;
+  color: #f2ede4 !important;
+}
+
+.btn:hover,
+.btn-g:hover,
+.nb:hover,
+.qc-btn.qc-reject:hover,
+.qtr-copy-btn:hover,
+.qtr-cmdk-btn:hover,
+.qlab-xp:hover,
+.gate-btn:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(209, 146, 92, 0.55) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.045) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    0 10px 24px rgba(0, 0, 0, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.btn-p,
+.nav-cta,
+.qc-btn.qc-accept,
+button[type="submit"].btn-p {
+  border: 1px solid rgba(255, 226, 196, 0.4) !important;
+  background: linear-gradient(180deg, #e3aa77 0%, #bd7b43 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.48),
+    0 8px 22px rgba(189, 123, 67, 0.24) !important;
+  color: #0b0a09 !important;
+  font-weight: 600 !important;
+}
+
+.btn-p:hover,
+.nav-cta:hover,
+.qc-btn.qc-accept:hover,
+button[type="submit"].btn-p:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.07);
+  border-color: rgba(255, 236, 214, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 14px rgba(0, 0, 0, 0.52),
+    0 12px 28px rgba(209, 146, 92, 0.32) !important;
+  color: #0b0a09 !important;
+}
+
+.btn-r {
+  border: 1px solid rgba(209, 104, 104, 0.32) !important;
+  background: linear-gradient(180deg, rgba(209, 104, 104, 0.15) 0%, rgba(209, 104, 104, 0.06) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 200, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  color: #f0b0b0 !important;
+}
+
+.btn-r:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(209, 104, 104, 0.55) !important;
+  color: #ffd8d8 !important;
+}
+
+.btn:active,
+.btn-p:active,
+.btn-g:active,
+.btn-r:active,
+.nb:active,
+.nav-cta:active,
+.qc-btn:active,
+.qtr-copy-btn:active,
+.gate-btn:active {
+  transform: translateY(0) scale(0.975) !important;
+}

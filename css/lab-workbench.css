@@ -47,8 +47,8 @@
   justify-content: center;
   gap: 7px;
   min-height: 36px;
-  padding: 0 14px;
-  border-radius: 8px !important;
+  padding: 0 16px;
+  border-radius: 9999px !important;
   border: 1px solid rgba(255, 255, 255, 0.11) !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.068) 0%, rgba(255, 255, 255, 0.022) 100%) !important;
   box-shadow:
@@ -210,12 +210,12 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 8px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: linear-gradient(180deg, #14161d 0%, #0d0f14 100%);
+  padding: 6px 8px 6px 7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #161820 0%, #0d0f14 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 8px 24px rgba(0, 0, 0, 0.35);
   flex-wrap: wrap;
 }
@@ -225,7 +225,7 @@
   padding: 3px;
   background: #090a0e;
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 8px;
+  border-radius: 9999px;
 }
 
 .qlab-sdk-tab {
@@ -235,8 +235,8 @@
   font-family: var(--fb, "Inter", sans-serif);
   font-size: 11.5px;
   font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
@@ -403,16 +403,16 @@
 }
 
 .qdock-cat {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--ql-muted);
   font-family: var(--fb, "Inter", sans-serif);
   font-size: 11px;
   font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 7px;
+  padding: 5px 12px;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.16s ease;
 }
 
 .qdock-cat:hover {
@@ -695,25 +695,25 @@
 .qwb-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: 4px;
   margin-top: 14px;
   padding: 4px;
   background: #0a0b0f;
   border: 1px solid var(--ql-line);
-  border-radius: 10px;
+  border-radius: 9999px;
 }
 
 .qwb-tab {
   font-family: var(--fb, "Inter", sans-serif);
   font-size: 12px;
   font-weight: 500;
-  padding: 8px 13px;
+  padding: 8px 15px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 9999px;
   color: var(--ql-muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.16s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
