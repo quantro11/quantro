@@ -92,6 +92,9 @@ async function tog(n) {
   if (n === 11) tunStart();
   if (n === 12) dsStart();
   if (n === 13) qwStart();
+  if (window.QWorkbench && typeof window.QWorkbench.mount === "function") {
+    window.QWorkbench.mount(n);
+  }
   QLab.bindExports();
 }
 /* ══ HERO THREE.JS ══ */

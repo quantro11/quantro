@@ -83,6 +83,7 @@ window.__qc={};
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/lab-workbench.css">
 </head>
 <body>
 <a href="#hero" class="skip-link" data-i18n="skip">İçeriğe Geç</a>
@@ -131,6 +132,24 @@ window.__qc={};
     <span class="lab-method sim"><i aria-hidden="true"></i>Yazılım simülasyonu</span>
     <span class="lab-method model"><i aria-hidden="true"></i>Eğitim modeli</span>
     <a href="docs.html#methodology" class="lab-method-link">Yöntemi incele →</a>
+  </div>
+  <div class="qwb-lab-overview" id="lab-depth-overview" role="region" aria-label="Derin Araştırma Çalışma İstasyonu">
+    <div class="qwb-ov-item">
+      <strong>⏱ 30+ Dk / Modül Müfredatı</strong>
+      <span>Her modül artık 2 tıklamalık demo değil; 5 aşamalı doğrulanabilir deney protokolü ve canlı oturum sayacı içerir.</span>
+    </div>
+    <div class="qwb-ov-item">
+      <strong>📈 Sayısal Parametre Tarayıcı</strong>
+      <span>Faz diyagramları, Ramsauer rezonansları, Kerr ISCO ve CHSH eşiklerini 250 noktaya kadar tarayıp CSV dışa aktarın.</span>
+    </div>
+    <div class="qwb-ov-item">
+      <strong>∑ Teori &amp; Fizik Hesaplayıcı</strong>
+      <span>Hamiltonyenler, sınır durumları ve kaydırıcı ötesi uç rejimler için özel sayısal hesaplayıcılar.</span>
+    </div>
+    <div class="qwb-ov-item">
+      <strong>📓 Deney Defteri &amp; Python SDK</strong>
+      <span>Ölçümleri anlık kaydedin, kıyaslayın, canlı Python kodu kopyalayın ve tam Markdown (.md) araştırma raporu indirin.</span>
+    </div>
   </div>
 
   <!-- T1: QRNG -->
@@ -663,7 +682,10 @@ window.__qc={};
 <!-- THREE.JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/entropy.js" defer></script>
+<script src="lab/workbench-data.js" defer></script>
+<script src="lab/workbench.js" defer></script>
 <script src="lab-core.js"></script>
+<script src="js/site-narrator.js" defer></script>
 <script>
 /* ══ Çerez Onayı (KVKK 6698) ══ */
 (function(){
