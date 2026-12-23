@@ -244,6 +244,12 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;di
 .qtp-btn.primary{background:#d1925c;border-color:#d1925c;color:#09090b;font-weight:600}
 .qtp-btn.primary:hover{filter:brightness(1.06);color:#09090b}
 .qtp-btn.voice-on{border-color:#d1925c;color:#d1925c}
+.qtp-voice-row{display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
+padding:7px 9px;background:#14151a;border:1px solid rgba(236,231,221,.09);border-radius:2px}
+.qtp-voice-row.show{display:flex}
+.qtp-voice-lbl{font-family:var(--fm,monospace);font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:#a6a095;white-space:nowrap}
+.qtp-voice-sel{flex:1;min-width:0;background:#0e0f12;color:#ece7dd;border:1px solid rgba(236,231,221,.16);
+font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2px}
 @media (max-width:600px){#qtr-tour-dock{left:14px;bottom:14px}#qtr-tour-dock.above-cookie{bottom:104px}}`;
 
   const st = document.createElement("style");
@@ -281,6 +287,10 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;di
       <h4 class="qtp-title" id="qtp-title">—</h4>
       <p class="qtp-desc" id="qtp-desc">—</p>
       <div id="qtp-cta-slot"></div>
+      <div class="qtp-voice-row" id="qtp-voice-row">
+        <span class="qtp-voice-lbl">Anlatıcı</span>
+        <select class="qtp-voice-sel" id="qtp-voice-sel" aria-label="Anlatıcı sesi seç"></select>
+      </div>
       <div class="qtp-dots" id="qtp-dots"></div>
       <div class="qtp-foot">
         <span class="qtp-count" id="qtp-count">1 / 1</span>
@@ -308,13 +318,21 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;di
   const prevBtn = root.querySelector("#qtp-prev");
   const nextBtn = root.querySelector("#qtp-next");
   const voiceBtn = root.querySelector("#qtp-voice");
+  const voiceRow = root.querySelector("#qtp-voice-row");
+  const voiceSel = root.querySelector("#qtp-voice-sel");
   const topBtn = root.querySelector("#qt-top");
   const ringFg = root.querySelector("#qt-ring-fg");
 
+  const VOICE_STORE_KEY = "qtr_narrator_voice_v1";
   let active = false;
   let stepIdx = 0;
   let voiceOn = false;
   let currentTarget = null;
+  let speechQueueTimer = null;
+  let selectedVoiceURI = "";
+  try {
+    selectedVoiceURI = localStorage.getItem(VOICE_STORE_KEY) || "";
+  } catch (e) {}
 
   // Automatically avoid KVKK cookie banner overlap
   function syncCookieOffset() {
@@ -333,7 +351,102 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;di
     return raw.filter((s) => !s.sel || document.querySelector(s.sel));
   }
 
+  function scoreVoice(v, lang) {
+    const name = (v.name || "").toLowerCase();
+    const vl = (v.lang || "").toLowerCase();
+    const want = lang === "en" ? "en" : "tr";
+    if (!vl.startsWith(want)) return -1000;
+    let s = 10;
+    if (/natural|neural|online/.test(name)) s += 120;
+    if (/enhanced|premium|siri|studio/.test(name)) s += 95;
+    if (want === "tr") {
+      if (/\bahmet\b/.test(name)) s += 70; // Microsoft Ahmet Online (Natural) — belgesel tonu
+      if (/\bemel\b/.test(name)) s += 68; // Microsoft Emel Online (Natural) — akıcı stüdyo ses
+      if (/\byelda\b|\bcem\b/.test(name)) s += 55; // Apple macOS/iOS kaliteli Türkçe sesler
+      if (/tolga/.test(name)) s += 15;
+    } else {
+      if (/aria|guy|jenny|andrew|samantha|daniel/.test(name)) s += 60;
+    }
+    if (/google/.test(name)) s -= 45; // Google Translate benzeri robotik sesi en sona it
+    if (/espeak|compact/.test(name)) s -= 80;
+    return s;
+  }
+
+  function getRankedVoices() {
+    if (!window.speechSynthesis) return [];
+    const lang = detectLang();
+    const all = window.speechSynthesis.getVoices() || [];
+    return all
+      .map((v) => ({ v, score: scoreVoice(v, lang) }))
+      .filter((x) => x.score > -500)
+      .sort((a, b) => b.score - a.score)
+      .map((x) => x.v);
+  }
+
+  function formatVoiceLabel(v) {
+    let n = (v.name || "Sistem Sesi")
+      .replace(/Microsoft\s+/i, "")
+      .replace(/\s*-\s*Turkish\s*\(Turkey\)/i, "")
+      .replace(/\s*Online\s*\(Natural\)/i, " · Doğal Stüdyo");
+    return n;
+  }
+
+  function populateVoices() {
+    const list = getRankedVoices();
+    if (!voiceSel) return;
+    if (!list.length) {
+      voiceSel.innerHTML = `<option value="">Tarayıcı Varsayılan Sesi</option>`;
+      return;
+    }
+    voiceSel.innerHTML = list
+      .map((v) => `<option value="${v.voiceURI}">${formatVoiceLabel(v)}</option>`)
+      .join("");
+    const saved = list.find((v) => v.voiceURI === selectedVoiceURI);
+    const chosen = saved || list[0];
+    selectedVoiceURI = chosen.voiceURI;
+    voiceSel.value = selectedVoiceURI;
+  }
+
+  if (window.speechSynthesis) {
+    populateVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+  }
+
+  if (voiceSel) {
+    voiceSel.addEventListener("change", () => {
+      selectedVoiceURI = voiceSel.value;
+      try {
+        localStorage.setItem(VOICE_STORE_KEY, selectedVoiceURI);
+      } catch (e) {}
+      if (voiceOn) {
+        const s = getSteps()[stepIdx];
+        if (s) speak(s.title + ". " + s.text);
+      }
+    });
+  }
+
+  function cleanForSpeech(text) {
+    return String(text || "")
+      .replace(/v(\d+)\.(\d+)/gi, "versiyon $1 nokta $2")
+      .replace(/\bANU\b/g, "A N U")
+      .replace(/\bMIT\b/g, "M I T")
+      .replace(/\bSDK\b/g, "S D K")
+      .replace(/\bAPI\b/g, "A P I")
+      .replace(/\bCSV\b/g, "C S V")
+      .replace(/\bGRID\b/g, "Grid")
+      .replace(/AR-GE/g, "Arge")
+      .replace(/ΛCDM/g, "Lambda C D M")
+      .replace(/pip install quantro/gi, "pip install kuantro")
+      .replace(/npm install quantro-js/gi, "n p m install kuantro j s")
+      .replace(/[·|→←]/g, ", ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function stopSpeech() {
+    clearTimeout(speechQueueTimer);
     if (window.speechSynthesis) {
       try {
         window.speechSynthesis.cancel();
@@ -341,15 +454,39 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;di
     }
   }
 
-  function speak(text) {
+  function speak(rawText) {
     stopSpeech();
     if (!voiceOn || !window.speechSynthesis) return;
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = detectLang() === "en" ? "en-US" : "tr-TR";
-      u.rate = 1.02;
-      window.speechSynthesis.speak(u);
-    } catch (e) {}
+    const cleaned = cleanForSpeech(rawText);
+    const chunks = cleaned
+      .split(/(?<=[.!?])\s+/)
+      .map((c) => c.trim())
+      .filter(Boolean);
+    if (!chunks.length) return;
+
+    const list = getRankedVoices();
+    const voice = list.find((v) => v.voiceURI === selectedVoiceURI) || list[0] || null;
+    const isNeural = voice && /natural|neural|online|enhanced|premium/i.test(voice.name || "");
+
+    let i = 0;
+    function nextChunk() {
+      if (!voiceOn || !active || i >= chunks.length) return;
+      try {
+        const u = new SpeechSynthesisUtterance(chunks[i++]);
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) || (detectLang() === "en" ? "en-US" : "tr-TR");
+        // Doğal belgesel temposu: robotik hızlı okuma yerine sakin, sıcak ton
+        u.rate = isNeural ? 0.98 : 0.94;
+        u.pitch = isNeural ? 1.0 : 0.96;
+        u.onend = () => {
+          if (i < chunks.length && voiceOn && active) {
+            speechQueueTimer = setTimeout(nextChunk, 220);
+          }
+        };
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    nextChunk();
   }
 
   function buildCutoutPath(r) {
@@ -486,7 +623,9 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;di
     voiceOn = !voiceOn;
     voiceBtn.classList.toggle("voice-on", voiceOn);
     voiceBtn.innerHTML = voiceOn ? IC_VOL_ON : IC_VOL_OFF;
+    if (voiceRow) voiceRow.classList.toggle("show", voiceOn);
     if (voiceOn) {
+      populateVoices();
       const s = getSteps()[stepIdx];
       if (s) speak(s.title + ". " + s.text);
     } else {
