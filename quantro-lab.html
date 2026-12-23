@@ -108,11 +108,44 @@ window.__qc={};
   <div class="hud hud-bl"></div><div class="hud hud-br"></div>
   <div class="hero-content">
     <div class="hc">
-      <div class="hero-ey"><span data-i18n="hero.ey">Quantro Lab · Etkileşimli Araçlar · 13 Modül</span></div>
-      <h1 class="hero-h1">KUANTUM<br><span class="o">LAB</span></h1>
+      <div class="qlab-flagship-ribbon">
+        <span class="qlab-live-dot" aria-hidden="true"></span>
+        <span>🇹🇷 TÜRKİYE'NİN İLK HALKA AÇIK KUANTUM PAKETİ · MIT AÇIK KAYNAK · v1.8</span>
+      </div>
+      <div class="hero-ey"><span data-i18n="hero.ey">Quantro Lab · Hesapsal Kuantum Kokpiti · 13 Derin Modül</span></div>
+      <h1 class="hero-h1">QUANTRO<br><span class="o">KUANTUM LAB</span></h1>
       <div class="hero-row">
-        <p class="hero-desc" data-i18n="hero.desc">Kuantum mekaniğini ve astrofiziki bizzat deneyimleyin. İlk Türkçe, açık kaynak (MIT) kuantum + astrofizik araç seti.</p>
-        <div class="hero-badge" data-i18n="hero.badge">🇹🇷 Açık Kaynak (MIT) · 13 Araç · 8 Dil</div>
+        <p class="hero-desc" data-i18n="hero.desc">Kuantum mekaniğini, kriptografiyi ve astrofiziği tarayıcıda gerçek vakum verileriyle deneyimleyin. Türkiye'nin ilk halka açık, açık kaynak (MIT) kuantum yazılım paketi ve etkileşimli araştırma laboratuvarı.</p>
+        <div class="qlab-sdk-bar" id="qlab-sdk-bar">
+          <div class="qlab-sdk-tabs">
+            <button type="button" class="qlab-sdk-tab active" data-sdk-tab="pip">Python</button>
+            <button type="button" class="qlab-sdk-tab" data-sdk-tab="npm">Node / JS</button>
+          </div>
+          <code id="qlab-sdk-cmd">pip install quantro</code>
+          <button type="button" class="qlab-sdk-copy" id="qlab-sdk-copy">Kopyala</button>
+        </div>
+      </div>
+      <div class="qlab-hud-grid" aria-label="Laboratuvar Canlı Özeti">
+        <div class="qlab-hud-card">
+          <span class="qlab-hud-k">Derin Modüller</span>
+          <strong class="qlab-hud-v">13 Enstrüman</strong>
+          <small>4 Fizik Disiplini</small>
+        </div>
+        <div class="qlab-hud-card">
+          <span class="qlab-hud-k">Görev İlerlemesi</span>
+          <strong class="qlab-hud-v" id="qlab-hud-missions">0 / 65</strong>
+          <small>Otomatik Doğrulamalı</small>
+        </div>
+        <div class="qlab-hud-card">
+          <span class="qlab-hud-k">Sayısal Tarama</span>
+          <strong class="qlab-hud-v">26 Faz Eğrisi</strong>
+          <small>CSV &amp; Markdown Rapor</small>
+        </div>
+        <div class="qlab-hud-card">
+          <span class="qlab-hud-k">Aktif Lab Süresi</span>
+          <strong class="qlab-hud-v" id="qlab-hud-time">0 dk</strong>
+          <small>ANU Vakum · MIT</small>
+        </div>
       </div>
     </div>
   </div>
@@ -123,8 +156,8 @@ window.__qc={};
 <div class="tools">
 <div class="tw">
   <div class="tools-intro">
-    <h2 data-i18n="intro.h2">13 Özgün<br>Araç</h2>
-    <span class="tools-count" data-i18n="intro.count">Açık Kaynak (MIT) Kuantum + Astrofizik Araç Seti · Quantro ARGE · 2025</span>
+    <h2 data-i18n="intro.h2">13 Derin Kuantum Aracı</h2>
+    <span class="tools-count" data-i18n="intro.count">Türkiye'nin İlk Halka Açık (MIT) Kuantum + Astrofizik Paketi · Quantro ARGE</span>
   </div>
   <div class="lab-method-strip" role="note" aria-label="Deney türleri">
     <span class="lab-method-title">Deney türleri</span>
@@ -685,6 +718,7 @@ window.__qc={};
 <script src="lab/workbench-data.js" defer></script>
 <script src="lab/workbench.js" defer></script>
 <script src="lab-core.js"></script>
+<script src="lab/cockpit.js" defer></script>
 <script src="js/site-narrator.js" defer></script>
 <script>
 /* ══ Çerez Onayı (KVKK 6698) ══ */
