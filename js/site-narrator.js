@@ -1,17 +1,21 @@
 /* ═══════════════════════════════════════════════════════════════════
-   QUANTRO — SİTE TURU & ETKİLEŞİMLİ TANITICI
-   Advin Ajans (Driver.js) esintili sinematik tasarım:
-     · Tam ekran animasyonlu SVG spotlight maskesi (hedef öğe net, geri kalanı karartılmış)
-     · Hedef öğenin hemen yanında ok uçlu, cam efektli yüzen anlatım kartı (popover)
-     · Sol altta minimalist "Site Turu" kapsülü + dairesel kaydırma halkası (↑)
-     · İlk ziyarette zarif gecikmeli karşılama kartı (teaser)
-     · İsteğe bağlı Türkçe/İngilizce Web Speech API sesli anlatım & otomatik ilerleme
+   QUANTRO — SİTE TURU (EDİTORYAL SPOTLIGHT REHBERİ)
+   Advin Ajans (Driver.js) SVG cutout mimarisi + Quantro mat bakır dili:
+     · Sıfır emoji (1.5px stroke monokrom SVG ikonlar)
+     · Sıfır neon glow / sıfır gradient — mat obsidyen (#0e0f12) & bakır (#d1925c)
+     · KVKK çerez bandı (#qc-banner) açıkken otomatik yukarı kayar, asla çakışmaz
+     · İsteğe bağlı Türkçe/İngilizce Web Speech API sesli anlatım
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
   if (document.getElementById("qtr-tour-root")) return;
 
-  const SEEN_KEY = "qtr_tour_teaser_seen_v2";
+  const IC_COMPASS =
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6"/><polygon points="10.5,5.5 9,9 5.5,10.5 7,7" fill="currentColor" stroke="none"/></svg>';
+  const IC_VOL_ON =
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" width="14" height="14" aria-hidden="true"><path d="M2.5 6v4h2.8l3.2 2.5v-9L5.3 6H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4"/></svg>';
+  const IC_VOL_OFF =
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" width="14" height="14" aria-hidden="true"><path d="M2.5 6v4h2.8l3.2 2.5v-9L5.3 6H2.5z"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg>';
 
   function detectLang() {
     const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
@@ -32,25 +36,25 @@
           sel: "nav .nl, header a, nav",
           badge: "QUANTRO · AR-GE MERKEZİ",
           title: "Türkiye'nin İlk Halka Açık Kuantum Paketi",
-          text: "Quantro, Kayseri merkezli bağımsız bir Kuantum Mekaniği ve Astrofizik AR-GE platformudur. Tüm simülatörler, Python/JS paketleri ve bilimsel araçlar MIT lisansıyla herkese açıktır.",
+          text: "Quantro, Kayseri merkezli bağımsız bir Kuantum Mekaniği ve Astrofizik AR-GE platformudur. Tüm simülatörler ve Python/JS paketleri MIT lisansıyla açık kaynaktır.",
         },
         {
           sel: "nav, header",
           badge: "ANA MENÜ",
           title: "Tek Çatı Altında Kuantum Ekosistemi",
-          text: "Üst menüden 13 derin modüllü Kuantum Lab'a, dağıtık hesaplama ağı Quantro GRID'e, Bilim Sözlüğü'ne, 8 dilli Blog'a ve API dokümantasyonuna anında geçebilirsiniz.",
+          text: "Üst menüden 13 derin modüllü Kuantum Lab'a, dağıtık hesaplama ağı Quantro GRID'e, Bilim Sözlüğü'ne, 8 dilli Blog'a ve API dokümantasyonuna geçebilirsiniz.",
         },
         {
           sel: "#hero, .hero, main section:first-of-type",
           badge: "CANLI VAKUM TELEMETRİSİ",
           title: "Gerçek Kuantum Rastgelelik & Canlı Kübit",
-          text: "Sayfa, Avustralya Ulusal Üniversitesi'nin (ANU) fiziksel kuantum vakum dalgalanmalarından canlı entropi akışı çeker ve tarayıcı içinde gerçek zamanlı kübit manipülasyonu sunar.",
+          text: "Ana sayfa, Avustralya Ulusal Üniversitesi'nin (ANU) fiziksel kuantum vakum dalgalanmalarından canlı entropi akışı çeker ve tarayıcı içinde gerçek zamanlı kübit kontrolü sunar.",
         },
         {
           sel: "a[href*='quantro-lab'], .bento, main section:nth-of-type(2)",
-          badge: "QUANTRO LAB · 13 MODÜL",
+          badge: "QUANTRO LAB · 13 ENSTRÜMAN",
           title: "30+ Dakikalık Bilimsel Çalışma İstasyonu",
-          text: "Lab bölümünde her biri senaryo motoru, 250 noktalı parametre tarayıcı, 5 doğrulanabilir görev, teori hesaplayıcı ve deney defteri içeren 13 derin fizik modülü sizi bekliyor.",
+          text: "Lab bölümünde her biri senaryo motoru, 250 noktalı parametre tarayıcı, 5 doğrulanabilir görev, teori hesaplayıcı ve deney defteri içeren 13 derin fizik modülü yer alır.",
           cta: { label: "Quantro Lab'ı Aç →", href: "quantro-lab.html" },
         },
         {
@@ -62,9 +66,9 @@
         },
         {
           sel: "#qtr-chat .qtr-btn, #qtr-chat",
-          badge: "HER SAYFADAN ERİŞİM",
+          badge: "ARAŞTIRMA ASİSTANI",
           title: "ZENAI Araştırma Asistanı",
-          text: "Sağ alttaki ZENAI düğmesine tıklayarak kuantum fiziği, Quantro Python/JS SDK kullanımı ve platform hakkında dilediğiniz soruyu sorabilirsiniz.",
+          text: "Sağ alttaki ZENAI düğmesine tıklayarak kuantum fiziği, Quantro Python/JS SDK kullanımı ve platform hakkında soru sorabilirsiniz.",
         },
       ],
       en: [
@@ -72,19 +76,19 @@
           sel: "nav .nl, header a, nav",
           badge: "QUANTRO · R&D CENTER",
           title: "Turkey's First Public Quantum Package",
-          text: "Quantro is an independent Quantum Mechanics & Astrophysics R&D platform. Every simulator, Python/JS library, and research tool is open-source under MIT.",
+          text: "Quantro is an independent Quantum Mechanics & Astrophysics R&D platform. Every simulator and Python/JS library is open-source under MIT.",
         },
         {
           sel: "#hero, .hero, main section:first-of-type",
           badge: "LIVE VACUUM TELEMETRY",
           title: "Real Quantum Entropy & Interactive Qubit",
-          text: "Streams live quantum vacuum fluctuations from ANU and lets you apply real quantum gates directly in the browser.",
+          text: "Streams live quantum vacuum fluctuations from ANU and lets you manipulate a live qubit directly in the browser.",
         },
         {
           sel: "a[href*='quantro-lab'], .bento, main section:nth-of-type(2)",
-          badge: "QUANTRO LAB · 13 MODULES",
+          badge: "QUANTRO LAB · 13 INSTRUMENTS",
           title: "30+ Minute Research Workbenches",
-          text: "Open Quantro Lab to run 250-point parameter sweeps, complete 65 verified physics missions, and export full Markdown research reports.",
+          text: "Open Quantro Lab to run 250-point parameter sweeps, complete 65 verified physics missions, and export Markdown research reports.",
           cta: { label: "Open Quantro Lab →", href: "quantro-lab.html" },
         },
       ],
@@ -94,52 +98,52 @@
         {
           sel: ".qlab-flagship-ribbon, #hero .hc",
           badge: "QUANTRO LAB · v1.8",
-          title: "Türkiye'nin İlk Halka Açık Kuantum Laboratuvarı",
-          text: "Klasik basit demolar yerine profesyonel bir kuantum araştırma kokpitine hoş geldiniz. Her modülde 30 dakikadan uzun bilimsel deneyler yürütebilirsiniz.",
+          title: "Türkiye'nin İlk Halka Açık Kuantum Paketi",
+          text: "13 derin enstrümanı tek bir bilimsel kokpitte birleştiren açık kaynak (MIT) kuantum ve astrofizik laboratuvarına hoş geldiniz.",
         },
         {
           sel: "#qlab-sdk-bar",
-          badge: "AÇIK KAYNAK PAKET · MIT",
-          title: "Tek Komutla Python & JavaScript SDK",
-          text: "Tarayıcıda tasarladığınız devreleri ve analizleri pip install quantro veya npm install quantro-js ile kendi yerel projelerinizde birebir çalıştırabilirsiniz.",
+          badge: "PYTHON & NODE SDK",
+          title: "Tek Komutla Yerel Kurulum",
+          text: "Tarayıcıda tasarladığınız devreleri ve analizleri pip install quantro veya npm install quantro-js ile kendi projelerinizde birebir çalıştırabilirsiniz.",
         },
         {
           sel: "#qlab-sidebar",
           badge: "13 ENSTRÜMAN · 4 DİSİPLİN",
-          title: "Kuantum Modül Kokpiti",
-          text: "Sol panelden Kuantum Bilişim, Kriptografi, Dalga Mekaniği ve Astrofizik kategorilerine göre filtreleyin; her modülün görev ilerlemesini canlı takip edin.",
+          title: "Enstrüman Kataloğu",
+          text: "Sol panelden Kuantum, Kripto, Dalga ve Astrofizik kategorilerine göre filtreleyin; her modülün görev ilerlemesini canlı takip edin.",
         },
         {
           sel: "#qlab-stage",
           badge: "ANA DENEY SAHNESİ",
-          title: "Canlı Simülatör & 5 Sekmeli Çalışma İstasyonu",
-          text: "Seçtiğiniz modül burada tam genişlikte açılır. Üstte canlı fizik simülatörü, hemen altında ise 5 sekmeli derin araştırma motoru yer alır.",
+          title: "Canlı Simülatör & 5 Sekmeli Protokol",
+          text: "Seçtiğiniz enstrüman tam genişlikte açılır. Üstte canlı fizik simülatörü, hemen altında ise 30+ dakikalık derin araştırma sekmeleri yer alır.",
         },
         {
           sel: ".qwb-tabs, .qwb-shell",
-          badge: "30+ DK ARAŞTIRMA MOTORU",
-          title: "Parametre Tarayıcı, 65 Görev ve Raporlama",
-          text: "Faz diyagramları çizin, CSV indirin, sayısal doğrulamalı görevleri tamamlayın, teorik hesaplayıcıyı kullanın ve tüm oturumu Markdown (.md) raporu olarak dışa aktarın.",
+          badge: "ARAŞTIRMA MOTORU",
+          title: "Parametre Tarayıcı, 65 Görev ve Rapor",
+          text: "Faz diyagramları çizin, CSV indirin, sayısal doğrulamalı görevleri tamamlayın ve oturumunuzu Markdown (.md) araştırma raporu olarak dışa aktarın.",
         },
       ],
       en: [
         {
-          sel: "#hero .hc, #hero",
+          sel: ".qlab-flagship-ribbon, #hero .hc",
           badge: "QUANTRO LAB · v1.8",
           title: "Turkey's First Public Quantum Package",
-          text: "Welcome to the Quantro Quantum Research Cockpit — 13 deep interactive workbenches engineered for 30+ minutes of hands-on exploration each.",
+          text: "Welcome to the Quantro Research Cockpit — 13 open-source scientific workbenches built for deep interactive experimentation.",
         },
         {
           sel: "#qlab-sidebar",
           badge: "13 INSTRUMENTS",
-          title: "Filterable Quantum Module Dock",
-          text: "Switch instantly across Quantum Computing, Cryptography, Wave Mechanics, and Astrophysics while tracking your live mission progress.",
+          title: "Filterable Instrument Catalog",
+          text: "Filter across Quantum, Cryptography, Wave Mechanics, and Astrophysics while tracking live mission completion.",
         },
         {
           sel: ".qwb-tabs, .qwb-shell",
-          badge: "5-TAB WORKBENCH",
+          badge: "RESEARCH ENGINE",
           title: "Sweeps, Verified Missions & Reports",
-          text: "Run 250-point numerical sweeps, verify physical predictions, copy live Python SDK code, and download full Markdown lab reports.",
+          text: "Run 250-point sweeps, verify physical predictions, copy Python SDK code, and export Markdown reports.",
         },
       ],
     },
@@ -149,7 +153,7 @@
           sel: "nav, header",
           badge: "QUANTRO EKOSİSTEMİ",
           title: "Hızlı Gezinme Menüsü",
-          text: "Üst menüden Quantro Lab (13 derin modül), Quantro GRID, Araştırma, Bilim Sözlüğü, 8 dilli Blog ve API dokümantasyonuna geçiş yapabilirsiniz.",
+          text: "Üst menüden Quantro Lab (13 derin enstrüman), Quantro GRID, Araştırma, Bilim Sözlüğü, 8 dilli Blog ve API dokümantasyonuna geçebilirsiniz.",
         },
         {
           sel: "main, section, footer",
@@ -172,131 +176,100 @@
   };
 
   const CSS = `
-/* ── Floating Pill Trigger + Scroll Progress Ring (Bottom-Left, Advin Style) ── */
-#qtr-tour-dock{position:fixed;left:22px;bottom:22px;z-index:10050;display:flex;align-items:center;gap:10px;
-font-family:var(--fb,'IBM Plex Sans',sans-serif)}
-.qt-pill{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px;border-radius:999px;
-border:1px solid rgba(224,179,84,.42);background:rgba(10,12,16,.86);backdrop-filter:blur(14px);
--webkit-backdrop-filter:blur(14px);color:#f2ede4;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.55);
-font-family:var(--fm,'IBM Plex Mono',monospace);font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
-transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s,box-shadow .2s}
-.qt-pill:hover{transform:translateY(-2px);border-color:#e0b354;background:rgba(18,21,28,.96);
-box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 20px rgba(224,179,84,.18)}
-.qt-pill-ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-background:linear-gradient(135deg,#e0b354,#00d4ff);color:#07090d;font-size:11px;font-weight:700}
+/* ── Matte Editorial Floating Dock (Zero Glow, Zero Overlap) ── */
+#qtr-tour-dock{position:fixed;left:22px;bottom:22px;z-index:10050;display:flex;align-items:center;gap:8px;
+font-family:var(--fb,'Inter','IBM Plex Sans',sans-serif);transition:bottom .22s ease}
+#qtr-tour-dock.above-cookie{bottom:86px}
 
-.qt-top{width:42px;height:42px;border-radius:50%;border:1px solid rgba(236,231,221,.16);
-background:rgba(10,12,16,.86);backdrop-filter:blur(14px);color:#ece7dd;cursor:pointer;position:relative;
+.qt-pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:3px;
+border:1px solid rgba(209,146,92,.45);background:#0e0f12;color:#ece7dd;cursor:pointer;
+font-family:var(--fm,'JetBrains Mono',monospace);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;
+transition:border-color .15s,color .15s,background .15s}
+.qt-pill:hover{border-color:#d1925c;color:#d1925c;background:#14151a}
+.qt-pill:focus-visible,.qt-top:focus-visible,.qtp-btn:focus-visible,.qtp-close:focus-visible{outline:2px solid #d1925c;outline-offset:2px}
+.qt-pill-ic{color:#d1925c;display:inline-flex;align-items:center}
+
+.qt-top{width:38px;height:38px;border-radius:3px;border:1px solid rgba(236,231,221,.16);
+background:#0e0f12;color:#ece7dd;cursor:pointer;position:relative;
 display:inline-flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
-transform:translateY(8px) scale(.92);transition:opacity .25s,transform .25s,border-color .2s}
-.qt-top.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-.qt-top:hover{border-color:#e0b354;color:#e0b354}
-.qt-top svg{position:absolute;inset:-1px;width:42px;height:42px;transform:rotate(-90deg);pointer-events:none}
-.qt-top circle{fill:none;stroke-width:2}
+transform:translateY(6px);transition:opacity .2s,transform .2s,border-color .15s}
+.qt-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.qt-top:hover{border-color:#d1925c;color:#d1925c}
+.qt-top svg{position:absolute;inset:2px;width:32px;height:32px;transform:rotate(-90deg);pointer-events:none}
+.qt-top circle{fill:none;stroke-width:1.5}
 .qt-top .qt-ring-bg{stroke:rgba(236,231,221,.1)}
-.qt-top .qt-ring-fg{stroke:#e0b354;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
+.qt-top .qt-ring-fg{stroke:#d1925c;stroke-linecap:butt;transition:stroke-dashoffset .12s linear}
 
-/* ── Delayed Teaser Card (Advin Style) ── */
-.qt-teaser{position:fixed;left:22px;bottom:76px;z-index:9995;width:min(300px,calc(100vw - 44px));
-background:rgba(12,15,21,.96);backdrop-filter:blur(18px);border:1px solid rgba(224,179,84,.48);
-border-left:3px solid #e0b354;border-radius:12px;padding:13px 15px;box-shadow:0 18px 46px rgba(0,0,0,.72);
-animation:qt-in .48s cubic-bezier(.16,1,.3,1);display:none}
-.qt-teaser.show{display:block}
-@keyframes qt-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.qt-teaser-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.qt-teaser-tag{font-family:var(--fm,monospace);font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:#00d4ff}
-.qt-teaser-x{background:none;border:0;color:#8f897e;cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
-.qt-teaser-x:hover{color:#fff}
-.qt-teaser p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#e2ddd3}
-.qt-teaser-go{width:100%;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;
-background:linear-gradient(90deg,#e0b354,#f0cb78);color:#080a0e;font-family:var(--fm,monospace);
-font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;transition:filter .2s}
-.qt-teaser-go:hover{filter:brightness(1.08)}
-
-/* ── Full-Screen SVG Spotlight Overlay (Driver.js Style) ── */
-#qtr-tour-overlay{position:fixed;inset:0;z-index:10000;pointer-events:none;opacity:0;
-transition:opacity .28s ease}
+/* ── Full-Screen SVG Spotlight Overlay ── */
+#qtr-tour-overlay{position:fixed;inset:0;z-index:10060;pointer-events:none;opacity:0;transition:opacity .24s ease}
 #qtr-tour-overlay.active{opacity:1;pointer-events:auto}
 #qtr-tour-svg{position:fixed;inset:0;width:100vw;height:100vh;display:block}
-#qtr-tour-ring{position:fixed;z-index:10001;pointer-events:none;border-radius:12px;
-border:1.5px solid rgba(224,179,84,.9);box-shadow:0 0 0 4px rgba(224,179,84,.16),0 0 36px rgba(0,212,255,.28);
-transition:top .34s cubic-bezier(.16,1,.3,1),left .34s cubic-bezier(.16,1,.3,1),width .34s cubic-bezier(.16,1,.3,1),height .34s cubic-bezier(.16,1,.3,1),opacity .25s;
+#qtr-tour-ring{position:fixed;z-index:10061;pointer-events:none;border-radius:4px;
+border:1.5px solid #d1925c;
+transition:top .28s cubic-bezier(.16,1,.3,1),left .28s cubic-bezier(.16,1,.3,1),width .28s cubic-bezier(.16,1,.3,1),height .28s cubic-bezier(.16,1,.3,1),opacity .2s;
 opacity:0}
 #qtr-tour-ring.active{opacity:1}
 
-/* ── Floating Anchored Popover Card ── */
-#qtr-tour-pop{position:fixed;z-index:10002;width:min(370px,calc(100vw - 28px));
-background:rgba(11,14,20,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-border:1px solid rgba(224,179,84,.36);border-radius:16px;padding:18px 20px;
-box-shadow:0 24px 64px rgba(0,0,0,.82),0 0 0 1px rgba(255,255,255,.04) inset;
-color:#ece7dd;opacity:0;pointer-events:none;
-transform:translateY(8px) scale(.97);
-transition:top .32s cubic-bezier(.16,1,.3,1),left .32s cubic-bezier(.16,1,.3,1),opacity .25s ease,transform .28s cubic-bezier(.16,1,.3,1)}
-#qtr-tour-pop.active{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+/* ── Architectural Matte Popover ── */
+#qtr-tour-pop{position:fixed;z-index:10062;width:min(368px,calc(100vw - 28px));
+background:#0e0f12;border:1px solid rgba(209,146,92,.45);border-top:2px solid #d1925c;
+border-radius:4px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.78);
+color:#ece7dd;opacity:0;pointer-events:none;transform:translateY(6px);
+transition:top .28s cubic-bezier(.16,1,.3,1),left .28s cubic-bezier(.16,1,.3,1),opacity .2s ease,transform .22s ease}
+#qtr-tour-pop.active{opacity:1;pointer-events:auto;transform:translateY(0)}
 
 .qtp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.qtp-badge{font-family:var(--fm,monospace);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;
-color:#00d4ff;background:rgba(0,212,255,.09);border:1px solid rgba(0,212,255,.24);padding:3px 8px;border-radius:999px}
-.qtp-close{background:none;border:0;color:#8f897e;font-size:19px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
-.qtp-close:hover{color:#fff;background:rgba(255,255,255,.06)}
-.qtp-title{font-family:var(--fd,'Newsreader',Georgia,serif);font-size:20px;font-weight:500;color:#fff;margin:0 0 7px;line-height:1.28}
-.qtp-desc{font-size:13.5px;line-height:1.6;color:#c2bcb0;margin:0 0 14px}
-.qtp-cta{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:7px 13px;border-radius:8px;
-background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.35);color:#00d4ff;text-decoration:none;
-font-family:var(--fm,monospace);font-size:11px;transition:background .2s}
-.qtp-cta:hover{background:rgba(0,212,255,.2)}
+.qtp-badge{font-family:var(--fm,'JetBrains Mono',monospace);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:#d1925c}
+.qtp-close{background:none;border:0;color:#a6a095;font-size:18px;cursor:pointer;line-height:1;padding:2px 6px}
+.qtp-close:hover{color:#ece7dd}
+.qtp-title{font-family:var(--fd,'Inter',Georgia,serif);font-size:18px;font-weight:500;color:#ece7dd;margin:0 0 7px;line-height:1.3}
+.qtp-desc{font-size:13px;line-height:1.6;color:#a6a095;margin:0 0 14px}
+.qtp-cta{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:6px 11px;border-radius:2px;
+border:1px solid rgba(209,146,92,.45);color:#d1925c;text-decoration:none;
+font-family:var(--fm,monospace);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+.qtp-cta:hover{background:#d1925c;color:#09090b}
 
-.qtp-dots{display:flex;gap:5px;margin-bottom:14px}
-.qtp-dot{height:3px;flex:1;border-radius:99px;background:rgba(236,231,221,.14);transition:background .25s}
-.qtp-dot.done{background:rgba(224,179,84,.5)}
-.qtp-dot.now{background:#e0b354;box-shadow:0 0 10px rgba(224,179,84,.65)}
+.qtp-dots{display:flex;gap:4px;margin-bottom:14px}
+.qtp-dot{height:2px;flex:1;background:rgba(236,231,221,.14);transition:background .2s}
+.qtp-dot.done{background:rgba(209,146,92,.45)}
+.qtp-dot.now{background:#d1925c}
 
 .qtp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;
-border-top:1px solid rgba(236,231,221,.08)}
-.qtp-count{font-family:var(--fm,monospace);font-size:11px;color:#9e988c}
+border-top:1px solid rgba(236,231,221,.09)}
+.qtp-count{font-family:var(--fm,monospace);font-size:10.5px;font-variant-numeric:tabular-nums;color:#a6a095}
 .qtp-btns{display:flex;align-items:center;gap:6px}
-.qtp-btn{padding:7px 12px;border-radius:8px;border:1px solid rgba(236,231,221,.16);background:rgba(255,255,255,.04);
-color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;transition:border-color .2s,background .2s}
-.qtp-btn:hover{border-color:#e0b354;color:#e0b354}
-.qtp-btn.primary{background:#e0b354;border-color:#e0b354;color:#080a0e;font-weight:600}
-.qtp-btn.primary:hover{filter:brightness(1.08);color:#080a0e}
-.qtp-btn.voice-on{border-color:#00d4ff;color:#00d4ff;background:rgba(0,212,255,.1)}
-@media (max-width:600px){#qtr-tour-dock{left:14px;bottom:14px}.qt-teaser{left:14px;bottom:68px}}`;
+.qtp-btn{padding:6px 11px;border-radius:2px;border:1px solid rgba(236,231,221,.17);background:#14151a;
+color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.qtp-btn:hover{border-color:#d1925c;color:#d1925c}
+.qtp-btn.primary{background:#d1925c;border-color:#d1925c;color:#09090b;font-weight:600}
+.qtp-btn.primary:hover{filter:brightness(1.06);color:#09090b}
+.qtp-btn.voice-on{border-color:#d1925c;color:#d1925c}
+@media (max-width:600px){#qtr-tour-dock{left:14px;bottom:14px}#qtr-tour-dock.above-cookie{bottom:104px}}`;
 
   const st = document.createElement("style");
   st.textContent = CSS;
   document.head.appendChild(st);
 
-  // Build DOM
   const root = document.createElement("div");
   root.id = "qtr-tour-root";
   root.innerHTML = `
-    <div class="qt-teaser" id="qt-teaser" role="status">
-      <div class="qt-teaser-top">
-        <span class="qt-teaser-tag">✦ QUANTRO REHBER TURU</span>
-        <button type="button" class="qt-teaser-x" id="qt-teaser-x" aria-label="Kapat">×</button>
-      </div>
-      <p>Türkiye'nin ilk halka açık kuantum paketini 60 saniyelik etkileşimli turla keşfedin.</p>
-      <button type="button" class="qt-teaser-go" id="qt-teaser-go">Site Turunu Başlat →</button>
-    </div>
-
     <div id="qtr-tour-dock">
       <button type="button" class="qt-pill" id="qt-start" aria-label="Site tanıtım turunu başlat">
-        <span class="qt-pill-ic" aria-hidden="true">✦</span>
+        <span class="qt-pill-ic">${IC_COMPASS}</span>
         <span>Site Turu</span>
       </button>
       <button type="button" class="qt-top" id="qt-top" aria-label="Başa dön">
-        <svg viewBox="0 0 42 42" aria-hidden="true">
-          <circle class="qt-ring-bg" cx="21" cy="21" r="19"></circle>
-          <circle class="qt-ring-fg" id="qt-ring-fg" cx="21" cy="21" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"></circle>
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="qt-ring-bg" cx="18" cy="18" r="16"></circle>
+          <circle class="qt-ring-fg" id="qt-ring-fg" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"></circle>
         </svg>
-        <span style="font-size:14px;line-height:1">↑</span>
+        <span style="font-size:13px;line-height:1">↑</span>
       </button>
     </div>
 
     <div id="qtr-tour-overlay" aria-hidden="true">
       <svg id="qtr-tour-svg" preserveAspectRatio="none">
-        <path id="qtr-tour-mask" fill="rgba(5, 7, 11, 0.72)" fill-rule="evenodd"></path>
+        <path id="qtr-tour-mask" fill="rgba(5, 6, 9, 0.74)" fill-rule="evenodd"></path>
       </svg>
     </div>
     <div id="qtr-tour-ring" aria-hidden="true"></div>
@@ -312,7 +285,7 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
       <div class="qtp-foot">
         <span class="qtp-count" id="qtp-count">1 / 1</span>
         <div class="qtp-btns">
-          <button type="button" class="qtp-btn" id="qtp-voice" title="Sesli Anlatım">🔊</button>
+          <button type="button" class="qtp-btn" id="qtp-voice" title="Sesli Anlatım" aria-label="Sesli Anlatım">${IC_VOL_OFF}</button>
           <button type="button" class="qtp-btn" id="qtp-prev">Geri</button>
           <button type="button" class="qtp-btn primary" id="qtp-next">İleri →</button>
         </div>
@@ -321,6 +294,7 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   `;
   document.body.appendChild(root);
 
+  const dock = root.querySelector("#qtr-tour-dock");
   const overlay = root.querySelector("#qtr-tour-overlay");
   const maskPath = root.querySelector("#qtr-tour-mask");
   const ring = root.querySelector("#qtr-tour-ring");
@@ -334,7 +308,6 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   const prevBtn = root.querySelector("#qtp-prev");
   const nextBtn = root.querySelector("#qtp-next");
   const voiceBtn = root.querySelector("#qtp-voice");
-  const teaser = root.querySelector("#qt-teaser");
   const topBtn = root.querySelector("#qt-top");
   const ringFg = root.querySelector("#qt-ring-fg");
 
@@ -342,6 +315,15 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   let stepIdx = 0;
   let voiceOn = false;
   let currentTarget = null;
+
+  // Automatically avoid KVKK cookie banner overlap
+  function syncCookieOffset() {
+    const cb = document.getElementById("qc-banner");
+    dock.classList.toggle("above-cookie", !!(cb && cb.classList.contains("show")));
+  }
+  syncCookieOffset();
+  const obs = new MutationObserver(syncCookieOffset);
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 
   function getSteps() {
     const page = currentPage();
@@ -375,8 +357,8 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
     const H = window.innerHeight;
     const outer = `M 0 0 H ${W} V ${H} H 0 Z`;
     if (!r) return outer;
-    const pad = 10;
-    const rad = 12;
+    const pad = 8;
+    const rad = 4;
     const x = Math.max(4, r.left - pad);
     const y = Math.max(4, r.top - pad);
     const w = Math.min(W - 8, r.width + pad * 2);
@@ -389,9 +371,9 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   function positionPopover(rect) {
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const pw = pop.offsetWidth || 360;
-    const ph = pop.offsetHeight || 220;
-    const gap = 18;
+    const pw = pop.offsetWidth || 368;
+    const ph = pop.offsetHeight || 210;
+    const gap = 16;
 
     if (!rect) {
       pop.style.left = Math.max(14, (W - pw) / 2) + "px";
@@ -399,15 +381,12 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
       return;
     }
 
-    // Prefer below, then above, then right/left, fallback centered bottom
     let top = rect.bottom + gap;
     let left = rect.left + rect.width / 2 - pw / 2;
 
-    if (top + ph > H - 16) {
-      top = rect.top - ph - gap;
-    }
+    if (top + ph > H - 16) top = rect.top - ph - gap;
     if (top < 16) {
-      top = Math.min(H - ph - 16, Math.max(16, rect.top + 12));
+      top = Math.min(H - ph - 16, Math.max(16, rect.top + 8));
       if (rect.right + pw + gap < W) left = rect.right + gap;
       else if (rect.left - pw - gap > 12) left = rect.left - pw - gap;
     }
@@ -436,10 +415,10 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
       bottom: Math.min(window.innerHeight - 6, r.top + Math.min(r.height, window.innerHeight * 0.72)),
     };
     maskPath.setAttribute("d", buildCutoutPath(clamped));
-    ring.style.left = Math.max(4, clamped.left - 10) + "px";
-    ring.style.top = Math.max(4, clamped.top - 10) + "px";
-    ring.style.width = clamped.width + 20 + "px";
-    ring.style.height = clamped.height + 20 + "px";
+    ring.style.left = Math.max(4, clamped.left - 8) + "px";
+    ring.style.top = Math.max(4, clamped.top - 8) + "px";
+    ring.style.width = clamped.width + 16 + "px";
+    ring.style.height = clamped.height + 16 + "px";
     ring.classList.add("active");
     positionPopover(clamped);
   }
@@ -458,7 +437,7 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
       : "";
     countEl.textContent = `${stepIdx + 1} / ${steps.length}`;
     prevBtn.style.display = stepIdx === 0 ? "none" : "";
-    nextBtn.textContent = stepIdx === steps.length - 1 ? "Tamamla ✓" : "İleri →";
+    nextBtn.textContent = stepIdx === steps.length - 1 ? "Tamamla" : "İleri →";
 
     dotsEl.innerHTML = steps
       .map(
@@ -477,10 +456,6 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   }
 
   function startTour() {
-    teaser.classList.remove("show");
-    try {
-      localStorage.setItem(SEEN_KEY, "1");
-    } catch (e) {}
     active = true;
     overlay.classList.add("active");
     pop.classList.add("active");
@@ -497,13 +472,6 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   }
 
   root.querySelector("#qt-start").addEventListener("click", startTour);
-  root.querySelector("#qt-teaser-go").addEventListener("click", startTour);
-  root.querySelector("#qt-teaser-x").addEventListener("click", () => {
-    teaser.classList.remove("show");
-    try {
-      localStorage.setItem(SEEN_KEY, "1");
-    } catch (e) {}
-  });
   root.querySelector("#qtp-close").addEventListener("click", endTour);
   overlay.addEventListener("click", endTour);
 
@@ -517,7 +485,7 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
   voiceBtn.addEventListener("click", () => {
     voiceOn = !voiceOn;
     voiceBtn.classList.toggle("voice-on", voiceOn);
-    voiceBtn.textContent = voiceOn ? "🔇" : "🔊";
+    voiceBtn.innerHTML = voiceOn ? IC_VOL_ON : IC_VOL_OFF;
     if (voiceOn) {
       const s = getSteps()[stepIdx];
       if (s) speak(s.title + ". " + s.text);
@@ -533,7 +501,7 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
       if (active) updateGeometry();
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const pct = Math.min(1, Math.max(0, window.scrollY / docH));
-      const C = 119.38;
+      const C = 100.53;
       if (ringFg) ringFg.style.strokeDashoffset = String(C * (1 - pct));
       topBtn.classList.toggle("show", window.scrollY > 280);
     },
@@ -548,15 +516,6 @@ color:#ece7dd;font-family:var(--fm,monospace);font-size:11px;cursor:pointer;tran
     else if (e.key === "ArrowRight") nextBtn.click();
     else if (e.key === "ArrowLeft" && stepIdx > 0) prevBtn.click();
   });
-
-  // Delayed subtle teaser card for first-time visitors (just like Advin Ajans)
-  try {
-    if (!localStorage.getItem(SEEN_KEY)) {
-      setTimeout(() => {
-        if (!active) teaser.classList.add("show");
-      }, 3800);
-    }
-  } catch (e) {}
 
   window.QuantroNarrator = { open: startTour, close: endTour };
 })();

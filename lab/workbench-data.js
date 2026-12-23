@@ -245,7 +245,7 @@
           check(ctx) {
             return ctx.params.min === 0 && ctx.params.max === 255 && ctx.notebookCount >= 1;
           },
-          hint: "Senaryo kartlarından 'NIST 8-Bit Bayt Akışı'na tıklayın, sonra üst çubuktaki '📸 Deney Kaydet' butonuna basın.",
+          hint: "Senaryo kartlarından 'NIST 8-Bit Bayt Akışı'na tıklayın, sonra üst çubuktaki 'Deney Kaydet' butonuna basın.",
         },
         {
           id: "m2",
@@ -285,7 +285,7 @@
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "Kaynak seçicisini değiştirerek iki ayrı ölçüm yapın ve her biri için '📸 Deney Kaydet'e basın.",
+          hint: "Kaynak seçicisini değiştirerek iki ayrı ölçüm yapın ve her biri için 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -526,7 +526,7 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
           check(ctx) {
             return ctx.notebookCount >= 1 && Number(ctx.params.q0Kapilar) >= 2;
           },
-          hint: "H(q0) + CNOT(q0→q1) ekleyin (veya 'Bell |Φ⁺⟩' senaryosuna tıklayın), sonra '📸 Deney Kaydet'e basın.",
+          hint: "H(q0) + CNOT(q0→q1) ekleyin (veya 'Bell |Φ⁺⟩' senaryosuna tıklayın), sonra 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -566,7 +566,7 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İki farklı senaryoyu çalıştırıp her biri için '📸 Deney Kaydet' butonunu kullanın.",
+          hint: "İki farklı senaryoyu çalıştırıp her biri için 'Deney Kaydet' butonunu kullanın.",
         },
       ],
       theory: {
@@ -739,7 +739,7 @@ print(qc.to_qasm())`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "Senaryo kartlarından sırayla 'Planck 2018' ve 'SH0ES' seçip her biri için '📸 Deney Kaydet'e tıklayın.",
+          hint: "Senaryo kartlarından sırayla 'Planck 2018' ve 'SH0ES' seçip her biri için 'Deney Kaydet'e tıklayın.",
         },
         {
           id: "m2",
@@ -779,7 +779,7 @@ print(qc.to_qasm())`;
           check(ctx) {
             return 1 - ctx.params.Om - ctx.params.Ol > 0.2 && ctx.notebookCount >= 3;
           },
-          hint: "'Açık Hiperbolik Evren' senaryosunu yükleyin ve '📸 Deney Kaydet'e basın.",
+          hint: "'Açık Hiperbolik Evren' senaryosunu yükleyin ve 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -938,7 +938,7 @@ print(f"Evren Yaşı: {u.age_gyr:.3f} Gyr | Ω_k = {1 - ${live.params.Om} - ${li
           check(ctx) {
             return !ctx.params.eveAktif && ctx.notebookCount >= 1;
           },
-          hint: "Eve kutusunun işaretini kaldırın, '▶ BB84 Çalıştır'a basın ve '📸 Deney Kaydet'e tıklayın.",
+          hint: "Eve kutusunun işaretini kaldırın, '▶ BB84 Çalıştır'a basın ve 'Deney Kaydet'e tıklayın.",
         },
         {
           id: "m2",
@@ -978,7 +978,7 @@ print(f"Evren Yaşı: {u.age_gyr:.3f} Gyr | Ω_k = {1 - ${live.params.Om} - ${li
           check(ctx) {
             return ctx.params.eveAktif && ctx.notebookCount >= 2;
           },
-          hint: "Eve kutusunu işaretleyin, BB84 çalıştırın ve '📸 Deney Kaydet'e basın.",
+          hint: "Eve kutusunu işaretleyin, BB84 çalıştırın ve 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -1118,7 +1118,7 @@ print("Sifted uzunluk:", len(res.final_key), "| QBER:", "${live.params.qberPct}%
           check(ctx) {
             return Math.abs(ctx.params.dx - 0.71) < 0.05 && ctx.notebookCount >= 1;
           },
-          hint: "'Minimum Belirsizlik' senaryosuna tıklayın ve '📸 Deney Kaydet'e basın.",
+          hint: "'Minimum Belirsizlik' senaryosuna tıklayın ve 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -1158,7 +1158,7 @@ print("Sifted uzunluk:", len(res.final_key), "| QBER:", "${live.params.qberPct}%
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İki farklı Δx değeri için '📸 Deney Kaydet' butonunu kullanın.",
+          hint: "İki farklı Δx değeri için 'Deney Kaydet' butonunu kullanın.",
         },
       ],
       theory: {
@@ -1311,7 +1311,7 @@ print("Min Δp:", res["min_delta_p_kg_m_s"])`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İki farklı kara delik senaryosunu seçip her biri için '📸 Deney Kaydet'e basın.",
+          hint: "İki farklı kara delik senaryosunu seçip her biri için 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -1531,7 +1531,7 @@ print("Schwarzschild (km):", bh.schwarzschild_radius_km)`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İki farklı senaryoyu yükleyip her biri için '📸 Deney Kaydet'e basın.",
+          hint: "İki farklı senaryoyu yükleyip her biri için 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -1657,7 +1657,7 @@ print("z:", "${live.params.z}", "| λ_obs:", "${live.params.lambdaObs} nm")`;
           check(ctx) {
             return ctx.notebookCount >= 1;
           },
-          hint: "'⚛ Işınla' butonuna basın ve '📸 Deney Kaydet' ile oturuma işleyin.",
+          hint: "'⚛ Işınla' butonuna basın ve 'Deney Kaydet' ile oturuma işleyin.",
         },
         {
           id: "m2",
@@ -1697,7 +1697,7 @@ print("z:", "${live.params.z}", "| λ_obs:", "${live.params.lambdaObs} nm")`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "Sıfırla + Işınla yapıp '📸 Deney Kaydet'e basın.",
+          hint: "Sıfırla + Işınla yapıp 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -1834,7 +1834,7 @@ print("Başarı:", res["success"], "| Düzeltme:", res.get("correction"))`;
           check(ctx) {
             return ctx.params.theta === 90 && ctx.params.phi === 45 && ctx.notebookCount >= 1;
           },
-          hint: "'T-Kapısı Faz Durumu' senaryosuna tıklayıp '📸 Deney Kaydet'e basın.",
+          hint: "'T-Kapısı Faz Durumu' senaryosuna tıklayıp 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -1874,7 +1874,7 @@ print("Başarı:", res["success"], "| Düzeltme:", res.get("correction"))`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İki farklı ön ayar seçip '📸 Deney Kaydet' butonunu kullanın.",
+          hint: "İki farklı ön ayar seçip 'Deney Kaydet' butonunu kullanın.",
         },
       ],
       theory: {
@@ -2015,7 +2015,7 @@ print("θ=${live.params.theta}°, φ=${live.params.phi}° | z =", round(math.cos
           check(ctx) {
             return ctx.notebookCount >= 1;
           },
-          hint: "p=%50 iken '🐱 Kutuyu Aç' ve ardından '📸 Deney Kaydet'e basın.",
+          hint: "p=%50 iken '🐱 Kutuyu Aç' ve ardından 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -2055,7 +2055,7 @@ print("θ=${live.params.theta}°, φ=${live.params.phi}° | z =", round(math.cos
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "Farklı p değerleriyle kutuyu açıp '📸 Deney Kaydet'e basın.",
+          hint: "Farklı p değerleriyle kutuyu açıp 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -2236,7 +2236,7 @@ print("Gözlem:", res["observation"])`;
           check(ctx) {
             return ctx.notebookCount >= 3;
           },
-          hint: "'Flash Bellek Yazma' butonuna basıp '📸 Deney Kaydet'e tıklayın.",
+          hint: "'Flash Bellek Yazma' butonuna basıp 'Deney Kaydet'e tıklayın.",
         },
       ],
       theory: {
@@ -2393,7 +2393,7 @@ print("T:", res["transmission_coefficient_T"])`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İlk iki senaryo kartını çalıştırıp her biri için '📸 Deney Kaydet'e basın.",
+          hint: "İlk iki senaryo kartını çalıştırıp her biri için 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -2433,7 +2433,7 @@ print("T:", res["transmission_coefficient_T"])`;
           check(ctx) {
             return ctx.notebookCount >= 3;
           },
-          hint: "3. senaryo kartına tıklayıp '📸 Deney Kaydet'e basın.",
+          hint: "3. senaryo kartına tıklayıp 'Deney Kaydet'e basın.",
         },
       ],
       theory: {
@@ -2578,7 +2578,7 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
           check(ctx) {
             return ctx.notebookCount >= 2;
           },
-          hint: "İlk iki senaryoyu çalıştırıp her biri için '📸 Deney Kaydet'e basın.",
+          hint: "İlk iki senaryoyu çalıştırıp her biri için 'Deney Kaydet'e basın.",
         },
         {
           id: "m2",
@@ -2618,7 +2618,7 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
           check(ctx) {
             return ctx.notebookCount >= 3;
           },
-          hint: "'Derin Asimptotik Rejim' senaryosunu çalıştırıp '📸 Deney Kaydet'e basın.",
+          hint: "'Derin Asimptotik Rejim' senaryosunu çalıştırıp 'Deney Kaydet'e basın.",
         },
       ],
       theory: {

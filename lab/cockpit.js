@@ -1,34 +1,49 @@
 /* ═══════════════════════════════════════════════════════════════════
-   QUANTRO LAB — QUANTUM RESEARCH COCKPIT ENGINE
-   Eski 13 satırlık akordeon listesini, sol enstrüman dock'u + sağ
-   tam genişlikli kuantum deney sahnesine (IDE / CERN kokpiti) dönüştürür.
-   Tüm mevcut #tb1..#tb13 simülatörleri ve ID'leri %100 korunur.
+   QUANTRO LAB — QUANTUM RESEARCH COCKPIT ENGINE (ANTI-SLOP EDITION)
+   Sıfır emoji, tek tip 1.5px stroke bilimsel SVG ikon seti,
+   düz 1px kılcal grid mimarisi, tam genişlikli enstrüman sahnesi.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
 
+  const ICONS = {
+    qrng: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><circle cx="6" cy="6" r=".8" fill="currentColor"/><circle cx="10" cy="10" r=".8" fill="currentColor"/><circle cx="10" cy="6" r=".8" fill="currentColor"/><circle cx="6" cy="10" r=".8" fill="currentColor"/></svg>',
+    circuit: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 5h13M1.5 11h13"/><rect x="4.5" y="3" width="4" height="4" fill="#09090b"/><circle cx="11" cy="5" r="1.2" fill="currentColor"/><circle cx="11" cy="11" r="2.2"/><path d="M11 5v8.2"/></svg>',
+    cosmos: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="5.5" ry="2.2" transform="rotate(-24 8 8)"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>',
+    key: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="2.8"/><path d="M8.3 8H14.5M12 8v2.2M14 8v1.8"/></svg>',
+    delta: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5L13.8 13H2.2L8 2.5z"/></svg>',
+    bh: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.6" fill="currentColor"/><ellipse cx="8" cy="8" rx="6.5" ry="2.4" transform="rotate(-18 8 8)"/></svg>',
+    doppler: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8c1-3.5 2-3.5 3 0s2 3.5 3 0 2.5-3.5 3.5 0 2 3.5 3 0"/></svg>',
+    tele: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="8" r="2"/><circle cx="12.5" cy="8" r="2"/><path d="M5.5 8h5" stroke-dasharray="1.8 1.5"/></svg>',
+    bloch: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="5.5" ry="2"/><path d="M8 8l3-3.2M8 2.5v11"/></svg>',
+    cat: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3.5" width="11" height="9" rx="1"/><path d="M8 3.5v9M5.2 8h.01M10.8 8h.01"/></svg>',
+    tunnel: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6.5" y="3" width="3" height="10"/><path d="M1.5 9c1.5-3 3-3 5 0M9.5 9c2 1.2 3.5-1.2 5 0"/></svg>',
+    slit: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2v3.5M6 7.2v1.6M6 10.5V14M11 3v10M13.5 4.5v7"/></svg>',
+    walk: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12.5h12M3.5 12.5L5.5 5l2.5 5.5L10.5 5l2 7.5"/></svg>',
+  };
+
   const CATALOG = [
-    { id: 1, icon: "🎲", cat: "crypto", tag: "ANU Vakum · QRNG", title: "Kuantum Rastgelelik Motoru" },
-    { id: 2, icon: "⚛", cat: "quantum", tag: "2-Kübit · Dolanıklık", title: "Kuantum Devre Simülatörü" },
-    { id: 3, icon: "🌌", cat: "astro", tag: "ΛCDM · Friedmann", title: "Evren Yaşı Hesaplayıcı" },
-    { id: 4, icon: "🔐", cat: "crypto", tag: "QKD · Shor-Preskill", title: "Kuantum Şifreleme — BB84" },
-    { id: 5, icon: "Δ", cat: "wave", tag: "Faz Uzayı · Sıkıştırma", title: "Heisenberg Belirsizlik" },
-    { id: 6, icon: "🕳", cat: "astro", tag: "Kerr · Hawking · ISCO", title: "Kara Delik Fizik Simülatörü" },
-    { id: 7, icon: "📡", cat: "astro", tag: "JWST · Görelilikçi z", title: "Kozmik Doppler Kayması" },
-    { id: 8, icon: "✦", cat: "quantum", tag: "Bell Ölçümü · Werner", title: "Kuantum Işınlanma" },
-    { id: 9, icon: "🌐", cat: "quantum", tag: "Rabi · T₁/T₂ Dekolerans", title: "Bloch Küresi" },
-    { id: 10, icon: "🐱", cat: "wave", tag: "Zurek · Yoğunluk Matrisi", title: "Schrödinger'in Kedisi" },
-    { id: 11, icon: "〰", cat: "wave", tag: "Ramsauer · STM · WKB", title: "Kuantum Tünelleme" },
-    { id: 12, icon: "▥", cat: "wave", tag: "Fraunhofer · V²+D²≤1", title: "Çift Yarık Deneyi" },
-    { id: 13, icon: "⟿", cat: "quantum", tag: "Balistik · Grover", title: "Kuantum Yürüyüşü" },
+    { id: 1, icon: ICONS.qrng, cat: "crypto", tag: "ANU Vakum · QRNG", title: "Kuantum Rastgelelik Motoru" },
+    { id: 2, icon: ICONS.circuit, cat: "quantum", tag: "2-Kübit · Dolanıklık", title: "Kuantum Devre Simülatörü" },
+    { id: 3, icon: ICONS.cosmos, cat: "astro", tag: "ΛCDM · Friedmann", title: "Evren Yaşı Hesaplayıcı" },
+    { id: 4, icon: ICONS.key, cat: "crypto", tag: "QKD · Shor-Preskill", title: "Kuantum Şifreleme — BB84" },
+    { id: 5, icon: ICONS.delta, cat: "wave", tag: "Faz Uzayı · Sıkıştırma", title: "Heisenberg Belirsizlik" },
+    { id: 6, icon: ICONS.bh, cat: "astro", tag: "Kerr · Hawking · ISCO", title: "Kara Delik Fizik Simülatörü" },
+    { id: 7, icon: ICONS.doppler, cat: "astro", tag: "JWST · Görelilikçi z", title: "Kozmik Doppler Kayması" },
+    { id: 8, icon: ICONS.tele, cat: "quantum", tag: "Bell Ölçümü · Werner", title: "Kuantum Işınlanma" },
+    { id: 9, icon: ICONS.bloch, cat: "quantum", tag: "Rabi · T₁/T₂ Dekolerans", title: "Bloch Küresi" },
+    { id: 10, icon: ICONS.cat, cat: "wave", tag: "Zurek · Yoğunluk Matrisi", title: "Schrödinger'in Kedisi" },
+    { id: 11, icon: ICONS.tunnel, cat: "wave", tag: "Ramsauer · STM · WKB", title: "Kuantum Tünelleme" },
+    { id: 12, icon: ICONS.slit, cat: "wave", tag: "Fraunhofer · V²+D²≤1", title: "Çift Yarık Deneyi" },
+    { id: 13, icon: ICONS.walk, cat: "quantum", tag: "Balistik · Grover", title: "Kuantum Yürüyüşü" },
   ];
 
   const CATS = [
-    { id: "all", label: "Tümü (13)" },
-    { id: "quantum", label: "⚛ Kuantum" },
-    { id: "crypto", label: "🔐 Kripto" },
-    { id: "wave", label: "〰 Dalga" },
-    { id: "astro", label: "🌌 Astrofizik" },
+    { id: "all", label: "Tümü" },
+    { id: "quantum", label: "Kuantum" },
+    { id: "crypto", label: "Kripto" },
+    { id: "wave", label: "Dalga" },
+    { id: "astro", label: "Astrofizik" },
   ];
 
   let activeId = 1;
@@ -68,7 +83,7 @@
       const b = document.getElementById("qdock-prog-" + c.id);
       if (b) {
         const d = getProgress(c.id);
-        b.textContent = d >= 5 ? "5/5 ✓" : `${d}/5`;
+        b.textContent = d >= 5 ? "5/5" : `${d}/5`;
         b.classList.toggle("done", d >= 5);
       }
     });
@@ -87,7 +102,7 @@
     });
 
     if (!items.length) {
-      list.innerHTML = `<div style="padding:18px;text-align:center;font-size:12px;color:#8f897e">Eşleşen modül bulunamadı.</div>`;
+      list.innerHTML = `<div class="qdock-empty">Eşleşen enstrüman bulunamadı.</div>`;
       return;
     }
 
@@ -102,7 +117,7 @@
             <strong>${c.title}</strong>
             <small>${c.tag}</small>
           </span>
-          <span class="qdock-prog ${done >= 5 ? "done" : ""}" id="qdock-prog-${c.id}">${done >= 5 ? "5/5 ✓" : `${done}/5`}</span>
+          <span class="qdock-prog ${done >= 5 ? "done" : ""}" id="qdock-prog-${c.id}">${done}/5</span>
         </button>`;
       })
       .join("");
@@ -112,15 +127,11 @@
     const n = Math.max(1, Math.min(13, Number(id) || 1));
     activeId = n;
 
-    // Show only the active card in cockpit mode
     const cards = document.querySelectorAll("#qlab-stage > .tool-card");
     cards.forEach((card, idx) => {
-      const cardId = idx + 1;
-      const isTarget = cardId === n;
-      card.classList.toggle("cockpit-active", isTarget);
+      card.classList.toggle("cockpit-active", idx + 1 === n);
     });
 
-    // Ensure the module is opened via native tog(n)
     const tb = document.getElementById("tb" + n);
     if (tb && !tb.classList.contains("open") && typeof window.tog === "function") {
       await window.tog(n);
@@ -128,11 +139,12 @@
       window.QWorkbench.mount(n);
     }
 
-    // Update stage navigation bar
     const meta = CATALOG.find((c) => c.id === n);
     const titleEl = document.getElementById("qlab-stage-title");
     const tagEl = document.getElementById("qlab-stage-tag");
-    if (titleEl && meta) titleEl.textContent = `MOD-${String(n).padStart(2, "0")} · ${meta.title}`;
+    const numEl = document.getElementById("qlab-stage-num");
+    if (numEl) numEl.textContent = `MOD-${String(n).padStart(2, "0")}`;
+    if (titleEl && meta) titleEl.textContent = meta.title;
     if (tagEl && meta) tagEl.textContent = meta.tag;
 
     renderDockList();
@@ -165,7 +177,7 @@
         if (window.QLab && window.QLab.copy) window.QLab.copy(txt);
         else if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
         const orig = copyBtn.textContent;
-        copyBtn.textContent = "Kopyalandı ✓";
+        copyBtn.textContent = "Kopyalandı";
         setTimeout(() => (copyBtn.textContent = orig), 1600);
       });
     }
@@ -178,16 +190,15 @@
     const cards = Array.from(tw.querySelectorAll(":scope > .tool-card"));
     if (cards.length < 13) return;
 
-    // Create Cockpit Shell
     const cockpit = document.createElement("div");
     cockpit.id = "qlab-cockpit";
     cockpit.className = "qlab-cockpit";
     cockpit.innerHTML = `
-      <aside id="qlab-sidebar" class="qlab-sidebar" aria-label="Kuantum Modül Seçici">
+      <aside id="qlab-sidebar" class="qlab-sidebar" aria-label="Kuantum Enstrüman Seçici">
         <div class="qdock-head">
           <div class="qdock-head-top">
-            <span class="qdock-ey">ENSTRÜMAN KOKPİTİ</span>
-            <span class="qdock-count">13 MODÜL</span>
+            <span class="qdock-ey">ENSTRÜMAN KATALOĞU</span>
+            <span class="qdock-count">13</span>
           </div>
           <input id="qlab-search" class="qdock-search" type="search" placeholder="Modül veya kavram ara…" aria-label="Modül ara">
           <div class="qdock-cats" id="qlab-cats">
@@ -199,26 +210,24 @@
       <div id="qlab-stage" class="qlab-stage">
         <div class="qstage-bar">
           <div class="qstage-id">
-            <span class="qstage-dot" aria-hidden="true"></span>
+            <span class="qstage-num" id="qlab-stage-num">MOD-01</span>
             <div>
-              <strong id="qlab-stage-title">MOD-01 · Kuantum Rastgelelik Motoru</strong>
+              <strong id="qlab-stage-title">Kuantum Rastgelelik Motoru</strong>
               <small id="qlab-stage-tag">ANU Vakum · QRNG</small>
             </div>
           </div>
           <div class="qstage-nav">
-            <button type="button" class="qstage-btn" id="qlab-prev-mod">← Önceki</button>
-            <button type="button" class="qstage-btn" id="qlab-next-mod">Sonraki →</button>
+            <button type="button" class="qstage-btn" id="qlab-prev-mod" aria-label="Önceki modül">← Önceki</button>
+            <button type="button" class="qstage-btn" id="qlab-next-mod" aria-label="Sonraki modül">Sonraki →</button>
           </div>
         </div>
       </div>
     `;
 
-    // Move all 13 tool-cards into #qlab-stage cleanly (zero DOM ID changes!)
     const stage = cockpit.querySelector("#qlab-stage");
     cards.forEach((c) => stage.appendChild(c));
     tw.appendChild(cockpit);
 
-    // Wire events
     cockpit.querySelector("#qlab-search").addEventListener("input", (e) => {
       searchQuery = e.target.value || "";
       renderDockList();
@@ -235,7 +244,7 @@
     cockpit.querySelector("#qlab-dock-list").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-mod]");
       if (!btn) return;
-      selectModule(Number(btn.dataset.mod), window.innerWidth < 980);
+      selectModule(Number(btn.dataset.mod), window.innerWidth < 860);
     });
 
     cockpit.querySelector("#qlab-prev-mod").addEventListener("click", () => {
@@ -247,7 +256,6 @@
 
     initSdkBar();
 
-    // Check URL hash (#mod-2 etc.) or open Module 01 immediately
     const hashMatch = (location.hash || "").match(/mod-(\d+)/i);
     const startId = hashMatch ? Number(hashMatch[1]) : 1;
     selectModule(startId, false);

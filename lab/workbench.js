@@ -244,25 +244,25 @@
       <div class="qwb-shell" id="qwb-${n}" data-mod="${n}">
         <div class="qwb-bar">
           <div class="qwb-meta">
-            <span class="qwb-pill">${esc(cfg.code)} · DERİN ARAŞTIRMA (~${cfg.estMinutes} DK)</span>
-            <span class="qwb-timer"><span class="qwb-timer-dot"></span>Oturum: <strong id="qwb-time-${n}">00:00</strong> / 30:00</span>
+            <span class="qwb-pill">${esc(cfg.code)} · ~${cfg.estMinutes} DK PROTOKOL</span>
+            <span class="qwb-timer">Oturum <strong id="qwb-time-${n}">00:00</strong> / 30:00</span>
             <span class="qwb-prog-wrap">
               <span id="qwb-prog-txt-${n}">0/${cfg.missions.length} Görev</span>
               <span class="qwb-prog-track"><span class="qwb-prog-fill" id="qwb-prog-fill-${n}"></span></span>
             </span>
           </div>
           <div class="qwb-actions">
-            <button type="button" class="qwb-btn primary" data-act="snap">📸 Deney Kaydet</button>
-            <button type="button" class="qwb-btn" data-act="report">📄 Rapor (.md)</button>
+            <button type="button" class="qwb-btn primary" data-act="snap">Deney Kaydet</button>
+            <button type="button" class="qwb-btn" data-act="report">Rapor (.md)</button>
           </div>
         </div>
 
         <div class="qwb-tabs" role="tablist">
-          <button type="button" class="qwb-tab active" data-tab="live" role="tab">⚗ Senaryo &amp; Telemetri</button>
-          <button type="button" class="qwb-tab" data-tab="sweep" role="tab">📈 Parametre Tarayıcı</button>
-          <button type="button" class="qwb-tab" data-tab="missions" role="tab">🎯 Derin Görevler <span class="qwb-tab-badge" id="qwb-mbadge-${n}">0/${cfg.missions.length}</span></button>
-          <button type="button" class="qwb-tab" data-tab="theory" role="tab">∑ Teori &amp; Hesaplayıcı</button>
-          <button type="button" class="qwb-tab" data-tab="notebook" role="tab">📓 Defter &amp; Kod <span class="qwb-tab-badge" id="qwb-nbadge-${n}">0</span></button>
+          <button type="button" class="qwb-tab active" data-tab="live" role="tab">Senaryo &amp; Telemetri</button>
+          <button type="button" class="qwb-tab" data-tab="sweep" role="tab">Parametre Tarayıcı</button>
+          <button type="button" class="qwb-tab" data-tab="missions" role="tab">Derin Görevler <span class="qwb-tab-badge" id="qwb-mbadge-${n}">0/${cfg.missions.length}</span></button>
+          <button type="button" class="qwb-tab" data-tab="theory" role="tab">Teori &amp; Hesaplayıcı</button>
+          <button type="button" class="qwb-tab" data-tab="notebook" role="tab">Defter &amp; Kod <span class="qwb-tab-badge" id="qwb-nbadge-${n}">0</span></button>
         </div>
 
         <!-- TAB 1: SCENARIOS & LIVE TELEMETRY -->
@@ -342,7 +342,7 @@
             <span style="font-family:var(--fm,monospace);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan,#d4a853)">Deney Defteri Kayıtları</span>
             <button type="button" class="qwb-btn" data-act="clear-nb">Defteri Temizle</button>
           </div>
-          <input class="qwb-nb-note" id="qwb-nb-note-${n}" type="text" placeholder="Yeni kayıt için araştırmacı notu ekle (isteğe bağlı), sonra '📸 Deney Kaydet'e bas…">
+          <input class="qwb-nb-note" id="qwb-nb-note-${n}" type="text" placeholder="Yeni kayıt için araştırmacı notu ekle (isteğe bağlı), sonra 'Deney Kaydet'e bas…">
           <div id="qwb-nb-list-${n}"></div>
         </div>
       </div>
@@ -387,7 +387,7 @@
         return `<div class="qwb-mission ${isDone ? "done" : ""}" data-mid="${m.id}">
           <div class="qwb-mission-head">
             <span class="qwb-mission-title">${isDone ? "✓ " : ""}${esc(m.title)}</span>
-            <span class="qwb-mission-time">⏱ ${esc(m.est)}</span>
+            <span class="qwb-mission-time">${esc(m.est)}</span>
           </div>
           <p class="qwb-mission-desc">${esc(m.desc)}</p>
           <div class="qwb-mission-ctrl">
@@ -397,7 +397,7 @@
                 : ""
             }
             <button type="button" class="qwb-btn ${isDone ? "" : "primary"}" data-mcheck="${m.id}">${isDone ? "Tekrar Doğrula" : "Doğrula"}</button>
-            <button type="button" class="qwb-btn" data-mhint="${m.id}">💡 İpucu</button>
+            <button type="button" class="qwb-btn" data-mhint="${m.id}">İpucu</button>
           </div>
           <div class="qwb-mission-fb" id="qwb-mfb-${n}-${m.id}">${isDone ? "✓ Görev tamamlandı." : ""}</div>
           <div class="qwb-hint-box" id="qwb-mhint-${n}-${m.id}">${esc(m.hint)}</div>
@@ -413,7 +413,7 @@
     if (badge) badge.textContent = String(st.notebook.length);
     if (!list) return;
     if (!st.notebook.length) {
-      list.innerHTML = `<p style="font-size:12.5px;color:var(--muted,#9e988c);margin-top:10px">Henüz kayıt yok. Parametreleri değiştirip üstteki <strong>📸 Deney Kaydet</strong> butonuna basın.</p>`;
+      list.innerHTML = `<p style="font-size:12.5px;color:#a8a296;margin-top:10px">Henüz kayıt yok. Parametreleri değiştirip üstteki <strong>Deney Kaydet</strong> butonuna basın.</p>`;
       return;
     }
     const rows = st.notebook
@@ -691,7 +691,7 @@
             fb.className = "qwb-mission-fb " + (ok ? "ok" : "err");
             fb.textContent = ok
               ? "✓ Doğrulandı! Laboratuvar koşulu sağlandı."
-              : "✗ Koşul henüz sağlanmadı. İlgili senaryoyu çalıştırıp '📸 Deney Kaydet'e bastığınızdan emin olun.";
+              : "✗ Koşul henüz sağlanmadı. İlgili senaryoyu çalıştırıp 'Deney Kaydet'e bastığınızdan emin olun.";
           }
         }
         if (ok) {
