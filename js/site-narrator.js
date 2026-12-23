@@ -207,12 +207,12 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.55),0 12px
 .qt-pill:focus-visible,.qt-top:focus-visible,.qtp-btn:focus-visible,.qtp-close:focus-visible{outline:2px solid #d1925c;outline-offset:2px}
 .qt-pill-ic{color:#d1925c;display:inline-flex;align-items:center}
 
-.qt-top{width:42px;height:42px;border-radius:9999px;border:1px solid rgba(255,255,255,.13);
+.qt-top{width:42px;height:42px;margin:0;padding:0;box-sizing:border-box;border-radius:9999px;border:1px solid rgba(255,255,255,.13);
 background:linear-gradient(180deg,#1c1e26 0%,#111318 100%);color:#f2ede4;cursor:pointer;position:relative;
 box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.45);
 display:inline-flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
-transform:translateY(6px);transition:opacity .2s,transform .2s,border-color .15s}
-.qt-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+transform:scale(.9);transition:opacity .2s,transform .2s,border-color .15s}
+.qt-top.show{opacity:1;pointer-events:auto;transform:scale(1)}
 .qt-top:hover{border-color:rgba(209,146,92,.55);color:#d1925c}
 .qt-top svg{position:absolute;inset:3px;width:32px;height:32px;transform:rotate(-90deg);pointer-events:none}
 .qt-top circle{fill:none;stroke-width:1.5}
@@ -584,7 +584,8 @@ color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2
       const pct = Math.min(1, Math.max(0, window.scrollY / docH));
       const C = 100.53;
       if (ringFg) ringFg.style.strokeDashoffset = String(C * (1 - pct));
-      topBtn.classList.toggle("show", window.scrollY > 280);
+      const hasNativeBtt = !!document.getElementById("btt");
+      topBtn.classList.toggle("show", !hasNativeBtt && window.scrollY > 280);
     },
     { passive: true },
   );
