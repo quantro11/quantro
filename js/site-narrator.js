@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════
-   QUANTRO — SİTE TURU (EDİTORYAL SPOTLIGHT REHBERİ)
-   Advin Ajans (Driver.js) SVG cutout mimarisi + Quantro mat bakır dili:
-     · Sıfır emoji (1.5px stroke monokrom SVG ikonlar)
-     · Sıfır neon glow / sıfır gradient — mat obsidyen (#0e0f12) & bakır (#d1925c)
-     · KVKK çerez bandı (#qc-banner) açıkken otomatik yukarı kayar, asla çakışmaz
-     · İsteğe bağlı Türkçe/İngilizce Web Speech API sesli anlatım
+   QUANTRO — SİTE TURU & STÜDYO NEURAL ANLATICI
+   Özellikler:
+     · Gerçek stüdyo Neural Türkçe MP3 anlatım (Emel & Ahmet · 0 Google Translate!)
+     · Tüm tarayıcılarda (Chrome, Safari, Edge, mobil) birebir akıcı insan sesi
+     · Advin Ajans (Driver.js) SVG cutout spotlight + zamansız derin butonlar
+     · KVKK çerez bandı (#qc-banner) açıkken otomatik yukarı kayar
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -33,24 +33,28 @@
     "index.html": {
       tr: [
         {
+          audioId: "home-0",
           sel: "nav .nl, header a, nav",
           badge: "QUANTRO · AR-GE MERKEZİ",
           title: "Türkiye'nin İlk Halka Açık Kuantum Paketi",
           text: "Quantro, Kayseri merkezli bağımsız bir Kuantum Mekaniği ve Astrofizik AR-GE platformudur. Tüm simülatörler ve Python/JS paketleri MIT lisansıyla açık kaynaktır.",
         },
         {
+          audioId: "home-1",
           sel: "nav, header",
           badge: "ANA MENÜ",
           title: "Tek Çatı Altında Kuantum Ekosistemi",
           text: "Üst menüden 13 derin modüllü Kuantum Lab'a, dağıtık hesaplama ağı Quantro GRID'e, Bilim Sözlüğü'ne, 8 dilli Blog'a ve API dokümantasyonuna geçebilirsiniz.",
         },
         {
+          audioId: "home-2",
           sel: "#hero, .hero, main section:first-of-type",
           badge: "CANLI VAKUM TELEMETRİSİ",
           title: "Gerçek Kuantum Rastgelelik & Canlı Kübit",
           text: "Ana sayfa, Avustralya Ulusal Üniversitesi'nin (ANU) fiziksel kuantum vakum dalgalanmalarından canlı entropi akışı çeker ve tarayıcı içinde gerçek zamanlı kübit kontrolü sunar.",
         },
         {
+          audioId: "home-3",
           sel: "a[href*='quantro-lab'], .bento, main section:nth-of-type(2)",
           badge: "QUANTRO LAB · 13 ENSTRÜMAN",
           title: "30+ Dakikalık Bilimsel Çalışma İstasyonu",
@@ -58,6 +62,7 @@
           cta: { label: "Quantro Lab'ı Aç →", href: "quantro-lab.html" },
         },
         {
+          audioId: "home-4",
           sel: "a[href*='quantro-grid'], main section:nth-of-type(3), footer",
           badge: "QUANTRO GRID",
           title: "Tarayıcı Tabanlı Dağıtık Bilim Ağı",
@@ -65,6 +70,7 @@
           cta: { label: "GRID Ağına Katıl →", href: "quantro-grid.html" },
         },
         {
+          audioId: "home-5",
           sel: "#qtr-chat .qtr-btn, #qtr-chat",
           badge: "ARAŞTIRMA ASİSTANI",
           title: "ZENAI Araştırma Asistanı",
@@ -96,30 +102,35 @@
     "quantro-lab.html": {
       tr: [
         {
+          audioId: "lab-0",
           sel: ".qlab-flagship-ribbon, #hero .hc",
           badge: "QUANTRO LAB · v1.8",
           title: "Türkiye'nin İlk Halka Açık Kuantum Paketi",
           text: "13 derin enstrümanı tek bir bilimsel kokpitte birleştiren açık kaynak (MIT) kuantum ve astrofizik laboratuvarına hoş geldiniz.",
         },
         {
+          audioId: "lab-1",
           sel: "#qlab-sdk-bar",
           badge: "PYTHON & NODE SDK",
           title: "Tek Komutla Yerel Kurulum",
           text: "Tarayıcıda tasarladığınız devreleri ve analizleri pip install quantro veya npm install quantro-js ile kendi projelerinizde birebir çalıştırabilirsiniz.",
         },
         {
+          audioId: "lab-2",
           sel: "#qlab-sidebar",
           badge: "13 ENSTRÜMAN · 4 DİSİPLİN",
           title: "Enstrüman Kataloğu",
           text: "Sol panelden Kuantum, Kripto, Dalga ve Astrofizik kategorilerine göre filtreleyin; her modülün görev ilerlemesini canlı takip edin.",
         },
         {
+          audioId: "lab-3",
           sel: "#qlab-stage",
           badge: "ANA DENEY SAHNESİ",
           title: "Canlı Simülatör & 5 Sekmeli Protokol",
           text: "Seçtiğiniz enstrüman tam genişlikte açılır. Üstte canlı fizik simülatörü, hemen altında ise 30+ dakikalık derin araştırma sekmeleri yer alır.",
         },
         {
+          audioId: "lab-4",
           sel: ".qwb-tabs, .qwb-shell",
           badge: "ARAŞTIRMA MOTORU",
           title: "Parametre Tarayıcı, 65 Görev ve Rapor",
@@ -150,12 +161,14 @@
     default: {
       tr: [
         {
+          audioId: "def-0",
           sel: "nav, header",
           badge: "QUANTRO EKOSİSTEMİ",
           title: "Hızlı Gezinme Menüsü",
           text: "Üst menüden Quantro Lab (13 derin enstrüman), Quantro GRID, Araştırma, Bilim Sözlüğü, 8 dilli Blog ve API dokümantasyonuna geçebilirsiniz.",
         },
         {
+          audioId: "def-1",
           sel: "main, section, footer",
           badge: "QUANTRO LAB",
           title: "13 Derin Kuantum & Astrofizik Modülü",
@@ -176,80 +189,94 @@
   };
 
   const CSS = `
-/* ── Matte Editorial Floating Dock (Zero Glow, Zero Overlap) ── */
+/* ── Timeless Tactile Floating Dock ── */
 #qtr-tour-dock{position:fixed;left:22px;bottom:22px;z-index:10050;display:flex;align-items:center;gap:8px;
 font-family:var(--fb,'Inter','IBM Plex Sans',sans-serif);transition:bottom .22s ease}
 #qtr-tour-dock.above-cookie{bottom:86px}
 
-.qt-pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:3px;
-border:1px solid rgba(209,146,92,.45);background:#0e0f12;color:#ece7dd;cursor:pointer;
-font-family:var(--fm,'JetBrains Mono',monospace);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;
-transition:border-color .15s,color .15s,background .15s}
-.qt-pill:hover{border-color:#d1925c;color:#d1925c;background:#14151a}
+.qt-pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;
+border:1px solid rgba(255,255,255,.11);background:linear-gradient(180deg,#1a1c22 0%,#111318 100%);
+color:#f2ede4;cursor:pointer;font-family:var(--fb,'Inter',sans-serif);font-size:12.5px;font-weight:500;
+letter-spacing:.01em;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.45);
+transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s,background .16s,box-shadow .16s}
+.qt-pill:hover{transform:translateY(-1px);border-color:rgba(209,146,92,.55);
+background:linear-gradient(180deg,#21232b 0%,#15171d 100%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.55),0 12px 28px rgba(0,0,0,.5)}
+.qt-pill:active{transform:translateY(0) scale(.985)}
 .qt-pill:focus-visible,.qt-top:focus-visible,.qtp-btn:focus-visible,.qtp-close:focus-visible{outline:2px solid #d1925c;outline-offset:2px}
 .qt-pill-ic{color:#d1925c;display:inline-flex;align-items:center}
 
-.qt-top{width:38px;height:38px;border-radius:3px;border:1px solid rgba(236,231,221,.16);
-background:#0e0f12;color:#ece7dd;cursor:pointer;position:relative;
+.qt-top{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.11);
+background:linear-gradient(180deg,#1a1c22 0%,#111318 100%);color:#f2ede4;cursor:pointer;position:relative;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.45);
 display:inline-flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
 transform:translateY(6px);transition:opacity .2s,transform .2s,border-color .15s}
 .qt-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-.qt-top:hover{border-color:#d1925c;color:#d1925c}
-.qt-top svg{position:absolute;inset:2px;width:32px;height:32px;transform:rotate(-90deg);pointer-events:none}
+.qt-top:hover{border-color:rgba(209,146,92,.55);color:#d1925c}
+.qt-top svg{position:absolute;inset:3px;width:32px;height:32px;transform:rotate(-90deg);pointer-events:none}
 .qt-top circle{fill:none;stroke-width:1.5}
 .qt-top .qt-ring-bg{stroke:rgba(236,231,221,.1)}
-.qt-top .qt-ring-fg{stroke:#d1925c;stroke-linecap:butt;transition:stroke-dashoffset .12s linear}
+.qt-top .qt-ring-fg{stroke:#d1925c;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
 
 /* ── Full-Screen SVG Spotlight Overlay ── */
 #qtr-tour-overlay{position:fixed;inset:0;z-index:10060;pointer-events:none;opacity:0;transition:opacity .24s ease}
 #qtr-tour-overlay.active{opacity:1;pointer-events:auto}
 #qtr-tour-svg{position:fixed;inset:0;width:100vw;height:100vh;display:block}
-#qtr-tour-ring{position:fixed;z-index:10061;pointer-events:none;border-radius:4px;
-border:1.5px solid #d1925c;
+#qtr-tour-ring{position:fixed;z-index:10061;pointer-events:none;border-radius:10px;
+border:1.5px solid rgba(209,146,92,.9);
 transition:top .28s cubic-bezier(.16,1,.3,1),left .28s cubic-bezier(.16,1,.3,1),width .28s cubic-bezier(.16,1,.3,1),height .28s cubic-bezier(.16,1,.3,1),opacity .2s;
 opacity:0}
 #qtr-tour-ring.active{opacity:1}
 
-/* ── Architectural Matte Popover ── */
-#qtr-tour-pop{position:fixed;z-index:10062;width:min(368px,calc(100vw - 28px));
-background:#0e0f12;border:1px solid rgba(209,146,92,.45);border-top:2px solid #d1925c;
-border-radius:4px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.78);
+/* ── Refined Architectural Popover ── */
+#qtr-tour-pop{position:fixed;z-index:10062;width:min(380px,calc(100vw - 28px));
+background:linear-gradient(180deg,#16181e 0%,#0f1014 100%);
+border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 22px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 64px rgba(0,0,0,.82);
 color:#ece7dd;opacity:0;pointer-events:none;transform:translateY(6px);
 transition:top .28s cubic-bezier(.16,1,.3,1),left .28s cubic-bezier(.16,1,.3,1),opacity .2s ease,transform .22s ease}
 #qtr-tour-pop.active{opacity:1;pointer-events:auto;transform:translateY(0)}
 
 .qtp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.qtp-badge{font-family:var(--fm,'JetBrains Mono',monospace);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:#d1925c}
-.qtp-close{background:none;border:0;color:#a6a095;font-size:18px;cursor:pointer;line-height:1;padding:2px 6px}
-.qtp-close:hover{color:#ece7dd}
-.qtp-title{font-family:var(--fd,'Inter',Georgia,serif);font-size:18px;font-weight:500;color:#ece7dd;margin:0 0 7px;line-height:1.3}
-.qtp-desc{font-size:13px;line-height:1.6;color:#a6a095;margin:0 0 14px}
-.qtp-cta{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:6px 11px;border-radius:2px;
-border:1px solid rgba(209,146,92,.45);color:#d1925c;text-decoration:none;
-font-family:var(--fm,monospace);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+.qtp-badge{font-family:var(--fm,'JetBrains Mono',monospace);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#d1925c}
+.qtp-close{background:none;border:0;color:#a6a095;font-size:19px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
+.qtp-close:hover{color:#ece7dd;background:rgba(255,255,255,.06)}
+.qtp-title{font-family:var(--fd,'Inter',Georgia,serif);font-size:18px;font-weight:500;color:#f7f4ee;margin:0 0 8px;line-height:1.32;letter-spacing:-.01em}
+.qtp-desc{font-size:13.5px;line-height:1.62;color:#b0aaa0;margin:0 0 14px}
+.qtp-cta{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:7px 13px;border-radius:8px;
+border:1px solid rgba(209,146,92,.4);background:rgba(209,146,92,.1);color:#e2a976;text-decoration:none;
+font-size:12px;font-weight:500;transition:background .16s,color .16s}
 .qtp-cta:hover{background:#d1925c;color:#09090b}
 
-.qtp-dots{display:flex;gap:4px;margin-bottom:14px}
-.qtp-dot{height:2px;flex:1;background:rgba(236,231,221,.14);transition:background .2s}
+.qtp-voice-row{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;
+padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:9px}
+.qtp-voice-row.show{display:flex}
+.qtp-voice-lbl{font-size:11px;font-weight:500;color:#a6a095;white-space:nowrap}
+.qtp-voice-sel{flex:1;min-width:0;background:#0b0c0f;color:#ece7dd;border:1px solid rgba(255,255,255,.13);
+font-size:11.5px;padding:5px 8px;border-radius:6px}
+
+.qtp-dots{display:flex;gap:5px;margin-bottom:14px}
+.qtp-dot{height:3px;flex:1;border-radius:99px;background:rgba(236,231,221,.12);transition:background .2s}
 .qtp-dot.done{background:rgba(209,146,92,.45)}
 .qtp-dot.now{background:#d1925c}
 
-.qtp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;
-border-top:1px solid rgba(236,231,221,.09)}
-.qtp-count{font-family:var(--fm,monospace);font-size:10.5px;font-variant-numeric:tabular-nums;color:#a6a095}
+.qtp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;
+border-top:1px solid rgba(255,255,255,.08)}
+.qtp-count{font-family:var(--fm,monospace);font-size:11px;font-variant-numeric:tabular-nums;color:#a6a095}
 .qtp-btns{display:flex;align-items:center;gap:6px}
-.qtp-btn{padding:6px 11px;border-radius:2px;border:1px solid rgba(236,231,221,.17);background:#14151a;
-color:#ece7dd;font-family:var(--fm,monospace);font-size:10.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.qtp-btn:hover{border-color:#d1925c;color:#d1925c}
-.qtp-btn.primary{background:#d1925c;border-color:#d1925c;color:#09090b;font-weight:600}
-.qtp-btn.primary:hover{filter:brightness(1.06);color:#09090b}
-.qtp-btn.voice-on{border-color:#d1925c;color:#d1925c}
-.qtp-voice-row{display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
-padding:7px 9px;background:#14151a;border:1px solid rgba(236,231,221,.09);border-radius:2px}
-.qtp-voice-row.show{display:flex}
-.qtp-voice-lbl{font-family:var(--fm,monospace);font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:#a6a095;white-space:nowrap}
-.qtp-voice-sel{flex:1;min-width:0;background:#0e0f12;color:#ece7dd;border:1px solid rgba(236,231,221,.16);
-font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2px}
+.qtp-btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid rgba(255,255,255,.11);
+background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.02) 100%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.35);
+color:#ece7dd;font-family:var(--fb,'Inter',sans-serif);font-size:12px;font-weight:500;
+cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+transition:transform .14s cubic-bezier(.2,.8,.2,1),border-color .15s,background .15s}
+.qtp-btn:hover{border-color:rgba(255,255,255,.24);background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.04) 100%);transform:translateY(-1px)}
+.qtp-btn:active{transform:translateY(0) scale(.98)}
+.qtp-btn.primary{background:linear-gradient(180deg,#dca16e 0%,#c4834c 100%);border-color:rgba(255,220,185,.35);
+color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.4)}
+.qtp-btn.primary:hover{filter:brightness(1.06);color:#0b0a09}
+.qtp-btn.voice-on{border-color:rgba(209,146,92,.65);color:#e2a976}
 @media (max-width:600px){#qtr-tour-dock{left:14px;bottom:14px}#qtr-tour-dock.above-cookie{bottom:104px}}`;
 
   const st = document.createElement("style");
@@ -275,7 +302,7 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
 
     <div id="qtr-tour-overlay" aria-hidden="true">
       <svg id="qtr-tour-svg" preserveAspectRatio="none">
-        <path id="qtr-tour-mask" fill="rgba(5, 6, 9, 0.74)" fill-rule="evenodd"></path>
+        <path id="qtr-tour-mask" fill="rgba(5, 6, 9, 0.72)" fill-rule="evenodd"></path>
       </svg>
     </div>
     <div id="qtr-tour-ring" aria-hidden="true"></div>
@@ -288,14 +315,17 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
       <p class="qtp-desc" id="qtp-desc">—</p>
       <div id="qtp-cta-slot"></div>
       <div class="qtp-voice-row" id="qtp-voice-row">
-        <span class="qtp-voice-lbl">Anlatıcı</span>
-        <select class="qtp-voice-sel" id="qtp-voice-sel" aria-label="Anlatıcı sesi seç"></select>
+        <span class="qtp-voice-lbl">Stüdyo Ses</span>
+        <select class="qtp-voice-sel" id="qtp-voice-sel" aria-label="Anlatıcı sesi seç">
+          <option value="emel">Emel · Doğal Stüdyo (Kadın)</option>
+          <option value="ahmet">Ahmet · Doğal Stüdyo (Erkek)</option>
+        </select>
       </div>
       <div class="qtp-dots" id="qtp-dots"></div>
       <div class="qtp-foot">
         <span class="qtp-count" id="qtp-count">1 / 1</span>
         <div class="qtp-btns">
-          <button type="button" class="qtp-btn" id="qtp-voice" title="Sesli Anlatım" aria-label="Sesli Anlatım">${IC_VOL_OFF}</button>
+          <button type="button" class="qtp-btn" id="qtp-voice" title="Stüdyo Sesli Anlatım" aria-label="Sesli Anlatım">${IC_VOL_OFF}</button>
           <button type="button" class="qtp-btn" id="qtp-prev">Geri</button>
           <button type="button" class="qtp-btn primary" id="qtp-next">İleri →</button>
         </div>
@@ -323,18 +353,19 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
   const topBtn = root.querySelector("#qt-top");
   const ringFg = root.querySelector("#qt-ring-fg");
 
-  const VOICE_STORE_KEY = "qtr_narrator_voice_v1";
+  const VOICE_KEY = "qtr_studio_voice_v2";
   let active = false;
   let stepIdx = 0;
   let voiceOn = false;
   let currentTarget = null;
-  let speechQueueTimer = null;
-  let selectedVoiceURI = "";
+  let currentAudio = null;
+  let selectedVoice = "emel";
   try {
-    selectedVoiceURI = localStorage.getItem(VOICE_STORE_KEY) || "";
+    const saved = localStorage.getItem(VOICE_KEY);
+    if (saved === "emel" || saved === "ahmet") selectedVoice = saved;
   } catch (e) {}
+  if (voiceSel) voiceSel.value = selectedVoice;
 
-  // Automatically avoid KVKK cookie banner overlap
   function syncCookieOffset() {
     const cb = document.getElementById("qc-banner");
     dock.classList.toggle("above-cookie", !!(cb && cb.classList.contains("show")));
@@ -351,102 +382,14 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
     return raw.filter((s) => !s.sel || document.querySelector(s.sel));
   }
 
-  function scoreVoice(v, lang) {
-    const name = (v.name || "").toLowerCase();
-    const vl = (v.lang || "").toLowerCase();
-    const want = lang === "en" ? "en" : "tr";
-    if (!vl.startsWith(want)) return -1000;
-    let s = 10;
-    if (/natural|neural|online/.test(name)) s += 120;
-    if (/enhanced|premium|siri|studio/.test(name)) s += 95;
-    if (want === "tr") {
-      if (/\bahmet\b/.test(name)) s += 70; // Microsoft Ahmet Online (Natural) — belgesel tonu
-      if (/\bemel\b/.test(name)) s += 68; // Microsoft Emel Online (Natural) — akıcı stüdyo ses
-      if (/\byelda\b|\bcem\b/.test(name)) s += 55; // Apple macOS/iOS kaliteli Türkçe sesler
-      if (/tolga/.test(name)) s += 15;
-    } else {
-      if (/aria|guy|jenny|andrew|samantha|daniel/.test(name)) s += 60;
-    }
-    if (/google/.test(name)) s -= 45; // Google Translate benzeri robotik sesi en sona it
-    if (/espeak|compact/.test(name)) s -= 80;
-    return s;
-  }
-
-  function getRankedVoices() {
-    if (!window.speechSynthesis) return [];
-    const lang = detectLang();
-    const all = window.speechSynthesis.getVoices() || [];
-    return all
-      .map((v) => ({ v, score: scoreVoice(v, lang) }))
-      .filter((x) => x.score > -500)
-      .sort((a, b) => b.score - a.score)
-      .map((x) => x.v);
-  }
-
-  function formatVoiceLabel(v) {
-    let n = (v.name || "Sistem Sesi")
-      .replace(/Microsoft\s+/i, "")
-      .replace(/\s*-\s*Turkish\s*\(Turkey\)/i, "")
-      .replace(/\s*Online\s*\(Natural\)/i, " · Doğal Stüdyo");
-    return n;
-  }
-
-  function populateVoices() {
-    const list = getRankedVoices();
-    if (!voiceSel) return;
-    if (!list.length) {
-      voiceSel.innerHTML = `<option value="">Tarayıcı Varsayılan Sesi</option>`;
-      return;
-    }
-    voiceSel.innerHTML = list
-      .map((v) => `<option value="${v.voiceURI}">${formatVoiceLabel(v)}</option>`)
-      .join("");
-    const saved = list.find((v) => v.voiceURI === selectedVoiceURI);
-    const chosen = saved || list[0];
-    selectedVoiceURI = chosen.voiceURI;
-    voiceSel.value = selectedVoiceURI;
-  }
-
-  if (window.speechSynthesis) {
-    populateVoices();
-    if ("onvoiceschanged" in window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-  }
-
-  if (voiceSel) {
-    voiceSel.addEventListener("change", () => {
-      selectedVoiceURI = voiceSel.value;
-      try {
-        localStorage.setItem(VOICE_STORE_KEY, selectedVoiceURI);
-      } catch (e) {}
-      if (voiceOn) {
-        const s = getSteps()[stepIdx];
-        if (s) speak(s.title + ". " + s.text);
-      }
-    });
-  }
-
-  function cleanForSpeech(text) {
-    return String(text || "")
-      .replace(/v(\d+)\.(\d+)/gi, "versiyon $1 nokta $2")
-      .replace(/\bANU\b/g, "A N U")
-      .replace(/\bMIT\b/g, "M I T")
-      .replace(/\bSDK\b/g, "S D K")
-      .replace(/\bAPI\b/g, "A P I")
-      .replace(/\bCSV\b/g, "C S V")
-      .replace(/\bGRID\b/g, "Grid")
-      .replace(/AR-GE/g, "Arge")
-      .replace(/ΛCDM/g, "Lambda C D M")
-      .replace(/pip install quantro/gi, "pip install kuantro")
-      .replace(/npm install quantro-js/gi, "n p m install kuantro j s")
-      .replace(/[·|→←]/g, ", ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
   function stopSpeech() {
-    clearTimeout(speechQueueTimer);
+    if (currentAudio) {
+      try {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      } catch (e) {}
+      currentAudio = null;
+    }
     if (window.speechSynthesis) {
       try {
         window.speechSynthesis.cancel();
@@ -454,39 +397,40 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
     }
   }
 
-  function speak(rawText) {
-    stopSpeech();
+  function speakFallback(text) {
     if (!voiceOn || !window.speechSynthesis) return;
-    const cleaned = cleanForSpeech(rawText);
-    const chunks = cleaned
-      .split(/(?<=[.!?])\s+/)
-      .map((c) => c.trim())
-      .filter(Boolean);
-    if (!chunks.length) return;
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = detectLang() === "en" ? "en-US" : "tr-TR";
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
 
-    const list = getRankedVoices();
-    const voice = list.find((v) => v.voiceURI === selectedVoiceURI) || list[0] || null;
-    const isNeural = voice && /natural|neural|online|enhanced|premium/i.test(voice.name || "");
-
-    let i = 0;
-    function nextChunk() {
-      if (!voiceOn || !active || i >= chunks.length) return;
-      try {
-        const u = new SpeechSynthesisUtterance(chunks[i++]);
-        if (voice) u.voice = voice;
-        u.lang = (voice && voice.lang) || (detectLang() === "en" ? "en-US" : "tr-TR");
-        // Doğal belgesel temposu: robotik hızlı okuma yerine sakin, sıcak ton
-        u.rate = isNeural ? 0.98 : 0.94;
-        u.pitch = isNeural ? 1.0 : 0.96;
-        u.onend = () => {
-          if (i < chunks.length && voiceOn && active) {
-            speechQueueTimer = setTimeout(nextChunk, 220);
-          }
-        };
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+  function playStepAudio(step) {
+    stopSpeech();
+    if (!voiceOn || !step) return;
+    // Studio-rendered Neural Turkish MP3 playback (works identically in Chrome, Safari, Edge, mobile)
+    if (step.audioId && detectLang() === "tr") {
+      const src = `audio/tour/${selectedVoice}-${step.audioId}.mp3`;
+      const audio = new Audio(src);
+      currentAudio = audio;
+      audio.play().catch(() => {
+        if (currentAudio === audio) speakFallback(step.title + ". " + step.text);
+      });
+      return;
     }
-    nextChunk();
+    speakFallback(step.title + ". " + step.text);
+  }
+
+  if (voiceSel) {
+    voiceSel.addEventListener("change", () => {
+      selectedVoice = voiceSel.value === "ahmet" ? "ahmet" : "emel";
+      try {
+        localStorage.setItem(VOICE_KEY, selectedVoice);
+      } catch (e) {}
+      if (voiceOn) playStepAudio(getSteps()[stepIdx]);
+    });
   }
 
   function buildCutoutPath(r) {
@@ -495,7 +439,7 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
     const outer = `M 0 0 H ${W} V ${H} H 0 Z`;
     if (!r) return outer;
     const pad = 8;
-    const rad = 4;
+    const rad = 10;
     const x = Math.max(4, r.left - pad);
     const y = Math.max(4, r.top - pad);
     const w = Math.min(W - 8, r.width + pad * 2);
@@ -508,8 +452,8 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
   function positionPopover(rect) {
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const pw = pop.offsetWidth || 368;
-    const ph = pop.offsetHeight || 210;
+    const pw = pop.offsetWidth || 380;
+    const ph = pop.offsetHeight || 220;
     const gap = 16;
 
     if (!rect) {
@@ -589,7 +533,7 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
     }
     setTimeout(updateGeometry, 60);
     setTimeout(updateGeometry, 360);
-    if (voiceOn) speak(s.title + ". " + s.text);
+    if (voiceOn) playStepAudio(s);
   }
 
   function startTour() {
@@ -625,9 +569,7 @@ font-family:var(--fm,monospace);font-size:10.5px;padding:4px 6px;border-radius:2
     voiceBtn.innerHTML = voiceOn ? IC_VOL_ON : IC_VOL_OFF;
     if (voiceRow) voiceRow.classList.toggle("show", voiceOn);
     if (voiceOn) {
-      populateVoices();
-      const s = getSteps()[stepIdx];
-      if (s) speak(s.title + ". " + s.text);
+      playStepAudio(getSteps()[stepIdx]);
     } else {
       stopSpeech();
     }
