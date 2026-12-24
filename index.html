@@ -52,7 +52,7 @@
         "@type": "ResearchProject",
         "name": "Quantro ARGE Merkezi",
         "alternateName": "Quantro",
-        "description": "Kuantum mekaniği ve astrofizik alanlarında bağımsız araştırmalar yürüten ARGE merkezi. Kuantum rastgelelik, devre simülatörü ve BB84 dahil 9 interaktif araç.",
+        "description": "Kuantum mekaniği ve astrofizik alanlarında bağımsız araştırmalar yürüten ARGE merkezi. Kuantum rastgelelik, devre simülatörü, BB84 ve astrofizik dahil 13 derin interaktif modül.",
         "url": "https://quantro-1.vercel.app/",
         "logo": "https://quantro-1.vercel.app/img/icon-192.png",
         "image": "https://quantro-1.vercel.app/img/og-quantro.png",
@@ -1168,7 +1168,7 @@
         let frame = 0;
         function animate(ms) {
           _th.raf = requestAnimationFrame(animate);
-          if (_thLost) return;
+          if (_thLost || document.hidden) return;
           if (reduceMotion && frame++ % animStep) return;
           const t = ms * 0.001;
 

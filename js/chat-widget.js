@@ -6,7 +6,9 @@
   if (document.getElementById("qtr-chat")) return;
 
   const CSS = `
-#qtr-chat{position:fixed;right:20px;bottom:20px;z-index:9998;font-family:var(--fb,sans-serif)}
+#qtr-chat{position:fixed;right:20px;bottom:20px;z-index:10050;font-family:var(--fb,sans-serif);transition:bottom .22s ease}
+#qtr-chat.above-cookie{bottom:86px}
+@media (max-width:600px){#qtr-chat.above-cookie{bottom:104px}}
 #qtr-chat .qtr-btn{width:50px;height:50px;border-radius:9999px;border:1px solid rgba(255,226,196,.38);
 background:linear-gradient(180deg,#e3aa77 0%,#bd7b43 100%);color:#0b0a09;
 cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -68,6 +70,18 @@ background:rgba(209,146,92,.12);color:#e2a976;cursor:pointer;font-size:12px}
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4Zm-3.5 6.5h7v1.6h-7v-1.6Zm0 3.2h4.5v1.6H8.5v-1.6Z"/></svg>
     </button>`;
   document.body.appendChild(root);
+
+  function syncChatCookieOffset() {
+    const cb = document.getElementById("qc-banner");
+    root.classList.toggle("above-cookie", !!(cb && cb.classList.contains("show")));
+  }
+  syncChatCookieOffset();
+  new MutationObserver(syncChatCookieOffset).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"],
+  });
 
   const log = root.querySelector("#qtr-log");
   const form = root.querySelector("#qtr-form");

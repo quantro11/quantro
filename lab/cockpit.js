@@ -217,6 +217,9 @@
             </div>
           </div>
           <div class="qstage-nav">
+            <button type="button" class="qstage-btn" id="qlab-share-mod" title="Bu modülü linkle paylaş">Paylaş</button>
+            <button type="button" class="qstage-btn" id="qlab-backup-btn" title="İlerlemeyi JSON olarak yedekle">Yedekle</button>
+            <button type="button" class="qstage-btn" id="qlab-cert-btn" title="Araştırma özet sertifikası indir (SVG)">Sertifika</button>
             <button type="button" class="qstage-btn" id="qlab-prev-mod" aria-label="Önceki modül">← Önceki</button>
             <button type="button" class="qstage-btn" id="qlab-next-mod" aria-label="Sonraki modül">Sonraki →</button>
           </div>
@@ -252,6 +255,74 @@
     });
     cockpit.querySelector("#qlab-next-mod").addEventListener("click", () => {
       selectModule(activeId >= 13 ? 1 : activeId + 1, false);
+    });
+
+    // Linkle Paylaş (modül + güncel URL)
+    cockpit.querySelector("#qlab-share-mod").addEventListener("click", () => {
+      const shareUrl = location.origin + location.pathname + "#mod-" + activeId;
+      if (window.QLab && window.QLab.copy) {
+        window.QLab.copy(shareUrl);
+        window.QLab.toast("Modül linki kopyalandı (#mod-" + activeId + ")");
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
+      }
+    });
+
+    // İlerleme Yedekle (.json)
+    cockpit.querySelector("#qlab-backup-btn").addEventListener("click", () => {
+      const data = localStorage.getItem("qwb_state_v1") || "{}";
+      const blob = new Blob([data], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "quantro-lab-ilerleme.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (window.QLab && window.QLab.toast) window.QLab.toast("İlerleme yedeği indirildi (.json)");
+    });
+
+    // Araştırma Sertifikası / Özet Kartı (.svg)
+    cockpit.querySelector("#qlab-cert-btn").addEventListener("click", () => {
+      let totalDone = 0;
+      let totalSec = 0;
+      try {
+        const st = JSON.parse(localStorage.getItem("qwb_state_v1") || "{}");
+        for (let i = 1; i <= 13; i++) {
+          if (st[i]) {
+            totalSec += st[i].seconds || 0;
+            if (st[i].done) totalDone += Object.values(st[i].done).filter(Boolean).length;
+          }
+        }
+      } catch (e) {}
+      const mins = Math.floor(totalSec / 60);
+      const dateStr = new Date().toLocaleDateString("tr-TR");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#090a0d"/>
+  <rect x="28" y="28" width="904" height="484" rx="18" fill="#0f1015" stroke="#d1925c" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="72" y="96" fill="#d1925c" font-family="monospace" font-size="14" letter-spacing="3">QUANTRO ARGE · TÜRKİYE'NİN İLK HALKA AÇIK KUANTUM PAKETİ</text>
+  <text x="72" y="168" fill="#f0ece4" font-family="Georgia,serif" font-size="44">Kuantum Laboratuvarı</text>
+  <text x="72" y="216" fill="#f0ece4" font-family="Georgia,serif" font-size="44">Araştırma Oturum Kartı</text>
+  <line x1="72" y1="256" x2="888" y2="256" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="72" y="316" fill="#a6a095" font-family="monospace" font-size="13">TAMAMLANAN GÖREV</text>
+  <text x="72" y="362" fill="#f0ece4" font-family="monospace" font-size="38">${totalDone} / 65</text>
+  <text x="360" y="316" fill="#a6a095" font-family="monospace" font-size="13">AKTİF LAB SÜRESİ</text>
+  <text x="360" y="362" fill="#d1925c" font-family="monospace" font-size="38">${mins} dk</text>
+  <text x="640" y="316" fill="#a6a095" font-family="monospace" font-size="13">TARİH</text>
+  <text x="640" y="362" fill="#f0ece4" font-family="monospace" font-size="28">${dateStr}</text>
+  <text x="72" y="468" fill="#a6a095" font-family="monospace" font-size="12">quantro-1.vercel.app/quantro-lab.html · MIT Açık Kaynak</text>
+</svg>`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "quantro-lab-sertifika.svg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (window.QLab && window.QLab.toast) window.QLab.toast("Araştırma sertifikası indirildi (.svg)");
     });
 
     initSdkBar();

@@ -251,7 +251,7 @@ if (window.THREE && document.getElementById("hero-canvas")) {
 
     function animate(ms) {
       _lh.raf = requestAnimationFrame(animate);
-      if (_lhLost) return;
+      if (_lhLost || document.hidden) return;
       if (mq.matches) return;
       const t = ms * 0.001;
       for (let i = 0; i < vN; i++) {

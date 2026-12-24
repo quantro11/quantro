@@ -2876,3 +2876,34 @@ footer {
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   UX & RESPONSIVE POLISH (Desktop Burger, Duplicate Lang, Mobile Tel)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (min-width: 1025px) {
+  .nav-burger {
+    display: none !important;
+  }
+}
+
+/* Ana sayfada üst telemetri barında TR/EN zaten var — navbar'da çift buton gizle */
+.qtr-telemetry-bar ~ #nav #langbtn {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .qtr-tel-left > .qtr-tel-sep,
+  .qtr-tel-left > span:not(.qtr-tel-pulse):not(.qtr-tel-label) {
+    display: none !important;
+  }
+  .qtr-tel-inner {
+    gap: 8px;
+  }
+  .qtr-tel-label {
+    font-size: 10px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55vw;
+  }
+}

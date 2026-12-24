@@ -79,18 +79,21 @@
       ],
       en: [
         {
+          audioId: "en-home-0",
           sel: "nav .nl, header a, nav",
           badge: "QUANTRO · R&D CENTER",
           title: "Turkey's First Public Quantum Package",
           text: "Quantro is an independent Quantum Mechanics & Astrophysics R&D platform. Every simulator and Python/JS library is open-source under MIT.",
         },
         {
+          audioId: "en-home-1",
           sel: "#hero, .hero, main section:first-of-type",
           badge: "LIVE VACUUM TELEMETRY",
           title: "Real Quantum Entropy & Interactive Qubit",
           text: "Streams live quantum vacuum fluctuations from ANU and lets you manipulate a live qubit directly in the browser.",
         },
         {
+          audioId: "en-home-2",
           sel: "a[href*='quantro-lab'], .bento, main section:nth-of-type(2)",
           badge: "QUANTRO LAB · 13 INSTRUMENTS",
           title: "30+ Minute Research Workbenches",
@@ -139,18 +142,21 @@
       ],
       en: [
         {
+          audioId: "en-lab-0",
           sel: ".qlab-flagship-ribbon, #hero .hc",
           badge: "QUANTRO LAB · v1.8",
           title: "Turkey's First Public Quantum Package",
           text: "Welcome to the Quantro Research Cockpit — 13 open-source scientific workbenches built for deep interactive experimentation.",
         },
         {
+          audioId: "en-lab-1",
           sel: "#qlab-sidebar",
           badge: "13 INSTRUMENTS",
           title: "Filterable Instrument Catalog",
           text: "Filter across Quantum, Cryptography, Wave Mechanics, and Astrophysics while tracking live mission completion.",
         },
         {
+          audioId: "en-lab-2",
           sel: ".qwb-tabs, .qwb-shell",
           badge: "RESEARCH ENGINE",
           title: "Sweeps, Verified Missions & Reports",
@@ -178,6 +184,7 @@
       ],
       en: [
         {
+          audioId: "en-def-0",
           sel: "nav, header",
           badge: "QUANTRO ECOSYSTEM",
           title: "Quick Navigation",
@@ -410,9 +417,12 @@ color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2
   function playStepAudio(step) {
     stopSpeech();
     if (!voiceOn || !step) return;
-    // Studio-rendered Neural Turkish MP3 playback (works identically in Chrome, Safari, Edge, mobile)
-    if (step.audioId && detectLang() === "tr") {
-      const src = `audio/tour/${selectedVoice}-${step.audioId}.mp3`;
+    // Studio-rendered Neural MP3 playback (TR: Emel/Ahmet, EN: Aria)
+    if (step.audioId) {
+      const isEn = step.audioId.startsWith("en-");
+      const src = isEn
+        ? `audio/tour/${step.audioId}.mp3`
+        : `audio/tour/${selectedVoice}-${step.audioId}.mp3`;
       const audio = new Audio(src);
       currentAudio = audio;
       audio.play().catch(() => {
