@@ -349,53 +349,63 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
       title: "Kuantum Devre, Dolanıklık & Gürültü Laboratuvarı",
       estMinutes: 40,
       readLive() {
+        const comp = window.QuantumComposer ? window.QuantumComposer.getState() : null;
+        const nQ = comp ? comp.n : 2;
+        const ops = comp ? comp.ops : [];
         let g0 = 0,
           g1 = 0;
         if (typeof window.circ !== "undefined" && Array.isArray(window.circ)) {
-          g0 = window.circ[0].length;
-          g1 = window.circ[1].length;
+          g0 = window.circ[0] ? window.circ[0].length : 0;
+          g1 = window.circ[1] ? window.circ[1].length : 0;
         }
         let entropy = 0;
         let probs = [1, 0, 0, 0];
-        if (window.Quantro && typeof window.circ !== "undefined") {
-          const qc = new window.Quantro.QuantumCircuit(2);
-          window.circ[0].forEach((g) => {
-            if (g.g === "H") qc.h(0);
-            else if (g.g === "X") qc.x(0);
-            else if (g.g === "Z") qc.z(0);
-            else if (g.g === "CNOT") qc.cx(0, 1);
-          });
-          window.circ[1].forEach((g) => {
-            if (g.g === "H") qc.h(1);
-            else if (g.g === "X") qc.x(1);
-            else if (g.g === "Z") qc.z(1);
-          });
+        if (window.Quantro) {
+          const qc = new window.Quantro.QuantumCircuit(nQ);
+          if (ops.length) {
+            ops.forEach((op) => {
+              if (op.g === "H") qc.h(op.q);
+              else if (op.g === "X") qc.x(op.q);
+              else if (op.g === "Y") qc.y(op.q);
+              else if (op.g === "Z") qc.z(op.q);
+              else if (op.g === "RY") qc.ry(Math.PI / 4, op.q);
+              else if (op.g === "CNOT") qc.cx(op.q, op.t);
+              else if (op.g === "CZ") qc.cz(op.q, op.t);
+            });
+          } else if (typeof window.circ !== "undefined") {
+            window.circ[0].forEach((g) => {
+              if (g.g === "H") qc.h(0);
+              else if (g.g === "X") qc.x(0);
+              else if (g.g === "Z") qc.z(0);
+              else if (g.g === "CNOT") qc.cx(0, 1);
+            });
+            window.circ[1].forEach((g) => {
+              if (g.g === "H") qc.h(1);
+              else if (g.g === "X") qc.x(1);
+              else if (g.g === "Z") qc.z(1);
+            });
+          }
           probs = qc.probabilities();
-          // Reduced density matrix von Neumann entropy for 2-qubit pure state:
-          // Concurrence C = 2|a00*a11 - a01*a10|
-          const sv = qc.state || qc._state || null;
-          if (sv && sv.length >= 4) {
-            const getRe = (x) => (typeof x === "number" ? x : x.re || 0);
-            const getIm = (x) => (typeof x === "number" ? 0 : x.im || 0);
-            const r0 = getRe(sv[0]) * getRe(sv[3]) - getIm(sv[0]) * getIm(sv[3]);
-            const i0 = getRe(sv[0]) * getIm(sv[3]) + getIm(sv[0]) * getRe(sv[3]);
-            const r1 = getRe(sv[1]) * getRe(sv[2]) - getIm(sv[1]) * getIm(sv[2]);
-            const i1 = getRe(sv[1]) * getIm(sv[2]) + getIm(sv[1]) * getRe(sv[2]);
+          const sv = qc.state || null;
+          if (nQ === 2 && sv && sv.length >= 4) {
+            const r0 = sv[0].re * sv[3].re - sv[0].im * sv[3].im;
+            const i0 = sv[0].re * sv[3].im + sv[0].im * sv[3].re;
+            const r1 = sv[1].re * sv[2].re - sv[1].im * sv[2].im;
+            const i1 = sv[1].re * sv[2].im + sv[1].im * sv[2].re;
             const conc = Math.min(1, 2 * Math.hypot(r0 - r1, i0 - i1));
             const lam = (1 + Math.sqrt(Math.max(0, 1 - conc * conc))) / 2;
             entropy = h2(lam);
-          } else {
-            const hasH = window.circ[0].some((x) => x.g === "H");
-            const hasC = window.circ[0].some((x) => x.g === "CNOT");
-            entropy = hasH && hasC ? 1.0 : 0.0;
+          } else if (nQ > 2) {
+            const hasEnt = ops.some((o) => o.g === "CNOT" || o.g === "CZ") && ops.some((o) => o.g === "H");
+            entropy = hasEnt ? 1.0 : 0.0;
           }
         }
         return {
-          params: { q0Kapilar: g0, q1Kapilar: g1, p00: probs[0].toFixed(3), p11: probs[3].toFixed(3) },
+          params: { kubit: nQ, kapiSayisi: ops.length || g0 + g1, q0Kapilar: g0, q1Kapilar: g1 },
           metrics: [
-            { k: "Devre Derinliği", v: Math.max(g0, g1) + " katman" },
+            { k: "Aktif Kübit / Kapı", v: `${nQ}q · ${ops.length || g0 + g1} kapı` },
             { k: "Dolanıklık S(ρ_A)", v: entropy.toFixed(3) + " ebit" },
-            { k: "Bell Durumu?", v: entropy > 0.95 ? "Maks. Dolanık ✓" : entropy > 0.05 ? "Kısmi Dolanık" : "Ayrılabilir" },
+            { k: "Durum Sınıfı", v: entropy > 0.95 ? (nQ > 2 ? `GHZ-${nQ} Dolanık` : "Maks. Dolanık") : entropy > 0.05 ? "Kısmi Dolanık" : "Ayrılabilir" },
             { k: "CHSH Üst Sınırı", v: (2 * Math.sqrt(1 + entropy)).toFixed(3) },
           ],
         };
@@ -593,15 +603,23 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
         },
       },
       codeGen(live) {
+        const comp = window.QuantumComposer ? window.QuantumComposer.getState() : null;
+        const nQ = comp ? comp.n : 2;
+        const ops = comp && comp.ops.length ? comp.ops : [{ g: "H", q: 0 }, { g: "CNOT", q: 0, t: 1 }];
+        const opLines = ops
+          .map((o) => {
+            if (o.g === "CNOT") return `qc.cx(${o.q}, ${o.t})`;
+            if (o.g === "CZ") return `qc.cz(${o.q}, ${o.t})`;
+            if (o.g === "RY") return `qc.ry(0.7854, ${o.q})`;
+            return `qc.${o.g.toLowerCase()}(${o.q})`;
+          })
+          .join("\n");
         return `import quantro as qtr
 
-# Quantro MOD-02 · 2-Kübit Devre & OpenQASM 2.0 Çıktısı
-qc = qtr.QuantumCircuit(2)
-qc.h(0)
-qc.cx(0, 1)  # Bell |Phi+> oluştur
-probs = qc.get_probabilities()
-print("Ölçüm Olasılıkları:", probs)
-print("Devre derinliği (aktif):", ${live.params.q0Kapilar}, "/", ${live.params.q1Kapilar})
+# Quantro MOD-02 · ${nQ}-Kübit Devre & OpenQASM 2.0 Çıktısı
+qc = qtr.QuantumCircuit(${nQ})
+${opLines}
+print("Ölçüm Olasılıkları:", qc.get_probabilities())
 print(qc.to_qasm())`;
       },
     },

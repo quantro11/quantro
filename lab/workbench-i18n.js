@@ -146,6 +146,15 @@
       };
       window.toggleLang.__qwbHooked = true;
     }
+    if (window.QWorkbench && typeof window.QWorkbench.mount === "function" && !window.QWorkbench.mount.__i18nHooked) {
+      const origMount = window.QWorkbench.mount;
+      window.QWorkbench.mount = function () {
+        const r = origMount.apply(this, arguments);
+        setTimeout(applyCockpitI18n, 20);
+        return r;
+      };
+      window.QWorkbench.mount.__i18nHooked = true;
+    }
     applyCockpitI18n();
   }
 

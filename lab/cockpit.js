@@ -325,6 +325,22 @@
       if (window.QLab && window.QLab.toast) window.QLab.toast("Araştırma sertifikası indirildi (.svg)");
     });
 
+    // Ctrl+K / Cmd+K klavye kısayolu: Enstrüman aramaya anında odaklan
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        const inp = document.getElementById("qlab-search");
+        if (inp) {
+          e.preventDefault();
+          inp.focus();
+          inp.select();
+        }
+      } else if (e.altKey && e.key === "ArrowRight") {
+        selectModule(activeId >= 13 ? 1 : activeId + 1, false);
+      } else if (e.altKey && e.key === "ArrowLeft") {
+        selectModule(activeId <= 1 ? 13 : activeId - 1, false);
+      }
+    });
+
     initSdkBar();
 
     const hashMatch = (location.hash || "").match(/mod-(\d+)/i);
