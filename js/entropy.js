@@ -61,6 +61,14 @@
 
   var host = document.body || document.documentElement;
 
+  /* Sayfada hero dalga canvas'ı (Three.js) varsa ikinci bir arka plan
+     canvas'ı OLUŞTURMA: kaydırırken arka plan değişmesin, hero canvas'ı
+     tüm sayfa boyunca tek ve sürekli arka plan olarak kalsın. */
+  if (document.getElementById("three-canvas") || document.getElementById("hero-canvas")) {
+    window.__quantroEntropy = { mode: "hero-canvas", disabled: true };
+    return;
+  }
+
   /* Konum satır ici: CSS yükleme sırasından bagimsiz calisir
      (blog/lab style.css yuklemiyor, base.css yuklüyor).
      width/height SART: canvas bir replaced element, intrinsic
