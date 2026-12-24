@@ -1164,3 +1164,280 @@
   font-size: 12.5px;
   margin-top: 8px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   4-KÜBİT QUANTUM COMPOSER & DENEY ARŞİVİ MODAL STİLLERİ
+   ═══════════════════════════════════════════════════════════════════ */
+.qcomp-shell {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qcomp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qcomp-qbtns,
+.qcomp-presets,
+.qcomp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.qcomp-lbl {
+  font-family: var(--fm, monospace);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ql-muted);
+  margin-right: 4px;
+}
+
+.qcomp-qbtn.active {
+  border-color: rgba(209, 146, 92, 0.55) !important;
+  color: var(--ql-copper-hi) !important;
+}
+
+.qcomp-palette {
+  padding: 12px 14px;
+  background: var(--ql-bg);
+  border: 1px solid var(--ql-line);
+  border-radius: 12px;
+}
+
+.qcomp-gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.qcomp-gates .gate-btn b {
+  color: var(--ql-copper-hi);
+  font-family: var(--fm, monospace);
+}
+
+.qcomp-gates .gate-btn span {
+  font-size: 11px;
+  color: var(--ql-muted);
+}
+
+.qcomp-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #08090c;
+  border: 1px solid var(--ql-line-strong);
+  border-radius: 12px;
+}
+
+.qcomp-lane {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.qcomp-lane.selected {
+  background: rgba(209, 146, 92, 0.06);
+  border-color: rgba(209, 146, 92, 0.28);
+}
+
+.qcomp-lane.drag-over {
+  background: rgba(107, 163, 190, 0.1);
+  border-color: var(--ql-data);
+}
+
+.qcomp-wbtn {
+  min-width: 38px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid var(--ql-line-strong);
+  background: var(--ql-s2);
+  color: var(--ql-text);
+  font-family: var(--fm, monospace);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.qcomp-wbtn.active {
+  background: var(--ql-copper);
+  border-color: var(--ql-copper);
+  color: #090a0d;
+  font-weight: 600;
+}
+
+.qcomp-drop-hint {
+  font-family: var(--fm, monospace);
+  font-size: 11px;
+  color: rgba(166, 160, 149, 0.55);
+  padding: 0 8px;
+}
+
+.qcomp-lane .gel {
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--fm, monospace);
+  font-size: 11px;
+  padding: 5px 9px;
+}
+
+.qcomp-lane .gel-target {
+  border-style: dashed;
+  cursor: default;
+}
+
+.qcomp-results {
+  padding: 16px;
+  background: var(--ql-bg);
+  border: 1px solid var(--ql-line-strong);
+  border-radius: 12px;
+}
+
+.qcomp-res-head {
+  font-family: var(--fm, monospace);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ql-muted);
+  margin-bottom: 12px;
+}
+
+.crb-phase {
+  font-family: var(--fm, monospace);
+  font-size: 9.5px;
+  color: var(--ql-data);
+  margin-top: 2px;
+}
+
+.qcomp-qasm-box {
+  margin-top: 12px;
+  font-family: var(--fm, monospace);
+  font-size: 11.5px;
+  color: var(--ql-copper-hi);
+}
+
+.qcomp-qasm-box summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ── Deney Arşivi & Liderlik Modalı ── */
+.qarch-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10070;
+  background: rgba(5, 6, 9, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.qarch-backdrop.open {
+  display: flex;
+}
+
+.qarch-dialog {
+  width: min(620px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #16181f 0%, #0e0f14 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 28px 70px rgba(0, 0, 0, 0.8);
+}
+
+.qarch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--ql-line);
+}
+
+.qarch-head strong {
+  display: block;
+  font-size: 16px;
+  color: var(--ql-text);
+}
+
+.qarch-head small {
+  display: block;
+  font-size: 12px;
+  color: var(--ql-muted);
+  margin-top: 2px;
+}
+
+.qarch-body {
+  padding: 18px 20px;
+}
+
+.qarch-publish {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ql-line);
+  margin-bottom: 16px;
+}
+
+.qarch-sec-title {
+  font-family: var(--fm, monospace);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ql-copper-hi);
+  margin-bottom: 10px;
+}
+
+.qarch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qarch-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--ql-bg);
+  border: 1px solid var(--ql-line);
+  border-radius: 10px;
+}
+
+.qarch-rank {
+  font-family: var(--fm, monospace);
+  font-size: 12px;
+  color: var(--ql-copper-hi);
+  min-width: 26px;
+}
+
+.qarch-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.qarch-meta strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ql-text);
+}
+
+.qarch-meta small {
+  display: block;
+  font-family: var(--fm, monospace);
+  font-size: 10.5px;
+  color: var(--ql-muted);
+  margin-top: 2px;
+}
