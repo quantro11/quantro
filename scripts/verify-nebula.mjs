@@ -123,7 +123,10 @@ for (const d of DEV) {
         pos: cs.position,
         z: cs.zIndex,
         pe: cs.pointerEvents,
-        count: window.__quantroEntropy ? window.__quantroEntropy.count() : -1,
+        count:
+          window.__quantroEntropy && typeof window.__quantroEntropy.count === "function"
+            ? window.__quantroEntropy.count()
+            : -1,
         body: getComputedStyle(document.body).backgroundColor,
         tasma: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
@@ -161,7 +164,9 @@ for (const d of DEV) {
 
     // nebula/hero katmanini tek basina olc
     const layerSel = gl.id ? `#${gl.id}` : "#entropy-bg";
-    await page.addStyleTag({ content: `body > *:not(${layerSel}){visibility:hidden !important}` });
+    await page.addStyleTag({
+      content: `body > *:not(${layerSel}){visibility:hidden !important} ${layerSel}{visibility:visible !important}`,
+    });
     await page.waitForTimeout(1200);
     const a = await analyze(page, {
       x: 0,
