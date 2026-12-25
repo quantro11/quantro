@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quantro Frontier Studio — 3-Kübit Kuantum Hata Düzeltme (QEC), Zero-Noise Extrapolation (ZNE), Auto-Transpiler, 30-Kübit MPS Simülatörü ve Çoklu Sağlayıcı (IBM / IonQ / AWS Braket) Kıyaslama Laboratuvarı." />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="canonical" href="https://quantro-1.vercel.app/qec.html" />
+  <title>Quantro Frontier — QEC, ZNE, MPS &amp; Transpiler Studio</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
+  <style>
+    .qfr-hero{padding:118px 0 48px}
+    .qfr-card{background:rgba(13,14,19,.96);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;margin-top:22px}
+    .qfr-card h2{font-family:var(--fd,"Newsreader",Georgia,serif);font-size:24px;font-weight:500;margin:0 0 6px;color:#f4f0e8}
+    .qfr-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+    .qfr-btns .btn{padding:10px 18px}
+    .qfr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+    @media(max-width:760px){.qfr-kpis{grid-template-columns:1fr 1fr}}
+    .qfr-kpi{background:#090a0e;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px}
+    .qfr-kpi span{display:block;font-family:var(--fm,monospace);font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#a6a095}
+    .qfr-kpi strong{display:block;font-family:var(--fm,monospace);font-size:18px;color:#f4f0e8;margin-top:4px;font-variant-numeric:tabular-nums}
+    .qfr-note{margin-top:12px;padding:10px 14px;border-left:2px solid #d1925c;background:rgba(209,146,92,.08);font-size:13px;color:#ece7dd;border-radius:0 10px 10px 0}
+    .qfr-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    @media(max-width:900px){.qfr-grid-2{grid-template-columns:1fr}}
+    .qfr-cv{width:100%;height:210px;display:block;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:#08090d;margin-top:12px}
+    .qfr-pre{background:#08090d;border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:12px;color:#d8d2c6;font-family:var(--fm,monospace);font-size:11.5px;overflow-x:auto;max-height:240px;margin:10px 0 0;white-space:pre}
+    #nav a.nb{text-decoration:none!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;height:36px;line-height:1}
+    @media(max-width:480px){#nav a.nb{padding:0 11px;font-size:11px;height:32px}}
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="nav-word">Quantro</span></a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="quantro-lab.html" class="nb">Lab</a>
+        <a href="arastirma.html" class="nb">Araştırma</a>
+        <a href="index.html" class="nb">← Ana Sayfa</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="qfr-hero">
+      <div class="qobs-wrap">
+        <div class="qobs-eyebrow">Açık Kaynak &amp; Sağlayıcı-Bağımsız · Frontier Studio</div>
+        <h1 class="qobs-h2" style="font-size:clamp(30px,4.2vw,48px)">Hata Düzeltme, ZNE, MPS &amp; Transpiler</h1>
+        <p class="qobs-sub">Tek bir bulut satıcısına bağlı kalmadan: 3-kübit kuantum hata düzeltme sendrom çözücü, Zero-Noise Extrapolation (Richardson), gerçek 1D MPS tensör ağı simülatörü, yerel kapı transpiler'ı ve çoklu sağlayıcı (IBM / IonQ / AWS Braket) kıyaslama masası.</p>
+
+        <!-- 1. 3-Kübit Bit-Flip Hata Düzeltme (QEC) -->
+        <div class="qfr-card" id="qfr-qec-card">
+          <h2>1. Canlı 3-Kübit Kuantum Hata Düzeltme (QEC)</h2>
+          <p class="qobs-sub" style="font-size:13.5px;margin:0">Mantıksal durum |ψ_L⟩ = α|000⟩ + β|111⟩ üzerinde herhangi bir kübite X (bit-flip) veya Z (faz) hatası enjekte edin; Z₀Z₁ / Z₁Z₂ sendrom ölçümünün bozuk kübiti nasıl bulup düzelttiğini canlı izleyin.</p>
+          <div class="qfr-btns">
+            <button type="button" class="btn btn-g" data-qec-err="none">Hata Yok</button>
+            <button type="button" class="btn btn-p" data-qec-err="X0">q0'a X Hatası</button>
+            <button type="button" class="btn btn-p" data-qec-err="X1">q1'e X Hatası</button>
+            <button type="button" class="btn btn-p" data-qec-err="X2">q2'ye X Hatası</button>
+            <button type="button" class="btn btn-r" data-qec-err="Z1">q1'e Z Faz Hatası</button>
+          </div>
+          <div class="qfr-kpis">
+            <div class="qfr-kpi"><span>Sendrom (Z₀Z₁, Z₁Z₂)</span><strong id="qfr-syn">00</strong></div>
+            <div class="qfr-kpi"><span>Düzeltilen Kübit</span><strong id="qfr-fixed-q">—</strong></div>
+            <div class="qfr-kpi"><span>Düzeltme Öncesi Fidelite</span><strong id="qfr-fid-before">100.0%</strong></div>
+            <div class="qfr-kpi"><span>Düzeltme Sonrası Fidelite</span><strong id="qfr-fid-after">100.0%</strong></div>
+          </div>
+          <div class="qfr-note" id="qfr-qec-note">Durum hazır — hata enjekte ederek sendrom çözümünü başlatın.</div>
+        </div>
+
+        <!-- 2. ZNE + 3. MPS Tensör Ağı -->
+        <div class="qfr-grid-2">
+          <div class="qfr-card" style="margin-top:0">
+            <h2>2. Zero-Noise Extrapolation (ZNE)</h2>
+            <p class="qobs-sub" style="font-size:13px;margin:0">Kapı katlama ölçekleri (λ = 1, 3, 5) ile gürültülü ölçümden Richardson doğrusal ekstrapolasyonuyla λ → 0 ideal tahmini.</p>
+            <label style="display:block;margin-top:12px;font-family:var(--fm,monospace);font-size:11px;color:#a6a095">
+              Taban Kapı Gürültüsü p: <strong id="qfr-zne-p-lbl" style="color:#d1925c">3.0%</strong>
+              <input type="range" id="qfr-zne-p" min="0.5" max="10" step="0.5" value="3" style="width:100%;accent-color:#d1925c;margin-top:6px" />
+            </label>
+            <canvas id="qfr-zne-cv" class="qfr-cv"></canvas>
+            <div class="qfr-kpis" style="grid-template-columns:1fr 1fr">
+              <div class="qfr-kpi"><span>Ham Fidelite (λ=1)</span><strong id="qfr-zne-raw">—</strong></div>
+              <div class="qfr-kpi"><span>ZNE Tahmini (λ→0)</span><strong id="qfr-zne-est" style="color:#d1925c">—</strong></div>
+            </div>
+          </div>
+
+          <div class="qfr-card" style="margin-top:0">
+            <h2>3. Canlı 1D MPS Tensör Ağı Simülatörü</h2>
+            <p class="qobs-sub" style="font-size:13px;margin:0">Matrix Product State (MPS) ile 40+ kübitlik düşük dolanıklıklı GHZ-N durumunu tarayıcınızda bağ boyutu χ=2 ile kesin simüle edin.</p>
+            <label style="display:block;margin-top:12px;font-family:var(--fm,monospace);font-size:11px;color:#a6a095">
+              Kübit Sayısı N: <strong id="qfr-mps-n-lbl" style="color:#d1925c">32 Kübit</strong>
+              <input type="range" id="qfr-mps-n" min="4" max="50" step="2" value="32" style="width:100%;accent-color:#d1925c;margin-top:6px" />
+            </label>
+            <div class="qfr-btns">
+              <button type="button" class="btn btn-p" id="qfr-mps-run">MPS GHZ-N Çalıştır</button>
+            </div>
+            <div class="qfr-kpis" style="grid-template-columns:1fr 1fr">
+              <div class="qfr-kpi"><span>Bağ Boyutu (χ_max)</span><strong id="qfr-mps-chi">—</strong></div>
+              <div class="qfr-kpi"><span>Bellek / Süre</span><strong id="qfr-mps-mem">—</strong></div>
+              <div class="qfr-kpi"><span>P(|0…0⟩)</span><strong id="qfr-mps-p0">—</strong></div>
+              <div class="qfr-kpi"><span>P(|1…1⟩)</span><strong id="qfr-mps-p1">—</strong></div>
+            </div>
+            <div class="qfr-note" id="qfr-mps-note">Tam durum vektörü 2³² için 68 GB RAM gerekirken, MPS bunu yalnızca birkaç KB ile çözer.</div>
+          </div>
+        </div>
+
+        <!-- 4. Auto-Transpiler & Çoklu Sağlayıcı Kıyaslama -->
+        <div class="qfr-card">
+          <h2>4. Auto-Transpiler &amp; Sağlayıcı-Bağımsız Donanım Modeli Kıyaslama</h2>
+          <p class="qobs-sub" style="font-size:13px;margin:0">Gereksiz H-H, X-X, CX-CX çiftlerini siler; SWAP (→3×CX) ve CCX (→6×CX + RZ) ayrıştırmasını yapar ve yayımlanmış veri sayfası hata modellerini kıyaslar (canlı QPU iddiası değildir).</p>
+          <div class="qfr-btns">
+            <button type="button" class="btn btn-p" id="qfr-tr-demo">Örnek Devreyi Transpile Et</button>
+            <button type="button" class="btn btn-g" data-vend="braket">AWS Braket</button>
+            <button type="button" class="btn btn-g" data-vend="ionq">IonQ JSON</button>
+            <button type="button" class="btn btn-g" data-vend="qiskit">IBM Qiskit SamplerV2</button>
+          </div>
+          <div class="qfr-kpis">
+            <div class="qfr-kpi"><span>Kapı Sayısı (Önce → Sonra)</span><strong id="qfr-tr-gates">—</strong></div>
+            <div class="qfr-kpi"><span>Derinlik (Önce → Sonra)</span><strong id="qfr-tr-depth">—</strong></div>
+            <div class="qfr-kpi"><span>2-Kübit CX Sayısı</span><strong id="qfr-tr-cx">—</strong></div>
+            <div class="qfr-kpi"><span>Silinen Gereksiz Kapı</span><strong id="qfr-tr-rem" style="color:#d1925c">—</strong></div>
+          </div>
+          <div style="overflow-x:auto;margin-top:14px">
+            <table class="qres-table">
+              <thead>
+                <tr><th>Donanım Referans Modeli</th><th>Topoloji</th><th>2-Kübit Hata (p₂)</th><th>Okuma Hatası</th><th>Tahmini Fidelite</th></tr>
+              </thead>
+              <tbody id="qfr-hw-body"></tbody>
+            </table>
+          </div>
+          <pre class="qfr-pre" id="qfr-vend-pre"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="quantro-backends.js" defer></script>
+  <script src="quantro-mps.js" defer></script>
+  <script src="js/qec-studio.js" defer></script>
+  <script src="js/site-narrator.js" defer></script>
+</body>
+</html>

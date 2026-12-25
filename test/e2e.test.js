@@ -25,6 +25,7 @@ const PAGES = [
   "/quantro-lab.html",
   "/classroom.html",
   "/ogretmen.html",
+  "/qec.html",
   "/qtr-admin.html",
 ];
 
@@ -371,6 +372,20 @@ test("flagship: Observatory, Benchmark, MOD-02 Composer ve Classroom akışı ç
   await edu.page.waitForSelector("#qedu-embed-out");
   assert.equal(edu.pageErrors.length, 0, `ogretmen JS hatası: ${edu.pageErrors.join("|")}`);
   await edu.close();
+
+  const qec = await open("/qec.html", c);
+  await qec.page.waitForSelector("#qfr-mps-chi");
+  const mpsChi = ((await qec.page.textContent("#qfr-mps-chi")) || "").trim();
+  assert.equal(mpsChi, "2", `MPS GHZ-32 bağ boyutu 2 olmalı, gelen: ${mpsChi}`);
+  const hwRows = await qec.page.locator("#qfr-hw-body tr").count();
+  assert.equal(hwRows, 4, `4 donanım profili görünmeli, gelen: ${hwRows}`);
+  await qec.page.click('[data-qec-err="X1"]');
+  const syn = ((await qec.page.textContent("#qfr-syn")) || "").trim();
+  const fidAfter = ((await qec.page.textContent("#qfr-fid-after")) || "").trim();
+  assert.equal(syn, "11", `q1 X hatası sendromu 11 olmalı, gelen: ${syn}`);
+  assert.equal(fidAfter, "100.0%", `QEC düzeltme sonrası fidelite 100.0% olmalı: ${fidAfter}`);
+  assert.equal(qec.pageErrors.length, 0, `qec JS hatası: ${qec.pageErrors.join("|")}`);
+  await qec.close();
 
   const lab = await open("/quantro-lab.html#mod-2", c);
   await lab.page.waitForSelector(".qcomp-shell");

@@ -181,6 +181,21 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://quantro-1.vercel.app/qec.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://quantro-1.vercel.app/qec.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantro-1.vercel.app/qec.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantro-1.vercel.app/qec.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantro-1.vercel.app/qec.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://quantro-1.vercel.app/qec.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://quantro-1.vercel.app/qec.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://quantro-1.vercel.app/qec.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantro-1.vercel.app/qec.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantro-1.vercel.app/qec.html"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://quantro-1.vercel.app/docs.html</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://quantro-1.vercel.app/docs.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantro-1.vercel.app/docs.html?lang=en"/>

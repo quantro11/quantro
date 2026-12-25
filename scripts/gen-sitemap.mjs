@@ -33,6 +33,7 @@ const PAGES = [
   { file: "quantro-grid.html", prio: "0.8", freq: "weekly" },
   { file: "classroom.html", prio: "0.85", freq: "weekly" },
   { file: "ogretmen.html", prio: "0.85", freq: "weekly" },
+  { file: "qec.html", prio: "0.85", freq: "weekly" },
   { file: "docs.html", prio: "0.85", freq: "weekly" },
   { file: "iletisim.html", prio: "0.6", freq: "monthly" },
 ];
