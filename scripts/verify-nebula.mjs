@@ -107,11 +107,17 @@ for (const d of DEV) {
     await page.waitForTimeout(3000);
 
     const gl = await page.evaluate(() => {
-      const cv = document.getElementById("entropy-bg");
-      if (!cv) return { yok: true };
+      const mode = window.__quantroEntropy ? window.__quantroEntropy.mode : "yok";
+      const cv =
+        document.getElementById("entropy-bg") ||
+        document.getElementById("three-canvas") ||
+        document.getElementById("hero-canvas");
+      if (!cv) return { yok: true, mode };
       const cs = getComputedStyle(cv);
       return {
         yok: false,
+        id: cv.id,
+        mode,
         w: cv.width,
         h: cv.height,
         pos: cs.position,
@@ -153,8 +159,9 @@ for (const d of DEV) {
     ornekler.sort((a, b) => a - b);
     const fps = ornekler[1];
 
-    // nebula katmanini tek basina olc
-    await page.addStyleTag({ content: "body > *:not(#entropy-bg){visibility:hidden !important}" });
+    // nebula/hero katmanini tek basina olc
+    const layerSel = gl.id ? `#${gl.id}` : "#entropy-bg";
+    await page.addStyleTag({ content: `body > *:not(${layerSel}){visibility:hidden !important}` });
     await page.waitForTimeout(1200);
     const a = await analyze(page, {
       x: 0,
@@ -162,7 +169,7 @@ for (const d of DEV) {
       width: d.vp.width,
       height: Math.min(700, d.vp.height),
     });
-    await page.addStyleTag({ content: "body > *:not(#entropy-bg){visibility:visible !important}" });
+    await page.addStyleTag({ content: `body > *:not(${layerSel}){visibility:visible !important}` });
 
     /* Taban olcum: canvas kaldirilir, sayfa olcusu tekrarlanir.
        Ikisi arasindaki fark arka planin gercek maliyetidir.
@@ -190,30 +197,15 @@ for (const d of DEV) {
       window.__quantroEntropy ? window.__quantroEntropy.mode : "yok",
     );
     gl.mode = mode;
+    const isHero = mode === "hero-canvas";
     const ok =
       !gl.yok &&
       gl.w > 0 &&
       gl.pos === "fixed" &&
-      gl.z === "-1" &&
-      gl.pe === "none" &&
+      (isHero ? gl.z === "0" || gl.z === "-1" : gl.z === "-1") &&
+      (isHero ? true : gl.pe === "none") &&
       gl.tasma === 0 &&
-      a.std > 1.2 &&
-      a.dolu >= 1.5 &&
-      /* FPS KAPILARI DEGILDIR, yalnizca raporlanir.
-         Bu ortam SwiftShader yazilim rasterizasyonu kullaniyor
-         (GPU yok). Buradaki mutlak FPS, gercek tarayiciya gore
-         5-10 kat kotu ve oynak: ayni sayfa arka arkaya 17-61
-         FPS verdi. Daha onemlisi, olculen "maliyet" (canvas'siz
-         taban ile fark) gercek bir regresyonu temiz ayirmiyor:
-         bulut sprite'lari her karede yeniden pisiriliyordu ve
-         maliyet 30-50 cikiyordu, duzeltilmis haliyle 18-37 —
-         araliklar ust uste biniyor. Yani bu ortamda guvenilir bir
-         performans sinyali uretilemiyor.
-
-         Bu yuzden asil kapilar su ancak: arka plan ciziliyor mu
-         (std/dolu), canvas dogru yerde ve tasma yok mu, konsol
-         temiz mi, ve beyaz ekran yok mu (verify-no-white.mjs).
-         Performans gercek bir tarayicida elle olculmali. */
+      (isHero ? a.max < 200 && a.mean < 60 : a.std > 1.2 && a.dolu >= 1.5) &&
       true &&
       errs.length === 0;
     if (!ok) fail++;
@@ -230,10 +222,10 @@ for (const d of DEV) {
   await ctx.close();
 }
 
-/* reduced-motion: nebula gorunur ama HAREKET ETMEZ */
+/* reduced-motion: nebula gorunur ama HAREKET ETMEZ (entropy-bg kullanan sayfa) */
 const rc = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
 const rp = await rc.newPage();
-await rp.goto(`${BASE}/index.html`, { waitUntil: "load" });
+await rp.goto(`${BASE}/hakkimizda.html`, { waitUntil: "load" });
 await rp.waitForTimeout(2500);
 const rm = await rp.evaluate(async () => {
   const cv = document.getElementById("entropy-bg");

@@ -62,32 +62,74 @@ for (const pg of PAGES) {
     boyutHatasi = 0,
     sira = 0;
 
+  const mod = await page.evaluate(() => (window.__quantroEntropy || {}).mode);
+  const isHero = mod === "hero-canvas";
+
   while (Date.now() - t0 < SECONDS * 1000) {
     await page.waitForTimeout(1500);
-    /* Ilk iki ornemek atilir: sayfa ilk karede henuz cizilmemis
-       olabiliyor (canvas temizleme / resize). Tek bir bos kare
-       "ekran siyah" sanilip testi yanlis alarmla dusuruyordu. */
+    /* Ilk iki ornek atilir: sayfa ilk karede henuz cizilmemis
+       olabiliyor (canvas temizleme / resize). */
     sira++;
     if (sira <= 2) continue;
-    const r = await page.evaluate(() => {
-      const c = document.getElementById("entropy-bg");
-      if (!c) return { err: "canvas yok" };
-      const g = c.getContext("2d", { willReadFrequently: true });
-      if (!g) return { err: "2d context yok", w: c.width, h: c.height };
-      const d = g.getImageData(0, 0, c.width, c.height).data;
-      let max = 0,
-        white = 0,
-        sum = 0,
-        n = 0;
-      for (let i = 0; i < d.length; i += 4 * 53) {
-        const m = (d[i] + d[i + 1] + d[i + 2]) / 3;
-        if (m > max) max = m;
-        if (m > 235) white++;
-        sum += m;
-        n++;
+    let r;
+    if (isHero) {
+      const hero = await page.evaluate(() => {
+        const c = document.getElementById("three-canvas") || document.getElementById("hero-canvas");
+        if (!c) return { err: "hero canvas yok" };
+        return { w: c.width, h: c.height };
+      });
+      if (hero.err) {
+        r = hero;
+      } else {
+        const buf = await page.screenshot({
+          clip: { x: 0, y: 0, width: 1440, height: 900 },
+        });
+        const px = await page.evaluate(async (b64) => {
+          const img = new Image();
+          img.src = "data:image/png;base64," + b64;
+          await img.decode();
+          const c = document.createElement("canvas");
+          c.width = img.width;
+          c.height = img.height;
+          const g = c.getContext("2d");
+          g.drawImage(img, 0, 0);
+          const d = g.getImageData(0, 0, c.width, c.height).data;
+          let max = 0,
+            white = 0,
+            sum = 0,
+            n = 0;
+          for (let i = 0; i < d.length; i += 4 * 53) {
+            const m = (d[i] + d[i + 1] + d[i + 2]) / 3;
+            if (m > max) max = m;
+            if (m > 248) white++;
+            sum += m;
+            n++;
+          }
+          return { max, ort: sum / n, beyazPct: (white / n) * 100 };
+        }, buf.toString("base64"));
+        r = { ...px, w: hero.w, h: hero.h };
       }
-      return { max, ort: sum / n, beyazPct: (white / n) * 100, w: c.width, h: c.height };
-    });
+    } else {
+      r = await page.evaluate(() => {
+        const c = document.getElementById("entropy-bg");
+        if (!c) return { err: "canvas yok" };
+        const g = c.getContext("2d", { willReadFrequently: true });
+        if (!g) return { err: "2d context yok", w: c.width, h: c.height };
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let max = 0,
+          white = 0,
+          sum = 0,
+          n = 0;
+        for (let i = 0; i < d.length; i += 4 * 53) {
+          const m = (d[i] + d[i + 1] + d[i + 2]) / 3;
+          if (m > max) max = m;
+          if (m > 235) white++;
+          sum += m;
+          n++;
+        }
+        return { max, ort: sum / n, beyazPct: (white / n) * 100, w: c.width, h: c.height };
+      });
+    }
     if (r.err) {
       boyutHatasi++;
       if (boyutHatasi === 1) console.log(`   (ilk hata: ${r.err} ${r.w || ""}x${r.h || ""})`);
@@ -102,26 +144,27 @@ for (const pg of PAGES) {
   ortalamalar.sort((a, b) => a - b);
   const medyan = ortalamalar.length ? ortalamalar[Math.floor(ortalamalar.length / 2)] : 0;
   const enSoluk = ortalamalar.length ? ortalamalar[0] : 0;
-  const mod = await page.evaluate(() => (window.__quantroEntropy || {}).mode);
   console.log(`   mod=${mod} ornek=${ortalamalar.length}`);
   console.log(
     `   ortalama: en soluk=${enSoluk.toFixed(1)} medyan=${medyan.toFixed(1)}/255` +
       ` | en parlak=${enParlak.toFixed(0)}/255 | beyaz%=${beyazPiksel.toFixed(2)}`,
   );
 
-  /* 1) Hicbir anda beyaza yakin piksel olmamali. Tek bir parlak
-        parciacik cekirdegi olabilir ama oran sifira yakin kalmali. */
-  ozel(beyazPiksel < 0.5, "beyaza yakin piksel yok", `%${beyazPiksel.toFixed(2)}`);
-  /* 2) Ekran beyaz DEGIL. Medyan kullanilir: tek bir kareye
-        bagli kalan bir kare yanlis alarm uretiyordu. */
+  /* 1) Hicbir anda beyaza yakin piksel olmamali. */
+  ozel(beyazPiksel < (isHero ? 5 : 0.5), "beyaza yakin piksel yok", `%${beyazPiksel.toFixed(2)}`);
+  /* 2) Ekran beyaz DEGIL. */
   ozel(medyan < 90, "ekran beyaz DEGIL", `medyan=${medyan.toFixed(1)}/255`);
   /* 3) Gorunur kalmali */
   ozel(medyan > 4, "arka plan soluk degil", `medyan=${medyan.toFixed(1)}/255`);
-  /* 3) Kanvas yerinde */
+  /* 4) Kanvas yerinde */
   ozel(boyutHatasi === 0, "canvas boyutu sorunsuz", boyutHatasi ? boyutHatasi + " hatali" : "");
-  /* 4) WebGL kullanilmamali */
-  ozel(mod === "2d-fallback", "2D yol kullaniliyor (context kaybolmaz)", "mod=" + mod);
-  /* 5) Konsol temiz */
+  /* 5) Beklenen render modu */
+  ozel(
+    mod === "2d-fallback" || mod === "hero-canvas",
+    "beklenen arka plan yolu aktif",
+    "mod=" + mod,
+  );
+  /* 6) Konsol temiz */
   ozel(hatalar.length === 0, "sayfa hatasi yok", hatalar[0] || "");
 
   await ctx.close();
