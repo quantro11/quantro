@@ -1,0 +1,422 @@
+/* ═══════════════════════════════════════════════════════════════════
+   QUANTRO — CANLI RASATHANE, BENCHMARK & TEKNİK ÖN-BASKI (ARXIV) SİSTEMİ
+   Mat obsidyen (#090a0d), sıcak bakır (#d1925c), hairline grid,
+   sıfır sahte neon/emoji — tüm sitedeki yuvarlak kapsül butonlarla uyumlu.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.qobs-section {
+  position: relative;
+  z-index: 1;
+  padding: 88px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  scroll-margin-top: 96px;
+}
+
+.qobs-section .btn-p,
+.qobs-section .btn-p:hover,
+.qobs-section .btn-p:focus,
+.qobs-section .btn-p:active {
+  background: linear-gradient(180deg, #e3aa77 0%, #bd7b43 100%) !important;
+  color: #0b0a09 !important;
+  border-color: rgba(255, 226, 196, 0.45) !important;
+}
+
+.qobs-section .btn:focus-visible {
+  outline: 2px solid #d1925c;
+  outline-offset: 2px;
+}
+
+.qobs-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 640px) {
+  .qobs-wrap {
+    padding: 0 18px;
+  }
+}
+
+.qobs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.qobs-eyebrow {
+  font-family: var(--fm, "JetBrains Mono", monospace);
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #d1925c;
+  margin-bottom: 10px;
+}
+
+.qobs-h2 {
+  font-family: var(--fd, "Newsreader", Georgia, serif);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #f4f0e8;
+  margin: 0;
+}
+
+.qobs-sub {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #a6a095;
+  max-width: 620px;
+  margin: 10px 0 0;
+}
+
+.qobs-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .qobs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qobs-panel {
+  background: rgba(12, 13, 18, 0.94);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qobs-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qobs-panel-title {
+  font-family: var(--fm, monospace);
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #f0ece4;
+}
+
+.qobs-src-tag {
+  font-family: var(--fm, monospace);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a6a095;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.qobs-src-tag.live {
+  border-color: rgba(91, 168, 143, 0.45);
+  color: #7bd6b8;
+  background: rgba(91, 168, 143, 0.1);
+}
+
+.qobs-canvas {
+  width: 100%;
+  height: 196px;
+  display: block;
+  background: #08090d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.qobs-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+@media (max-width: 520px) {
+  .qobs-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.qobs-kpi {
+  background: #090a0e;
+  padding: 11px 13px;
+}
+
+.qobs-kpi span {
+  display: block;
+  font-family: var(--fm, monospace);
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a6a095;
+  margin-bottom: 3px;
+}
+
+.qobs-kpi strong {
+  display: block;
+  font-family: var(--fm, monospace);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: #f4f0e8;
+  font-weight: 500;
+}
+
+.qobs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 30-Second First Quantum Measurement */
+.qobs-bell-box {
+  background: #08090d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qobs-bell-eq {
+  font-family: var(--fm, monospace);
+  font-size: 12.5px;
+  color: #e0a673;
+}
+
+.qobs-bell-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #0e1016;
+  border: 1px solid rgba(209, 146, 92, 0.28);
+  border-radius: 10px;
+}
+
+.qobs-bell-ket {
+  font-family: var(--fm, monospace);
+  font-size: 28px;
+  font-weight: 500;
+  color: #f4f0e8;
+  letter-spacing: 1px;
+}
+
+.qobs-bell-meta {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a6a095;
+  text-align: right;
+}
+
+.qobs-bell-hist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 24px;
+}
+
+.qobs-chip {
+  font-family: var(--fm, monospace);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f0ece4;
+}
+
+.qobs-chip.one {
+  border-color: rgba(209, 146, 92, 0.45);
+  color: #e0a673;
+}
+
+/* Machine-Verified Proof Strip */
+.qobs-proofs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .qobs-proofs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .qobs-proofs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qobs-proof {
+  display: block;
+  text-decoration: none;
+  padding: 15px 18px;
+  background: rgba(12, 13, 18, 0.94);
+  transition: background 0.16s ease;
+}
+
+.qobs-proof:hover {
+  background: #14161e;
+}
+
+.qobs-proof-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.qobs-proof-top span {
+  font-family: var(--fm, monospace);
+  font-size: 9.5px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #a6a095;
+}
+
+.qobs-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a6a095;
+}
+
+.qobs-status-dot.ok {
+  background: #5ba88f;
+}
+
+.qobs-status-dot.warn {
+  background: #d1925c;
+}
+
+.qobs-proof strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f4f0e8;
+  margin-bottom: 3px;
+}
+
+.qobs-proof small {
+  display: block;
+  font-family: var(--fm, monospace);
+  font-size: 10.5px;
+  color: #d1925c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Research Benchmark & Technical Preprints */
+.qres-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fm, monospace);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 12px;
+  display: block;
+  overflow-x: auto;
+}
+
+.qres-table th,
+.qres-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.qres-table th {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #d1925c;
+}
+
+.qres-preprints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (max-width: 960px) {
+  .qres-preprints {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qres-paper {
+  background: rgba(12, 13, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qres-paper-id {
+  font-family: var(--fm, monospace);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  color: #d1925c;
+}
+
+.qres-paper h3 {
+  font-family: var(--fd, "Newsreader", Georgia, serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #f4f0e8;
+  margin: 0;
+}
+
+.qres-paper p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a6a095;
+  margin: 0;
+  flex: 1;
+}
+
+.qres-repro {
+  background: #08090d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--fm, monospace);
+  font-size: 11px;
+  color: #d7e5f0;
+  overflow-x: auto;
+}

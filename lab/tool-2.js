@@ -96,6 +96,7 @@ function buildComposerUI() {
       <div class="qcomp-actions">
         <button type="button" class="btn btn-p" onclick="mc()">⟨ψ| Ölç (1024 Atış)</button>
         <button type="button" class="btn btn-g" onclick="copyQasm()">OpenQASM 2.0 Kopyala</button>
+        <button type="button" class="btn btn-g" id="qcomp-card-btn" onclick="exportCircuitCardSvg()">HD Devre Kartı (SVG)</button>
         <button type="button" class="btn btn-r" onclick="rc()">Devreyi Sıfırla</button>
       </div>
 
@@ -364,8 +365,108 @@ function bellDemo() {
   composerPreset("bell");
 }
 
+function circuitHashId(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return "QTR-CKT-" + (h >>> 0).toString(16).toUpperCase().padStart(8, "0").slice(0, 6);
+}
+
+function exportCircuitCardSvg() {
+  const qc = buildCircuitInstance();
+  const probs = qc.probabilities();
+  const qasm = generateQasm();
+  const cid = circuitHashId(qasm);
+  const dateStr = new Date().toLocaleDateString("tr-TR");
+
+  const W = 960;
+  const H = 560;
+  const wireStart = 116;
+  const colW = Math.min(72, Math.max(38, 760 / Math.max(1, circOps.length)));
+  const wireTop = 148;
+  const wireGap = circN <= 2 ? 58 : circN === 3 ? 48 : 40;
+
+  let wiresSvg = "";
+  for (let q = 0; q < circN; q++) {
+    const y = wireTop + q * wireGap;
+    wiresSvg += `<text x="72" y="${y + 5}" fill="#d1925c" font-family="monospace" font-size="14">q${q}</text>`;
+    wiresSvg += `<line x1="${wireStart}" y1="${y}" x2="884" y2="${y}" stroke="rgba(236,231,221,0.22)" stroke-width="1.5"/>`;
+  }
+
+  let gatesSvg = "";
+  circOps.forEach((op, i) => {
+    const cx = wireStart + 28 + i * colW;
+    const y = wireTop + op.q * wireGap;
+    if (op.g === "CNOT" || op.g === "CZ") {
+      const yt = wireTop + op.t * wireGap;
+      gatesSvg += `<line x1="${cx}" y1="${y}" x2="${cx}" y2="${yt}" stroke="#d1925c" stroke-width="2"/>`;
+      gatesSvg += `<circle cx="${cx}" cy="${y}" r="5.5" fill="#d1925c"/>`;
+      if (op.g === "CNOT") {
+        gatesSvg += `<circle cx="${cx}" cy="${yt}" r="11" fill="#0f1015" stroke="#d1925c" stroke-width="2"/>`;
+        gatesSvg += `<line x1="${cx - 6}" y1="${yt}" x2="${cx + 6}" y2="${yt}" stroke="#d1925c" stroke-width="2"/>`;
+        gatesSvg += `<line x1="${cx}" y1="${yt - 6}" x2="${cx}" y2="${yt + 6}" stroke="#d1925c" stroke-width="2"/>`;
+      } else {
+        gatesSvg += `<circle cx="${cx}" cy="${yt}" r="5.5" fill="#6ba3be"/>`;
+      }
+    } else {
+      const lbl = op.g === "RY" ? "Ry" : op.g;
+      gatesSvg += `<rect x="${cx - 16}" y="${y - 16}" width="32" height="32" rx="7" fill="#181a22" stroke="#d1925c" stroke-width="1.5"/>`;
+      gatesSvg += `<text x="${cx}" y="${y + 5}" text-anchor="middle" fill="#f4f0e8" font-family="monospace" font-size="13" font-weight="600">${lbl}</text>`;
+    }
+  });
+
+  // Top probability bars (up to 8 states)
+  const states = probs
+    .map((p, i) => ({ i, p, label: "|" + i.toString(2).padStart(circN, "0") + "⟩" }))
+    .filter((s) => s.p > 0.002)
+    .sort((a, b) => b.p - a.p)
+    .slice(0, 8);
+  let barsSvg = "";
+  const barBaseY = 472;
+  const barW = Math.min(82, 740 / Math.max(1, states.length));
+  states.forEach((s, idx) => {
+    const x = 96 + idx * (barW + 14);
+    const bh = Math.max(4, s.p * 110);
+    barsSvg += `<rect x="${x}" y="${barBaseY - bh}" width="${barW}" height="${bh}" rx="4" fill="#d1925c" fill-opacity="0.88"/>`;
+    barsSvg += `<text x="${x + barW / 2}" y="${barBaseY - bh - 6}" text-anchor="middle" fill="#f4f0e8" font-family="monospace" font-size="11">${(s.p * 100).toFixed(1)}%</text>`;
+    barsSvg += `<text x="${x + barW / 2}" y="${barBaseY + 18}" text-anchor="middle" fill="#a6a095" font-family="monospace" font-size="11">${s.label}</text>`;
+  });
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="#090a0d"/>
+  <rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="18" fill="#0f1015" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <text x="68" y="72" fill="#d1925c" font-family="monospace" font-size="12" letter-spacing="2.4">QUANTRO LAB · ${circN}-KÜBİT KUANTUM DEVRE KARTI</text>
+  <text x="892" y="72" text-anchor="end" fill="#a6a095" font-family="monospace" font-size="12">${cid}</text>
+  <line x1="68" y1="92" x2="892" y2="92" stroke="rgba(255,255,255,0.08)"/>
+  ${wiresSvg}
+  ${gatesSvg}
+  <line x1="68" y1="322" x2="892" y2="322" stroke="rgba(255,255,255,0.08)"/>
+  <text x="68" y="346" fill="#a6a095" font-family="monospace" font-size="11" letter-spacing="1.6">OLASILIK DAĞILIMI (TEORİK |⟨i|ψ⟩|²)</text>
+  ${barsSvg}
+  <text x="68" y="518" fill="#a6a095" font-family="monospace" font-size="11">quantro-1.vercel.app/quantro-lab.html#mod-2 · MIT Açık Kaynak</text>
+  <text x="892" y="518" text-anchor="end" fill="#a6a095" font-family="monospace" font-size="11">${dateStr} · ${circOps.length} kapı</text>
+</svg>`;
+
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${cid.toLowerCase()}.svg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (window.QLab && window.QLab.toast) window.QLab.toast(`HD Devre Kartı indirildi (${cid})`);
+}
+
+window.exportCircuitCardSvg = exportCircuitCardSvg;
+
 window.QuantumComposer = {
   getState: () => ({ n: circN, ops: circOps.slice() }),
+  exportSvg: exportCircuitCardSvg,
+  circuitHashId,
   loadState: (st) => {
     const clean = sanitizeComposerState(st);
     if (!clean) return;

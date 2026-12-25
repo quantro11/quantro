@@ -45,6 +45,7 @@
       compQunit: "Kübit",
       compMeasure: "⟨ψ| Ölç (1024 Atış)",
       compQasm: "OpenQASM 2.0 Kopyala",
+      compCard: "HD Devre Kartı (SVG)",
       compReset: "Devreyi Sıfırla",
       compSummary: "OpenQASM 2.0 Çıktısını Göster",
     },
@@ -85,6 +86,7 @@
       compQunit: "Qubits",
       compMeasure: "⟨ψ| Measure (1024 Shots)",
       compQasm: "Copy OpenQASM 2.0",
+      compCard: "HD Circuit Card (SVG)",
       compReset: "Reset Circuit",
       compSummary: "Show OpenQASM 2.0 Output",
     },
@@ -159,6 +161,7 @@
     });
     setTxt(".qcomp-actions .btn-p", d.compMeasure);
     setTxt(".qcomp-actions .btn-g", d.compQasm);
+    setTxt("#qcomp-card-btn", d.compCard);
     setTxt(".qcomp-actions .btn-r", d.compReset);
     setTxt(".qcomp-qasm-box summary", d.compSummary);
   }

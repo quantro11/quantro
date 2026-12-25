@@ -1,4 +1,4 @@
-const CACHE = "quantro-v1.16.0";
+const CACHE = "quantro-v1.17.0";
 const SHELL = [
   "/index.html",
   "/hakkimizda.html",
@@ -15,9 +15,12 @@ const SHELL = [
   "/js/grid-i18n.js",
   "/js/grid-client.js",
   "/js/grid-worker.js",
+  "/js/observatory.js",
+  "/js/research-bench.js",
   "/js/site-narrator.js",
   "/js/chat-widget.js",
   "/data/grid/experiment.json",
+  "/data/claims-evidence.json",
   "/lab-core.js",
   "/lab/cockpit.js",
   "/lab/cloud-archive.js",
@@ -38,6 +41,7 @@ const SHELL = [
   "/admin-i18n.js",
   "/manifest.webmanifest",
   "/css/base.css",
+  "/css/observatory.css",
   "/css/blog.css",
   "/css/lab.css",
   "/css/lab-workbench.css",

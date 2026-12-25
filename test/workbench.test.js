@@ -259,3 +259,16 @@ test("Anti-AI-Slop — Kokpit, Workbench, Arşiv ve Site Turu içinde ham UI emo
   const t10 = fs.readFileSync("lab/tool-10.js", "utf8");
   assert.ok(!/innerHTML\s*=[^;]*(?:💀|🐱)/.test(t10), "lab/tool-10.js butonunda ham emoji bulundu");
 });
+
+test("Yeni Rasathane, Benchmark ve HD Devre Kartı dosyaları hatasız & emojisiz", () => {
+  const re = /🇹🇷|⚛|🔐|🌌|📈|🎯|📓|📸|📄|💡|✦|🔊|🔇|🕳|🐱|💀|🎲|📡|🌐|⏱/;
+  for (const f of ["js/observatory.js", "js/research-bench.js", "css/observatory.css"]) {
+    assert.ok(fs.existsSync(f), `${f} eksik`);
+    assert.ok(!re.test(fs.readFileSync(f, "utf8")), `${f} içinde ham emoji bulundu`);
+  }
+  const idx = fs.readFileSync("index.html", "utf8");
+  const ara = fs.readFileSync("arastirma.html", "utf8");
+  assert.ok(idx.includes('id="qtr-observatory"'), "index.html içinde Canlı Rasathane eksik");
+  assert.ok(ara.includes('id="qtr-research-bench"'), "arastirma.html içinde Benchmark eksik");
+  assert.ok(fs.readFileSync("lab/tool-2.js", "utf8").includes("exportCircuitCardSvg"), "HD Devre Kartı exporter eksik");
+});

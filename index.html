@@ -163,6 +163,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/observatory.css" />
   </head>
   <body>
     <a href="#main-content" class="skip-link" data-i18n="skip">İçeriğe Geç</a>
@@ -338,6 +339,60 @@
         <div class="scroll-ind" aria-hidden="true">
           <span data-i18n="hero.scroll">Kaydır</span>
           <div class="scroll-ln"></div>
+        </div>
+      </section>
+            <!-- ══ CANLI RASATHANE PANELİ (ANU OSİLOSKOP + İLK KUANTUM ÖLÇÜMÜ + KANIT ŞERİDİ) ══ -->
+      <section class="qobs-section" id="qtr-observatory" aria-label="Canlı Kuantum Rasathanesi">
+        <div class="qobs-wrap">
+          <div class="qobs-head">
+            <div>
+              <div class="qobs-eyebrow">Canlı Rasathane · Doğrulanabilir Telemetri</div>
+              <h2 class="qobs-h2">Gerçek vakum verisiyle çalışan açık laboratuvar</h2>
+              <p class="qobs-sub">Aşağıdaki osiloskop doğrudan <code>/api/anu</code> kuantum vakum kaynağını okur (erişim yoksa açıkça etiketlenmiş yerel Web Crypto CSPRNG yedeğine düşer). Hiçbir metrik sabit ya da uydurma değildir.</p>
+            </div>
+            <a href="quantro-lab.html" class="btn btn-g">13 Enstrümanlı Lab'a Geç →</a>
+          </div>
+          <div class="qobs-grid">
+            <div class="qobs-panel">
+              <div class="qobs-panel-head">
+                <span class="qobs-panel-title">Canlı Entropi Osiloskobu &amp; 16-Kova Dağılım</span>
+                <span class="qobs-src-tag" id="qobs-src-tag">Bağlanıyor…</span>
+              </div>
+              <canvas class="qobs-canvas" id="qobs-canvas"></canvas>
+              <div class="qobs-kpis">
+                <div class="qobs-kpi"><span>Shannon H</span><strong id="qobs-ent">—</strong></div>
+                <div class="qobs-kpi"><span>Son Akış</span><strong id="qobs-hex">—</strong></div>
+                <div class="qobs-kpi"><span>GRID Ölçüm</span><strong id="qobs-grid-shots">—</strong></div>
+              </div>
+              <div class="qobs-actions">
+                <button type="button" class="btn btn-p" id="qobs-refresh-btn">Yeni 64 Bayt Çek</button>
+                <a href="quantro-grid.html" class="btn btn-g">Quantro GRID Ağı →</a>
+              </div>
+            </div>
+            <div class="qobs-panel">
+              <div class="qobs-panel-head">
+                <span class="qobs-panel-title">30 Saniyede İlk Kuantum Ölçümün</span>
+                <span class="qobs-src-tag">Bell |Φ⁺⟩</span>
+              </div>
+              <div class="qobs-bell-box">
+                <div class="qobs-bell-eq">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2 · q0 &amp; q1 dolanık</div>
+                <div class="qobs-bell-readout">
+                  <div class="qobs-bell-ket" id="qobs-bell-ket">—</div>
+                  <div class="qobs-bell-meta" id="qobs-bell-meta">Ölçüme hazır.<br>Dolanık çifti çökertin.</div>
+                </div>
+                <div class="qobs-bell-hist" id="qobs-bell-hist"></div>
+                <div class="qobs-actions">
+                  <button type="button" class="btn btn-p" id="qobs-bell-btn">Bell Çiftini Ölç</button>
+                  <button type="button" class="btn btn-g" id="qobs-bell-py">Python Kodu</button>
+                  <a href="quantro-lab.html#mod-2" class="btn btn-g">4-Kübit Composer</a>
+                </div>
+              </div>
+              <div style="font-family:var(--fm);font-size:11px;color:#a6a095;line-height:1.5">
+                Her ölçüm, <code>quantro.js</code> durum vektörü üzerinde canlı vakum baytıyla örneklenir; klasik kopyadan farklı olarak |01⟩ ve |10⟩ sonuçları kesinlikle imkânsızdır.
+              </div>
+            </div>
+          </div>
+          <div class="qobs-proofs" id="qobs-proofs" aria-label="Makine doğrulamalı kanıtlar"></div>
         </div>
       </section>
       <!-- ══ METRICS (Doğrulanabilir Fiziksel Sabitler & Kaynak Künyesi — K.03) ══ -->
@@ -890,6 +945,8 @@
     <script src="js/nav-data.js"></script>
 <script src="js/entropy.js"></script>
     <script src="app.js"></script>
+    <script src="quantro.js" defer></script>
+    <script src="js/observatory.js" defer></script>
     <script src="js/chat-widget.js" defer></script>
     <script src="js/site-narrator.js" defer></script>
 

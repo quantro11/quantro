@@ -1168,6 +1168,30 @@
 /* ═══════════════════════════════════════════════════════════════════
    4-KÜBİT QUANTUM COMPOSER & DENEY ARŞİVİ MODAL STİLLERİ
    ═══════════════════════════════════════════════════════════════════ */
+/* Eski 180px | 1fr grid kuralını ezerek Composer'ı tam sahne genişliğine aç */
+#tb2 .circ-wrap {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  width: 100% !important;
+}
+
+#tb2 #cr .cr-bars {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+  height: auto !important;
+  min-height: 112px !important;
+  margin-top: 12px !important;
+  padding-top: 8px !important;
+}
+
+#tb2 #cr .cr-exact {
+  margin-top: 14px !important;
+  line-height: 1.55 !important;
+  word-break: break-word;
+}
+
 .qcomp-shell {
   width: 100%;
   display: flex;
@@ -1218,6 +1242,16 @@
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 8px;
+}
+
+#tb2 .qcomp-gates .gate-btn {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 8px 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
 }
 
 .qcomp-gates .gate-btn b {
