@@ -228,7 +228,9 @@
       });
 
       modal.querySelector("#qarch-pub-btn").addEventListener("click", async () => {
-        const author = (modal.querySelector("#qarch-author").value || "").trim().slice(0, 48) || "Anonim Araştırmacı";
+        const author =
+          (modal.querySelector("#qarch-author").value || "").trim().slice(0, 48) ||
+          "Anonim Araştırmacı";
         const modId = getActiveModId();
         const title =
           (modal.querySelector("#qarch-title").value || "").trim().slice(0, 120) ||
@@ -288,12 +290,14 @@
             const parsed = JSON.parse(String(reader.result || "{}"));
             const clean = validateBackupObject(parsed);
             if (!clean || !Object.keys(clean).length) {
-              if (window.QLab && window.QLab.toast) window.QLab.toast("Geçerli modül verisi bulunamadı");
+              if (window.QLab && window.QLab.toast)
+                window.QLab.toast("Geçerli modül verisi bulunamadı");
               return;
             }
             localStorage.setItem("qwb_state_v1", JSON.stringify(clean));
             if (window.QuantroCockpit) window.QuantroCockpit.updateHudStats();
-            if (window.QLab && window.QLab.toast) window.QLab.toast("İlerleme doğrulandı ve geri yüklendi");
+            if (window.QLab && window.QLab.toast)
+              window.QLab.toast("İlerleme doğrulandı ve geri yüklendi");
             closeModal();
           } catch (err) {
             if (window.QLab && window.QLab.toast) window.QLab.toast("Geçersiz JSON yedeği");

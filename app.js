@@ -1961,6 +1961,10 @@ function applyLang() {
   document.querySelectorAll("[data-lang-toggle]").forEach((el) => {
     el.textContent = LANG === "tr" ? "TR" : LANG.toUpperCase();
   });
+  document.querySelectorAll(".qtr-lang-btn").forEach((el) => {
+    const code = (el.dataset.lang || el.textContent || "").trim().toLowerCase();
+    el.classList.toggle("active", code === LANG);
+  });
   const qc = document.getElementById("qc-banner");
   if (qc) {
     const s = qc.querySelector(".qc-text");
@@ -1976,6 +1980,16 @@ function toggleLang() {
   localStorage.setItem("qlang", LANG);
   applyLang();
 }
+function setLang(l) {
+  const code = String(l || "").toLowerCase();
+  if (!I18N[code]) return;
+  LANG = code;
+  try {
+    localStorage.setItem("qlang", LANG);
+  } catch (e) {}
+  applyLang();
+}
+window.setLang = setLang;
 applyLang();
 
 /* ══ NAV + MOBILE MENU + REVEAL ══ */

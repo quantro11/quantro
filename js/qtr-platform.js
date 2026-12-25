@@ -305,8 +305,20 @@
   };
 
   window.setLangDirect = function (l) {
-    if (typeof window.setLang === "function") window.setLang(l);
-    else window.location.href = "?lang=" + l;
+    const code = String(l || "").toLowerCase();
+    if (typeof window.setLang === "function") {
+      window.setLang(code);
+    } else {
+      try {
+        localStorage.setItem("qlang", code);
+      } catch (e) {}
+      window.location.href = "?lang=" + encodeURIComponent(code);
+      return;
+    }
+    document.querySelectorAll(".qtr-lang-btn").forEach((el) => {
+      const btnCode = (el.dataset.lang || el.textContent || "").trim().toLowerCase();
+      el.classList.toggle("active", btnCode === code);
+    });
   };
 
   // Event Listeners

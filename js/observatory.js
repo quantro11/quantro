@@ -231,14 +231,34 @@
         });
       };
 
-      add("NPM KAYDI", "quantro-js (MIT)", npm, "https://www.npmjs.com/package/quantro-js", "Doğrulanıyor");
-      add("AÇIK KAYNAK", "GitHub Deposu", gh, "https://github.com/quantro11/quantro", "github.com/quantro11/quantro");
-      add("ENVANTER", "13 Modül · 3 Astrofizik", tools, "quantro-lab.html", "verify-claims ile denetlenir");
+      add(
+        "NPM KAYDI",
+        "quantro-js (MIT)",
+        npm,
+        "https://www.npmjs.com/package/quantro-js",
+        "Doğrulanıyor",
+      );
+      add(
+        "AÇIK KAYNAK",
+        "GitHub Deposu",
+        gh,
+        "https://github.com/quantro11/quantro",
+        "github.com/quantro11/quantro",
+      );
+      add(
+        "ENVANTER",
+        "13 Modül · 3 Astrofizik",
+        tools,
+        "quantro-lab.html",
+        "verify-claims ile denetlenir",
+      );
       add("ULUSLARARASI", "8 Dil Tam Çeviri", i18n, "docs.html", "TR/EN/FR/ES/IT/RU/KO/AR");
 
       strip.innerHTML = cards
         .map(
-          (c) => `<a class="qobs-proof" href="${esc(c.url)}" ${c.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>
+          (
+            c,
+          ) => `<a class="qobs-proof" href="${esc(c.url)}" ${c.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>
             <div class="qobs-proof-top">
               <span>${esc(c.tag)}</span>
               <i class="qobs-status-dot ${c.status}" aria-hidden="true"></i>

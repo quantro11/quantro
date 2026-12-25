@@ -130,7 +130,11 @@
       ctx.stroke();
       const val = yMax - ((yMax - yMin) * i) / 4;
       ctx.textAlign = "right";
-      ctx.fillText(Math.abs(val) >= 1000 ? val.toExponential(1) : val.toFixed(2), pad.l - 6, gy + 3);
+      ctx.fillText(
+        Math.abs(val) >= 1000 ? val.toExponential(1) : val.toFixed(2),
+        pad.l - 6,
+        gy + 3,
+      );
     }
     for (let i = 0; i <= 5; i++) {
       const gx = pad.l + (pw * i) / 5;
@@ -140,7 +144,11 @@
       ctx.stroke();
       const val = xMin + ((xMax - xMin) * i) / 5;
       ctx.textAlign = "center";
-      ctx.fillText(Math.abs(val) >= 1000 ? val.toFixed(0) : val.toFixed(2).replace(/\.00$/, ""), gx, h - 18);
+      ctx.fillText(
+        Math.abs(val) >= 1000 ? val.toFixed(0) : val.toFixed(2).replace(/\.00$/, ""),
+        gx,
+        h - 18,
+      );
     }
 
     // Axis titles
@@ -421,8 +429,17 @@
         (r, i) => `<tr>
           <td>#${i + 1}</td>
           <td>${esc(r.time)}</td>
-          <td>${esc(Object.entries(r.params).map(([k, v]) => `${k}=${v}`).join(", "))}</td>
-          <td>${esc(r.metrics.slice(0, 2).map((m) => `${m.k}: ${m.v}`).join(" · "))}</td>
+          <td>${esc(
+            Object.entries(r.params)
+              .map(([k, v]) => `${k}=${v}`)
+              .join(", "),
+          )}</td>
+          <td>${esc(
+            r.metrics
+              .slice(0, 2)
+              .map((m) => `${m.k}: ${m.v}`)
+              .join(" · "),
+          )}</td>
           <td>${esc(r.note || "—")}</td>
         </tr>`,
       )
@@ -454,7 +471,10 @@
     const sw = cfg.sweeps[Number(sel.value || 0)] || cfg.sweeps[0];
     const mn = Number(document.getElementById("qwb-sw-min-" + n).value);
     const mx = Number(document.getElementById("qwb-sw-max-" + n).value);
-    const pts = Math.max(15, Math.min(250, Math.round(Number(document.getElementById("qwb-sw-pts-" + n).value || 60))));
+    const pts = Math.max(
+      15,
+      Math.min(250, Math.round(Number(document.getElementById("qwb-sw-pts-" + n).value || 60))),
+    );
     const sec = Number(document.getElementById("qwb-sw-sec-" + n).value);
 
     const xs = [];
@@ -540,7 +560,9 @@
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
         shell.querySelectorAll(".qwb-tab").forEach((b) => b.classList.toggle("active", b === btn));
-        shell.querySelectorAll(".qwb-panel").forEach((p) => p.classList.toggle("active", p.dataset.panel === target));
+        shell
+          .querySelectorAll(".qwb-panel")
+          .forEach((p) => p.classList.toggle("active", p.dataset.panel === target));
         if (target === "sweep") setTimeout(() => runSweep(n), 30);
         if (target === "live" || target === "notebook") refreshLive(n);
       });
@@ -575,7 +597,10 @@
         if (!cached) return;
         const rect = swCv.getBoundingClientRect();
         const rel = (e.clientX - rect.left - 56) / Math.max(1, rect.width - 76);
-        const idx = Math.max(0, Math.min(cached.xs.length - 1, Math.round(rel * (cached.xs.length - 1))));
+        const idx = Math.max(
+          0,
+          Math.min(cached.xs.length - 1, Math.round(rel * (cached.xs.length - 1))),
+        );
         drawSweepPlot(swCv, cached.xs, cached.result, cached.sw, idx);
         const hov = document.getElementById("qwb-sw-hover-" + n);
         if (hov) {
@@ -601,8 +626,14 @@
           const c = sweepCache[n];
           if (!c) return;
           const header = [c.sw.xLabel, ...c.result.series.map((s) => s.name)].join(",");
-          const rows = c.xs.map((x, i) => [x.toFixed(6), ...c.result.series.map((s) => s.data[i].toFixed(6))].join(","));
-          downloadFile(`quantro-mod${n}-${c.sw.id}.csv`, [header, ...rows].join("\n"), "text/csv;charset=utf-8");
+          const rows = c.xs.map((x, i) =>
+            [x.toFixed(6), ...c.result.series.map((s) => s.data[i].toFixed(6))].join(","),
+          );
+          downloadFile(
+            `quantro-mod${n}-${c.sw.id}.csv`,
+            [header, ...rows].join("\n"),
+            "text/csv;charset=utf-8",
+          );
           notify("CSV dışa aktarıldı");
         } else if (act === "run-calc") {
           const vals = {};
@@ -686,7 +717,11 @@
         } else if (typeof m.check === "function") {
           const live = cfg.readLive();
           const cur = getModState(n);
-          ok = !!m.check({ params: live.params, metrics: live.metrics, notebookCount: cur.notebook.length });
+          ok = !!m.check({
+            params: live.params,
+            metrics: live.metrics,
+            notebookCount: cur.notebook.length,
+          });
           if (fb) {
             fb.className = "qwb-mission-fb " + (ok ? "ok" : "err");
             fb.textContent = ok

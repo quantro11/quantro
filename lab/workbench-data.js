@@ -67,9 +67,7 @@
 
   function kerrIsco(aStar) {
     const a = Math.min(0.9999, Math.max(0, aStar));
-    const z1 =
-      1 +
-      Math.cbrt(1 - a * a) * (Math.cbrt(1 + a) + Math.cbrt(1 - a));
+    const z1 = 1 + Math.cbrt(1 - a * a) * (Math.cbrt(1 + a) + Math.cbrt(1 - a));
     const z2 = Math.sqrt(3 * a * a + z1 * z1);
     return 3 + z2 - Math.sqrt((3 - z1) * (3 + z1 + 2 * z2));
   }
@@ -417,7 +415,17 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
           metrics: [
             { k: "Aktif Kübit / Kapı", v: `${nQ}q · ${ops.length || g0 + g1} kapı` },
             { k: "Dolanıklık S(ρ_A)", v: entropy.toFixed(3) + " ebit" },
-            { k: "Durum Sınıfı", v: entropy > 0.95 ? (nQ > 2 ? `GHZ-${nQ} Dolanık` : "Maks. Dolanık") : entropy > 0.05 ? "Kısmi Dolanık" : "Ayrılabilir" },
+            {
+              k: "Durum Sınıfı",
+              v:
+                entropy > 0.95
+                  ? nQ > 2
+                    ? `GHZ-${nQ} Dolanık`
+                    : "Maks. Dolanık"
+                  : entropy > 0.05
+                    ? "Kısmi Dolanık"
+                    : "Ayrılabilir",
+            },
             { k: "CHSH Üst Sınırı", v: (2 * Math.sqrt(1 + entropy)).toFixed(3) },
           ],
         };
@@ -532,7 +540,11 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
             return {
               series: [
                 { name: "CHSH Parametresi S", color: "#00c8f0", data: sVal },
-                { name: "Bell Sadakati F (×3 ölçek)", color: "#d4a853", data: fid.map((f) => f * 3) },
+                {
+                  name: "Bell Sadakati F (×3 ölçek)",
+                  color: "#d4a853",
+                  data: fid.map((f) => f * 3),
+                },
               ],
               refLine: { y: 2.0, label: "Klasik Bell Sınırı S = 2.0" },
             };
@@ -609,7 +621,12 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
             const V = Math.min(1, Math.max(0, v.vis));
             const F = (1 + 3 * V) / 4;
             const S = 2 * Math.SQRT2 * V;
-            const sep = V <= 1 / 3 ? "Ayrılabilir (Dolanık Değil)" : S > 2 ? "Bell İhlali Var (S > 2) ✓" : "Dolanık ama Bell İhlali Yok";
+            const sep =
+              V <= 1 / 3
+                ? "Ayrılabilir (Dolanık Değil)"
+                : S > 2
+                  ? "Bell İhlali Var (S > 2) ✓"
+                  : "Dolanık ama Bell İhlali Yok";
             return `Werner Sadakati F = ${F.toFixed(4)}\nCHSH Değeri S = ${S.toFixed(4)}\nRejim: ${sep}`;
           },
         },
@@ -617,7 +634,13 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
       codeGen(live) {
         const comp = window.QuantumComposer ? window.QuantumComposer.getState() : null;
         const nQ = comp ? comp.n : 2;
-        const ops = comp && comp.ops.length ? comp.ops : [{ g: "H", q: 0 }, { g: "CNOT", q: 0, t: 1 }];
+        const ops =
+          comp && comp.ops.length
+            ? comp.ops
+            : [
+                { g: "H", q: 0 },
+                { g: "CNOT", q: 0, t: 1 },
+              ];
         const opLines = ops
           .map((o) => {
             if (o.g === "CNOT") return `qc.cx(${o.q}, ${o.t})`;
@@ -652,9 +675,15 @@ print(qc.to_qasm())`;
           params: { H0: h0, Om: om, Ol: ol, Or: orr, ageGyr: age.toFixed(3) },
           metrics: [
             { k: "Evren Yaşı t₀", v: age.toFixed(2) + " Gyr" },
-            { k: "İvmelenme Başlangıcı z_acc", v: zAcc > 0 ? "z = " + zAcc.toFixed(2) : "İvmelenme Yok" },
+            {
+              k: "İvmelenme Başlangıcı z_acc",
+              v: zAcc > 0 ? "z = " + zAcc.toFixed(2) : "İvmelenme Yok",
+            },
             { k: "Eğrilik Ω_k", v: ok.toFixed(4) },
-            { k: "Kritik Yoğunluk ρ_c", v: ((1.878e-26 * (h0 / 100) * (h0 / 100))).toExponential(2) + " kg/m³" },
+            {
+              k: "Kritik Yoğunluk ρ_c",
+              v: (1.878e-26 * (h0 / 100) * (h0 / 100)).toExponential(2) + " kg/m³",
+            },
           ],
         };
       },
@@ -867,7 +896,11 @@ print(f"Evren Yaşı: {u.age_gyr:.3f} Gyr | Ω_k = {1 - ${live.params.Om} - ${li
         const qber = len > 0 && ak !== "—" ? errs / len : 0;
         const rAsym = Math.max(0, 1 - 2 * h2(qber));
         return {
-          params: { eveAktif: eve, siftedBit: ak === "—" ? 0 : len, qberPct: (qber * 100).toFixed(1) },
+          params: {
+            eveAktif: eve,
+            siftedBit: ak === "—" ? 0 : len,
+            qberPct: (qber * 100).toFixed(1),
+          },
           metrics: [
             { k: "Elenen Anahtar", v: (ak === "—" ? 0 : len) + " bit" },
             { k: "Ölçülen QBER", v: (qber * 100).toFixed(1) + "%" },
@@ -1210,7 +1243,7 @@ print("Sifted uzunluk:", len(res.final_key), "| QBER:", "${live.params.qberPct}%
             const dp = HBAR / (2 * dx);
             const dvElec = dp / 9.1093837e-31;
             const eEv = (dp * dp) / (2 * 9.1093837e-31) / 1.602176634e-19;
-            return `Δx = ${dx.toExponential(2)} m\nMin Δp = ${dp.toExponential(3)} kg·m/s\nElektron Δv = ${(dvElec / 1e3).toExponential(2)} km/s (${(dvElec / C * 100).toFixed(2)}% c)\nTaban Kinetik Enerji ≈ ${eEv.toFixed(2)} eV`;
+            return `Δx = ${dx.toExponential(2)} m\nMin Δp = ${dp.toExponential(3)} kg·m/s\nElektron Δv = ${(dvElec / 1e3).toExponential(2)} km/s (${((dvElec / C) * 100).toFixed(2)}% c)\nTaban Kinetik Enerji ≈ ${eEv.toFixed(2)} eV`;
           },
         },
       },
@@ -1237,10 +1270,21 @@ print("Min Δp:", res["min_delta_p_kg_m_s"])`;
         return {
           params: { massSolar: mSolar, rsKm: rsKm.toExponential(3) },
           metrics: [
-            { k: "Schwarzschild r_s", v: rsKm > 1e5 ? rsKm.toExponential(2) + " km" : rsKm.toFixed(1) + " km" },
-            { k: "Foton Küresi (1.5 r_s)", v: (rsKm * 1.5 > 1e5 ? (rsKm * 1.5).toExponential(2) : (rsKm * 1.5).toFixed(1)) + " km" },
+            {
+              k: "Schwarzschild r_s",
+              v: rsKm > 1e5 ? rsKm.toExponential(2) + " km" : rsKm.toFixed(1) + " km",
+            },
+            {
+              k: "Foton Küresi (1.5 r_s)",
+              v:
+                (rsKm * 1.5 > 1e5 ? (rsKm * 1.5).toExponential(2) : (rsKm * 1.5).toFixed(1)) +
+                " km",
+            },
             { k: "Hawking Buharlaşma τ", v: tauYr.toExponential(2) + " yıl" },
-            { k: "ISCO Yörünge Frekansı", v: fIscoHz > 1 ? fIscoHz.toFixed(1) + " Hz" : fIscoHz.toExponential(2) + " Hz" },
+            {
+              k: "ISCO Yörünge Frekansı",
+              v: fIscoHz > 1 ? fIscoHz.toFixed(1) + " Hz" : fIscoHz.toExponential(2) + " Hz",
+            },
           ],
         };
       },
@@ -1388,7 +1432,8 @@ print("Min Δp:", res["min_delta_p_kg_m_s"])`;
         equations: [
           {
             title: "Kara Delik Termodinamiği & Kerr Metriği",
-            formula: "r_+ = r_g(1 + √(1 − a*²))   |   T_H = ℏc³ / (8πGMk_B)   |   S_BH = k_B c³ A / (4Gℏ)",
+            formula:
+              "r_+ = r_g(1 + √(1 − a*²))   |   T_H = ℏc³ / (8πGMk_B)   |   S_BH = k_B c³ A / (4Gℏ)",
             points: [
               "<strong>Bekenstein-Hawking Entropisi:</strong> Kara delik entropisi hacimle değil, olay ufkunun yüzey alanı A ile orantılıdır (Holografik İlke).",
               "<strong>ISCO & Kuasarlar:</strong> Hızlı dönen Kerr kara deliklerinde yığılma diski ufka çok yaklaşabildiği için kütle enerjisinin %30+'sı ışınıma dönüşür.",
@@ -1432,7 +1477,17 @@ print("Schwarzschild (km):", bh.schwarzschild_radius_km)`;
             { k: "Gözlenen λ_obs", v: lObs.toFixed(1) + " nm" },
             { k: "Rölativistik β = v/c", v: beta.toFixed(4) },
             { k: "Lorentz Faktörü γ", v: gamma.toFixed(3) },
-            { k: "Spektral Bant", v: lObs < 380 ? "UV" : lObs <= 750 ? "Görünür" : lObs <= 2500 ? "Yakın-IR (JWST)" : "Orta-IR" },
+            {
+              k: "Spektral Bant",
+              v:
+                lObs < 380
+                  ? "UV"
+                  : lObs <= 750
+                    ? "Görünür"
+                    : lObs <= 2500
+                      ? "Yakın-IR (JWST)"
+                      : "Orta-IR",
+            },
           ],
         };
       },
@@ -1504,8 +1559,16 @@ print("Schwarzschild (km):", bh.schwarzschild_radius_km)`;
           run(xs) {
             return {
               series: [
-                { name: "Hα (656 nm) → µm", color: "#ff6b6b", data: xs.map((z) => 0.6563 * (1 + z)) },
-                { name: "[O III] (501 nm) → µm", color: "#38e5a7", data: xs.map((z) => 0.5007 * (1 + z)) },
+                {
+                  name: "Hα (656 nm) → µm",
+                  color: "#ff6b6b",
+                  data: xs.map((z) => 0.6563 * (1 + z)),
+                },
+                {
+                  name: "[O III] (501 nm) → µm",
+                  color: "#38e5a7",
+                  data: xs.map((z) => 0.5007 * (1 + z)),
+                },
               ],
               refLine: { y: 5.0, label: "JWST NIRCam Limiti (5.0 µm)" },
             };
@@ -1669,9 +1732,17 @@ print("z:", "${live.params.z}", "| λ_obs:", "${live.params.lambdaObs} nm")`;
           run(xs) {
             return {
               series: [
-                { name: "Ortalama F̄(γ)", color: "#d4a853", data: xs.map((g) => 1 - (2 * g) / 3 + (g * g) / 6) },
+                {
+                  name: "Ortalama F̄(γ)",
+                  color: "#d4a853",
+                  data: xs.map((g) => 1 - (2 * g) / 3 + (g * g) / 6),
+                },
                 { name: "|1⟩ Durumu F(γ)", color: "#ff6b6b", data: xs.map((g) => 1 - g) },
-                { name: "|+⟩ Durumu F(γ)", color: "#38e5a7", data: xs.map((g) => 0.5 * (1 + Math.sqrt(1 - g))) },
+                {
+                  name: "|+⟩ Durumu F(γ)",
+                  color: "#38e5a7",
+                  data: xs.map((g) => 0.5 * (1 + Math.sqrt(1 - g))),
+                },
               ],
               refLine: { y: 2 / 3, label: "Klasik Sınır 2/3" },
             };
@@ -1776,7 +1847,10 @@ print("Başarı:", res["success"], "| Düzeltme:", res.get("correction"))`;
         return {
           params: { theta: th, phi: ph },
           metrics: [
-            { k: "Bloch Vektörü (x,y,z)", v: `(${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)})` },
+            {
+              k: "Bloch Vektörü (x,y,z)",
+              v: `(${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)})`,
+            },
             { k: "P(|1⟩) = sin²(θ/2)", v: (p1 * 100).toFixed(1) + "%" },
             { k: "⟨σ_x⟩ / ⟨σ_z⟩", v: `${x.toFixed(2)} / ${z.toFixed(2)}` },
             { k: "Saflık Tr(ρ²)", v: "1.000 (Saf)" },
@@ -1848,7 +1922,11 @@ print("Başarı:", res["success"], "| Düzeltme:", res.get("correction"))`;
           run(xs) {
             return {
               series: [
-                { name: "Lorentzian Ω²/(Ω²+Δ²)", color: "#38e5a7", data: xs.map((d) => 1 / (1 + d * d)) },
+                {
+                  name: "Lorentzian Ω²/(Ω²+Δ²)",
+                  color: "#38e5a7",
+                  data: xs.map((d) => 1 / (1 + d * d)),
+                },
               ],
               refLine: { y: 0.5, label: "FWHM Yarı-Maksimum (Δ=±Ω)" },
             };
@@ -2029,8 +2107,16 @@ print("θ=${live.params.theta}°, φ=${live.params.phi}° | z =", round(math.cos
           run(xs) {
             return {
               series: [
-                { name: "Von Neumann Entropisi H(p)", color: "#38e5a7", data: xs.map((p) => h2(p)) },
-                { name: "Başlangıç Koherensi √(p(1−p))", color: "#00c8f0", data: xs.map((p) => Math.sqrt(p * (1 - p))) },
+                {
+                  name: "Von Neumann Entropisi H(p)",
+                  color: "#38e5a7",
+                  data: xs.map((p) => h2(p)),
+                },
+                {
+                  name: "Başlangıç Koherensi √(p(1−p))",
+                  color: "#00c8f0",
+                  data: xs.map((p) => Math.sqrt(p * (1 - p))),
+                },
               ],
             };
           },
@@ -2133,10 +2219,19 @@ print("Gözlem:", res["observation"])`;
         return {
           params: { E_eV: E, V0_eV: V, a_nm: a },
           metrics: [
-            { k: "Kesin İletim T(E)", v: T > 1e-4 ? (T * 100).toFixed(3) + "%" : T.toExponential(2) },
-            { k: "WKB Yaklaşımı", v: wkb > 1e-4 ? (wkb * 100).toFixed(3) + "%" : wkb.toExponential(2) },
+            {
+              k: "Kesin İletim T(E)",
+              v: T > 1e-4 ? (T * 100).toFixed(3) + "%" : T.toExponential(2),
+            },
+            {
+              k: "WKB Yaklaşımı",
+              v: wkb > 1e-4 ? (wkb * 100).toFixed(3) + "%" : wkb.toExponential(2),
+            },
             { k: "Rejim", v: E < V ? "Tünelleme (E < V₀)" : "Engel Üstü Rezonans (E ≥ V₀)" },
-            { k: "Sızma Derinliği 1/κ", v: E < V ? (1 / (5.123 * Math.sqrt(V - E))).toFixed(3) + " nm" : "Salınımlı" },
+            {
+              k: "Sızma Derinliği 1/κ",
+              v: E < V ? (1 / (5.123 * Math.sqrt(V - E))).toFixed(3) + " nm" : "Salınımlı",
+            },
           ],
         };
       },
@@ -2183,7 +2278,9 @@ print("Gözlem:", res["observation"])`;
           run(xs, a) {
             const V = 4.0;
             const tEx = xs.map((r) => tunnelT(r * V, V, a));
-            const tWkb = xs.map((r) => (r < 1 ? Math.exp(-2 * 5.123 * Math.sqrt(V * (1 - r)) * a) : 1));
+            const tWkb = xs.map((r) =>
+              r < 1 ? Math.exp(-2 * 5.123 * Math.sqrt(V * (1 - r)) * a) : 1,
+            );
             return {
               series: [
                 { name: "Kesin Schrödinger T(E)", color: "#00c8f0", data: tEx },
@@ -2211,7 +2308,11 @@ print("Gözlem:", res["observation"])`;
             const E = 2;
             return {
               series: [
-                { name: "log₁₀ T(a)", color: "#38e5a7", data: xs.map((a) => Math.log10(Math.max(1e-18, tunnelT(E, V, a)))) },
+                {
+                  name: "log₁₀ T(a)",
+                  color: "#38e5a7",
+                  data: xs.map((a) => Math.log10(Math.max(1e-18, tunnelT(E, V, a)))),
+                },
               ],
             };
           },
@@ -2319,7 +2420,10 @@ print("T:", res["transmission_coefficient_T"])`;
             { k: "Saçak Aralığı Δy ∝ λ/d", v: (lam / d).toFixed(3) + " rad" },
             { k: "Kayıp Mertebe (d/a)", v: "m = " + missingOrder.toFixed(1) },
             { k: "Görünürlük V", v: which ? "0.00 (Çöktü)" : "1.00 (Tam Girişim)" },
-            { k: "Ayırt Edilebilirlik D", v: which ? "1.00 (Yol Biliniyor)" : "0.00 (Yol Belirsiz)" },
+            {
+              k: "Ayırt Edilebilirlik D",
+              v: which ? "1.00 (Yol Biliniyor)" : "0.00 (Yol Belirsiz)",
+            },
           ],
         };
       },
@@ -2407,7 +2511,11 @@ print("T:", res["transmission_coefficient_T"])`;
           run(xs) {
             return {
               series: [
-                { name: "Kuantum Sınırı V = √(1−D²)", color: "#38e5a7", data: xs.map((d) => Math.sqrt(Math.max(0, 1 - d * d))) },
+                {
+                  name: "Kuantum Sınırı V = √(1−D²)",
+                  color: "#38e5a7",
+                  data: xs.map((d) => Math.sqrt(Math.max(0, 1 - d * d))),
+                },
               ],
               refLine: { y: 0.707, label: "D = V = 1/√2 (Eşit İkilik)" },
             };
@@ -2470,7 +2578,8 @@ print("T:", res["transmission_coefficient_T"])`;
         equations: [
           {
             title: "Fraunhofer Girişim-Kırınım & Bohr Tamamlayıcılığı",
-            formula: "I(θ) = I₀ · sinc²(πa sinθ / λ) · [½ + ½ V cos(2πd sinθ / λ)]   |   V² + D² ≤ 1",
+            formula:
+              "I(θ) = I₀ · sinc²(πa sinθ / λ) · [½ + ½ V cos(2πd sinθ / λ)]   |   V² + D² ≤ 1",
             points: [
               "<strong>Tek Foton / Tek Elektron:</strong> Parçacıklar ekrana tek tek nokta olarak düşse de istatistiksel dağılım kendi dalga fonksiyonuyla girişim verir.",
               "<strong>Kuantum Silgi (Quantum Eraser):</strong> Yol bilgisi geri döndürülemez biçimde silinirse, seçilen alt kümede girişim saçakları geri gelir.",
@@ -2592,7 +2701,11 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
           run(xs) {
             return {
               series: [
-                { name: "Üs α (1.0=Balistik → 0.5=Difüzif)", color: "#38e5a7", data: xs.map((p) => 0.5 + 0.5 * Math.exp(-4 * p)) },
+                {
+                  name: "Üs α (1.0=Balistik → 0.5=Difüzif)",
+                  color: "#38e5a7",
+                  data: xs.map((p) => 0.5 + 0.5 * Math.exp(-4 * p)),
+                },
               ],
               refLine: { y: 0.5, label: "Klasik Difüzyon Sınırı (α = 0.5)" },
             };

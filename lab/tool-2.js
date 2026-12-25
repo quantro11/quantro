@@ -320,10 +320,17 @@ function composerPreset(name) {
   circOps = [];
   if (name === "bell") {
     setQubitCount(2);
-    circOps = [{ g: "H", q: 0 }, { g: "CNOT", q: 0, t: 1 }];
+    circOps = [
+      { g: "H", q: 0 },
+      { g: "CNOT", q: 0, t: 1 },
+    ];
   } else if (name === "ghz3") {
     setQubitCount(3);
-    circOps = [{ g: "H", q: 0 }, { g: "CNOT", q: 0, t: 1 }, { g: "CNOT", q: 1, t: 2 }];
+    circOps = [
+      { g: "H", q: 0 },
+      { g: "CNOT", q: 0, t: 1 },
+      { g: "CNOT", q: 1, t: 2 },
+    ];
   } else if (name === "ghz4") {
     setQubitCount(4);
     circOps = [

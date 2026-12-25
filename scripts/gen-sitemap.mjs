@@ -23,11 +23,17 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) lastmod = new Date().toISOString().sli
 const PAGES = [
   { file: "index.html", prio: "1.0", freq: "weekly" },
   { file: "hakkimizda.html", prio: "0.7", freq: "monthly" },
+  { file: "kurumsal.html", prio: "0.8", freq: "monthly" },
+  { file: "basarilar.html", prio: "0.7", freq: "monthly" },
+  { file: "bilim.html", prio: "0.8", freq: "monthly" },
   { file: "arastirma.html", prio: "0.7", freq: "monthly" },
   { file: "simulasyon.html", prio: "0.7", freq: "monthly" },
   { file: "blog.html", prio: "0.9", freq: "weekly" },
   { file: "quantro-lab.html", prio: "0.8", freq: "monthly" },
   { file: "quantro-grid.html", prio: "0.8", freq: "weekly" },
+  { file: "classroom.html", prio: "0.85", freq: "weekly" },
+  { file: "docs.html", prio: "0.85", freq: "weekly" },
+  { file: "iletisim.html", prio: "0.6", freq: "monthly" },
 ];
 
 function langLinks(locPath) {

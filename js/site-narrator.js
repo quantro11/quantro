@@ -379,7 +379,12 @@ color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2
   }
   syncCookieOffset();
   const obs = new MutationObserver(syncCookieOffset);
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  obs.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"],
+  });
 
   function getSteps() {
     const page = currentPage();
@@ -503,7 +508,10 @@ color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2
       width: Math.min(window.innerWidth - 12, r.width),
       height: Math.min(window.innerHeight - 12, Math.min(r.height, window.innerHeight * 0.72)),
       right: Math.min(window.innerWidth - 6, r.right),
-      bottom: Math.min(window.innerHeight - 6, r.top + Math.min(r.height, window.innerHeight * 0.72)),
+      bottom: Math.min(
+        window.innerHeight - 6,
+        r.top + Math.min(r.height, window.innerHeight * 0.72),
+      ),
     };
     maskPath.setAttribute("d", buildCutoutPath(clamped));
     ring.style.left = Math.max(4, clamped.left - 8) + "px";
@@ -523,9 +531,7 @@ color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2
     badgeEl.textContent = s.badge || "QUANTRO";
     titleEl.textContent = s.title;
     descEl.textContent = s.text;
-    ctaSlot.innerHTML = s.cta
-      ? `<a class="qtp-cta" href="${s.cta.href}">${s.cta.label}</a>`
-      : "";
+    ctaSlot.innerHTML = s.cta ? `<a class="qtp-cta" href="${s.cta.href}">${s.cta.label}</a>` : "";
     countEl.textContent = `${stepIdx + 1} / ${steps.length}`;
     prevBtn.style.display = stepIdx === 0 ? "none" : "";
     nextBtn.textContent = stepIdx === steps.length - 1 ? "Tamamla" : "İleri →";

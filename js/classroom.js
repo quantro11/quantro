@@ -53,9 +53,10 @@
         const entry = st[String(i)];
         if (!entry) continue;
         seconds += Number(entry.seconds) || 0;
-        const count = entry.done && typeof entry.done === "object"
-          ? Object.values(entry.done).filter(Boolean).length
-          : 0;
+        const count =
+          entry.done && typeof entry.done === "object"
+            ? Object.values(entry.done).filter(Boolean).length
+            : 0;
         if (count > 0) {
           module_breakdown[String(i)] = Math.min(5, count);
           missions_done += Math.min(5, count);
@@ -68,7 +69,12 @@
   function loadLocalDB() {
     try {
       const d = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-      if (d && typeof d === "object") return d;
+      if (d && typeof d === "object") {
+        return {
+          classes: d.classes && typeof d.classes === "object" ? d.classes : {},
+          subs: d.subs && typeof d.subs === "object" ? d.subs : {},
+        };
+      }
     } catch (e) {}
     return { classes: {}, subs: {} };
   }
@@ -118,7 +124,8 @@
     document.getElementById("qcls-dash-title").textContent = cls.title;
     document.getElementById("qcls-dash-meta").textContent =
       `Eğitmen: ${cls.teacher_name}${cls.institution ? " · " + cls.institution : ""} · Kod: ${cls.code}`;
-    document.getElementById("qcls-dash-link").value = `${location.origin}${location.pathname}?join=${cls.code}`;
+    document.getElementById("qcls-dash-link").value =
+      `${location.origin}${location.pathname}?join=${cls.code}`;
     document.getElementById("qcls-dash-mods").textContent = (cls.modules || [])
       .map((m) => `MOD-${String(m).padStart(2, "0")}`)
       .join(" · ");
@@ -153,7 +160,9 @@
   }
 
   async function loadClassByCode(codeRaw) {
-    const code = String(codeRaw || "").trim().toUpperCase();
+    const code = String(codeRaw || "")
+      .trim()
+      .toUpperCase();
     if (!/^QTR-[A-Z0-9]{4,8}$/.test(code)) {
       toast("Geçerli bir sınıf kodu girin (örn. QTR-4K2M)");
       return;
@@ -185,7 +194,15 @@
     const rows = ["student_name,student_ref,missions_done,minutes_spent,submitted_at"];
     currentSubs.forEach((s) => {
       const safe = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-      rows.push([safe(s.student_name), safe(s.student_ref), s.missions_done || 0, s.minutes_spent || 0, safe(s.submitted_at || "")].join(","));
+      rows.push(
+        [
+          safe(s.student_name),
+          safe(s.student_ref),
+          s.missions_done || 0,
+          s.minutes_spent || 0,
+          safe(s.submitted_at || ""),
+        ].join(","),
+      );
     });
     const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -210,10 +227,19 @@
         const teacher_name = document.getElementById("qcls-teacher").value.trim();
         const institution = document.getElementById("qcls-inst").value.trim();
         const website = document.getElementById("qcls-hp-t").value || "";
-        const modules = [...document.querySelectorAll("#qcls-mod-picks input:checked")].map((i) => Number(i.value));
+        const modules = [...document.querySelectorAll("#qcls-mod-picks input:checked")].map((i) =>
+          Number(i.value),
+        );
         const code = genCode();
 
-        const cls = { code, title, teacher_name, institution, modules: modules.length ? modules : [1, 2, 4], created_at: new Date().toISOString() };
+        const cls = {
+          code,
+          title,
+          teacher_name,
+          institution,
+          modules: modules.length ? modules : [1, 2, 4],
+          created_at: new Date().toISOString(),
+        };
         const db = loadLocalDB();
         db.classes[code] = cls;
         if (!db.subs[code]) db.subs[code] = [];
@@ -223,7 +249,15 @@
           const r = await fetch("/api/classroom?op=create", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ op: "create", code, title, teacher_name, institution, modules: cls.modules, website }),
+            body: JSON.stringify({
+              op: "create",
+              code,
+              title,
+              teacher_name,
+              institution,
+              modules: cls.modules,
+              website,
+            }),
           });
           const d = await r.json().catch(() => null);
           if (r.ok && d && d.classroom) {
@@ -259,7 +293,13 @@
           toast("Geçerli sınıf kodu girin (QTR-XXXX)");
           return;
         }
-        const sub = { class_code, student_name, student_ref, ...prog, submitted_at: new Date().toISOString() };
+        const sub = {
+          class_code,
+          student_name,
+          student_ref,
+          ...prog,
+          submitted_at: new Date().toISOString(),
+        };
         const db = loadLocalDB();
         if (!db.subs[class_code]) db.subs[class_code] = [];
         db.subs[class_code].unshift(sub);

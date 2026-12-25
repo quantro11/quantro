@@ -48,7 +48,9 @@ module.exports = async function handler(req, res) {
     const up = await supabaseAvailable().catch(() => false);
     if (up) {
       try {
-        const cr = await supabaseFetch(`/rest/v1/classrooms?code=eq.${encodeURIComponent(code)}&limit=1`);
+        const cr = await supabaseFetch(
+          `/rest/v1/classrooms?code=eq.${encodeURIComponent(code)}&limit=1`,
+        );
         if (cr.ok) {
           const classes = await cr.json();
           if (!classes.length) return res.status(404).json({ ok: false, error: "not-found" });
@@ -56,7 +58,9 @@ module.exports = async function handler(req, res) {
             `/rest/v1/classroom_submissions?class_code=eq.${encodeURIComponent(code)}&order=missions_done.desc,submitted_at.desc&limit=200`,
           );
           const submissions = sr.ok ? await sr.json() : [];
-          return res.status(200).json({ ok: true, source: "supabase", classroom: classes[0], submissions });
+          return res
+            .status(200)
+            .json({ ok: true, source: "supabase", classroom: classes[0], submissions });
         }
       } catch (e) {}
     }
@@ -82,9 +86,15 @@ module.exports = async function handler(req, res) {
     const action = op || String(body.op || "");
 
     if (action === "create") {
-      const title = String(body.title || "").trim().slice(0, 100);
-      const teacher_name = String(body.teacher_name || "").trim().slice(0, 60);
-      const institution = String(body.institution || "").trim().slice(0, 100);
+      const title = String(body.title || "")
+        .trim()
+        .slice(0, 100);
+      const teacher_name = String(body.teacher_name || "")
+        .trim()
+        .slice(0, 60);
+      const institution = String(body.institution || "")
+        .trim()
+        .slice(0, 100);
       const modules = sanitizeModules(body.modules);
       const clsCode = CODE_RE.test(String(body.code || "").toUpperCase())
         ? String(body.code).toUpperCase()
@@ -93,7 +103,14 @@ module.exports = async function handler(req, res) {
       if (title.length < 3 || teacher_name.length < 2) {
         return res.status(400).json({ ok: false, error: "validation" });
       }
-      const cls = { code: clsCode, title, teacher_name, institution, modules, created_at: new Date().toISOString() };
+      const cls = {
+        code: clsCode,
+        title,
+        teacher_name,
+        institution,
+        modules,
+        created_at: new Date().toISOString(),
+      };
 
       const up = await supabaseAvailable().catch(() => false);
       if (up) {
@@ -115,11 +132,20 @@ module.exports = async function handler(req, res) {
     }
 
     if (action === "submit") {
-      const class_code = String(body.class_code || "").trim().toUpperCase();
-      const student_name = String(body.student_name || "").trim().slice(0, 60);
-      const student_ref = String(body.student_ref || "").trim().slice(0, 32);
+      const class_code = String(body.class_code || "")
+        .trim()
+        .toUpperCase();
+      const student_name = String(body.student_name || "")
+        .trim()
+        .slice(0, 60);
+      const student_ref = String(body.student_ref || "")
+        .trim()
+        .slice(0, 32);
       const missions_done = Math.max(0, Math.min(65, Math.floor(Number(body.missions_done) || 0)));
-      const minutes_spent = Math.max(0, Math.min(100000, Math.floor(Number(body.minutes_spent) || 0)));
+      const minutes_spent = Math.max(
+        0,
+        Math.min(100000, Math.floor(Number(body.minutes_spent) || 0)),
+      );
       const module_breakdown = sanitizeBreakdown(body.module_breakdown);
 
       if (!CODE_RE.test(class_code) || student_name.length < 2) {

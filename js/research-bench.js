@@ -33,7 +33,11 @@
 
     const cases = [
       { label: "Bell |Φ⁺⟩ (2q)", n: 2, build: (qc) => window.Quantro.bellState(qc) },
-      { label: "Grover |11⟩ (2q)", n: 2, build: (qc) => qc.h(0).h(1).cz(0, 1).h(0).h(1).z(0).z(1).cz(0, 1).h(0).h(1) },
+      {
+        label: "Grover |11⟩ (2q)",
+        n: 2,
+        build: (qc) => qc.h(0).h(1).cz(0, 1).h(0).h(1).z(0).z(1).cz(0, 1).h(0).h(1),
+      },
       { label: "GHZ-3 (3q)", n: 3, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2]) },
       { label: "GHZ-4 (4q)", n: 4, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3]) },
       { label: "GHZ-5 (5q)", n: 5, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3, 4]) },

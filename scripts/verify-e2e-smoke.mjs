@@ -63,6 +63,23 @@ try {
   await page.goto(`${base}/classroom.html`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#qcls-create-form");
   await page.waitForSelector("#qcls-stu-form");
+  await page.fill("#qcls-title", "Fizik 301 Smoke");
+  await page.fill("#qcls-teacher", "Dr. Smoke");
+  await page.click('#qcls-create-form button[type="submit"]');
+  await page.waitForSelector("#qcls-dash", { state: "visible", timeout: 5000 });
+  const dashMeta = (await page.textContent("#qcls-dash-meta")) || "";
+  const codeMatch = dashMeta.match(/QTR-[A-Z0-9]{4,8}/);
+  if (!codeMatch) {
+    throw new Error(`Classroom create failed, meta="${dashMeta}"`);
+  }
+  await page.fill("#qcls-join-code", codeMatch[0]);
+  await page.fill("#qcls-stu-name", "Ogrenci Smoke");
+  await page.click('#qcls-stu-form button[type="submit"]');
+  await page.waitForFunction(
+    () => (document.getElementById("qcls-tbody")?.textContent || "").includes("Ogrenci Smoke"),
+    null,
+    { timeout: 5000 },
+  );
 
   if (errors.length) throw new Error(`Page errors: ${errors.join(" | ")}`);
   console.log(`E2E SMOKE OK | benchRows=${benchRows} | qcompWidth=${Math.round(w)}px | errors=0`);

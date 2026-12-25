@@ -23,6 +23,7 @@ const PAGES = [
   "/simulasyon.html",
   "/blog.html",
   "/quantro-lab.html",
+  "/classroom.html",
   "/qtr-admin.html",
 ];
 
@@ -152,7 +153,13 @@ test("lab: 13 araç kartı render", async () => {
 test("lab: QRNG sim akışı çalışır (10x seri)", async () => {
   const c = await browser.newContext();
   const r = await open("/quantro-lab.html", c);
-  await r.page.click(".tool-card:nth-child(2) .tool-header");
+  const qsrc = r.page.locator("#qsrc");
+  if (!(await qsrc.isVisible().catch(() => false))) {
+    const dockBtn = r.page.locator('.qdock-item[data-mod="1"]');
+    if ((await dockBtn.count()) > 0) await dockBtn.click();
+    else await r.page.click(".tool-card:nth-child(2) .tool-header");
+  }
+  await qsrc.waitFor({ state: "visible", timeout: 10000 });
   await r.page.selectOption("#qsrc", "sim");
   await r.page.click('button[onclick="genQS()"]');
   await r.page.waitForFunction(
@@ -222,8 +229,13 @@ test("i18n: dil değişimi çalışır ve kalıcıdır", async () => {
   const lang0 = await r.page.evaluate(() => document.documentElement.lang);
   assert.equal(lang0, "tr", "varsayılan dil TR olmalı");
   const about0 = (await r.page.textContent('[data-i18n="nav.about"]')).trim();
-  await r.page.click("#langbtn");
-  await r.page.waitForTimeout(100);
+  const enBtn = r.page.locator('.qtr-lang-switch .qtr-lang-btn:has-text("EN")');
+  if ((await enBtn.count()) > 0 && (await enBtn.isVisible())) {
+    await enBtn.click();
+  } else {
+    await r.page.click("#langbtn");
+  }
+  await r.page.waitForTimeout(150);
   const lang1 = await r.page.evaluate(() => document.documentElement.lang);
   const about1 = (await r.page.textContent('[data-i18n="nav.about"]')).trim();
   const lbl = await r.page.textContent("#langbtn");
@@ -325,5 +337,53 @@ test("CWV: fcp/lcp/cls ölçümleri makul aralıkta (index + blog)", async () =>
     assert.ok(m.cls < 0.1, `${path}: CLS ${m.cls} sınırda`);
     await r.close();
   }
+  await c.close();
+});
+
+test("flagship: Observatory, Benchmark, MOD-02 Composer ve Classroom akışı çalışır", async () => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+
+  const home = await open("/index.html", c);
+  await home.page.waitForSelector("#qtr-observatory");
+  await home.page.waitForSelector("#qobs-canvas");
+  assert.equal(home.pageErrors.length, 0, `index JS hatası: ${home.pageErrors.join("|")}`);
+  await home.close();
+
+  const res = await open("/arastirma.html", c);
+  await res.page.waitForSelector("#qtr-research-bench");
+  const benchRows = await res.page.locator("#qres-bench-body tr").count();
+  assert.equal(benchRows, 6, `benchmark satır sayısı 6 olmalı, gelen: ${benchRows}`);
+  assert.equal(res.pageErrors.length, 0, `arastirma JS hatası: ${res.pageErrors.join("|")}`);
+  await res.close();
+
+  const lab = await open("/quantro-lab.html#mod-2", c);
+  await lab.page.waitForSelector(".qcomp-shell");
+  const w = await lab.page
+    .locator(".qcomp-shell")
+    .evaluate((el) => el.getBoundingClientRect().width);
+  assert.ok(w >= 500, `MOD-02 .qcomp-shell genişliği çöktü: ${w}px`);
+  assert.equal(lab.pageErrors.length, 0, `MOD-02 JS hatası: ${lab.pageErrors.join("|")}`);
+  await lab.close();
+
+  const cls = await open("/classroom.html", c);
+  await cls.page.waitForSelector("#qcls-create-form");
+  await cls.page.fill("#qcls-title", "Fizik 301 CI");
+  await cls.page.fill("#qcls-teacher", "Dr. CI");
+  await cls.page.click('#qcls-create-form button[type="submit"]');
+  await cls.page.waitForSelector("#qcls-dash", { state: "visible", timeout: 5000 });
+  const meta = (await cls.page.textContent("#qcls-dash-meta")) || "";
+  const m = meta.match(/QTR-[A-Z0-9]{4,8}/);
+  assert.ok(m, `Classroom sınıf kodu üretilemedi: "${meta}"`);
+  await cls.page.fill("#qcls-join-code", m[0]);
+  await cls.page.fill("#qcls-stu-name", "Ogrenci CI");
+  await cls.page.click('#qcls-stu-form button[type="submit"]');
+  await cls.page.waitForFunction(
+    () => (document.getElementById("qcls-tbody")?.textContent || "").includes("Ogrenci CI"),
+    null,
+    { timeout: 5000 },
+  );
+  assert.equal(cls.pageErrors.length, 0, `classroom JS hatası: ${cls.pageErrors.join("|")}`);
+  await cls.close();
+
   await c.close();
 });

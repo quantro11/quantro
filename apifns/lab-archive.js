@@ -85,9 +85,18 @@ module.exports = async function handler(req, res) {
       .slice(0, 120);
     const module_id = Math.floor(Number(body.module_id));
     const missions_done = Math.max(0, Math.min(65, Math.floor(Number(body.missions_done) || 0)));
-    const minutes_spent = Math.max(0, Math.min(100000, Math.floor(Number(body.minutes_spent) || 0)));
+    const minutes_spent = Math.max(
+      0,
+      Math.min(100000, Math.floor(Number(body.minutes_spent) || 0)),
+    );
 
-    if (author.length < 2 || title.length < 3 || !Number.isInteger(module_id) || module_id < 1 || module_id > 13) {
+    if (
+      author.length < 2 ||
+      title.length < 3 ||
+      !Number.isInteger(module_id) ||
+      module_id < 1 ||
+      module_id > 13
+    ) {
       return res.status(400).json({ ok: false, error: "validation" });
     }
 

@@ -8,34 +8,118 @@
 
   const ICONS = {
     qrng: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><circle cx="6" cy="6" r=".8" fill="currentColor"/><circle cx="10" cy="10" r=".8" fill="currentColor"/><circle cx="10" cy="6" r=".8" fill="currentColor"/><circle cx="6" cy="10" r=".8" fill="currentColor"/></svg>',
-    circuit: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 5h13M1.5 11h13"/><rect x="4.5" y="3" width="4" height="4" fill="#09090b"/><circle cx="11" cy="5" r="1.2" fill="currentColor"/><circle cx="11" cy="11" r="2.2"/><path d="M11 5v8.2"/></svg>',
-    cosmos: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="5.5" ry="2.2" transform="rotate(-24 8 8)"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>',
+    circuit:
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 5h13M1.5 11h13"/><rect x="4.5" y="3" width="4" height="4" fill="#09090b"/><circle cx="11" cy="5" r="1.2" fill="currentColor"/><circle cx="11" cy="11" r="2.2"/><path d="M11 5v8.2"/></svg>',
+    cosmos:
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="5.5" ry="2.2" transform="rotate(-24 8 8)"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>',
     key: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="2.8"/><path d="M8.3 8H14.5M12 8v2.2M14 8v1.8"/></svg>',
-    delta: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5L13.8 13H2.2L8 2.5z"/></svg>',
+    delta:
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5L13.8 13H2.2L8 2.5z"/></svg>',
     bh: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.6" fill="currentColor"/><ellipse cx="8" cy="8" rx="6.5" ry="2.4" transform="rotate(-18 8 8)"/></svg>',
-    doppler: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8c1-3.5 2-3.5 3 0s2 3.5 3 0 2.5-3.5 3.5 0 2 3.5 3 0"/></svg>',
+    doppler:
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8c1-3.5 2-3.5 3 0s2 3.5 3 0 2.5-3.5 3.5 0 2 3.5 3 0"/></svg>',
     tele: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="8" r="2"/><circle cx="12.5" cy="8" r="2"/><path d="M5.5 8h5" stroke-dasharray="1.8 1.5"/></svg>',
-    bloch: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="5.5" ry="2"/><path d="M8 8l3-3.2M8 2.5v11"/></svg>',
+    bloch:
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="5.5" ry="2"/><path d="M8 8l3-3.2M8 2.5v11"/></svg>',
     cat: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3.5" width="11" height="9" rx="1"/><path d="M8 3.5v9M5.2 8h.01M10.8 8h.01"/></svg>',
-    tunnel: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6.5" y="3" width="3" height="10"/><path d="M1.5 9c1.5-3 3-3 5 0M9.5 9c2 1.2 3.5-1.2 5 0"/></svg>',
+    tunnel:
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6.5" y="3" width="3" height="10"/><path d="M1.5 9c1.5-3 3-3 5 0M9.5 9c2 1.2 3.5-1.2 5 0"/></svg>',
     slit: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2v3.5M6 7.2v1.6M6 10.5V14M11 3v10M13.5 4.5v7"/></svg>',
     walk: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12.5h12M3.5 12.5L5.5 5l2.5 5.5L10.5 5l2 7.5"/></svg>',
   };
 
   const CATALOG = [
-    { id: 1, icon: ICONS.qrng, cat: "crypto", tag: "ANU Vakum · QRNG", title: "Kuantum Rastgelelik Motoru" },
-    { id: 2, icon: ICONS.circuit, cat: "quantum", tag: "2-Kübit · Dolanıklık", title: "Kuantum Devre Simülatörü" },
-    { id: 3, icon: ICONS.cosmos, cat: "astro", tag: "ΛCDM · Friedmann", title: "Evren Yaşı Hesaplayıcı" },
-    { id: 4, icon: ICONS.key, cat: "crypto", tag: "QKD · Shor-Preskill", title: "Kuantum Şifreleme — BB84" },
-    { id: 5, icon: ICONS.delta, cat: "wave", tag: "Faz Uzayı · Sıkıştırma", title: "Heisenberg Belirsizlik" },
-    { id: 6, icon: ICONS.bh, cat: "astro", tag: "Kerr · Hawking · ISCO", title: "Kara Delik Fizik Simülatörü" },
-    { id: 7, icon: ICONS.doppler, cat: "astro", tag: "JWST · Görelilikçi z", title: "Kozmik Doppler Kayması" },
-    { id: 8, icon: ICONS.tele, cat: "quantum", tag: "Bell Ölçümü · Werner", title: "Kuantum Işınlanma" },
-    { id: 9, icon: ICONS.bloch, cat: "quantum", tag: "Rabi · T₁/T₂ Dekolerans", title: "Bloch Küresi" },
-    { id: 10, icon: ICONS.cat, cat: "wave", tag: "Zurek · Yoğunluk Matrisi", title: "Schrödinger'in Kedisi" },
-    { id: 11, icon: ICONS.tunnel, cat: "wave", tag: "Ramsauer · STM · WKB", title: "Kuantum Tünelleme" },
-    { id: 12, icon: ICONS.slit, cat: "wave", tag: "Fraunhofer · V²+D²≤1", title: "Çift Yarık Deneyi" },
-    { id: 13, icon: ICONS.walk, cat: "quantum", tag: "Balistik · Grover", title: "Kuantum Yürüyüşü" },
+    {
+      id: 1,
+      icon: ICONS.qrng,
+      cat: "crypto",
+      tag: "ANU Vakum · QRNG",
+      title: "Kuantum Rastgelelik Motoru",
+    },
+    {
+      id: 2,
+      icon: ICONS.circuit,
+      cat: "quantum",
+      tag: "2-Kübit · Dolanıklık",
+      title: "Kuantum Devre Simülatörü",
+    },
+    {
+      id: 3,
+      icon: ICONS.cosmos,
+      cat: "astro",
+      tag: "ΛCDM · Friedmann",
+      title: "Evren Yaşı Hesaplayıcı",
+    },
+    {
+      id: 4,
+      icon: ICONS.key,
+      cat: "crypto",
+      tag: "QKD · Shor-Preskill",
+      title: "Kuantum Şifreleme — BB84",
+    },
+    {
+      id: 5,
+      icon: ICONS.delta,
+      cat: "wave",
+      tag: "Faz Uzayı · Sıkıştırma",
+      title: "Heisenberg Belirsizlik",
+    },
+    {
+      id: 6,
+      icon: ICONS.bh,
+      cat: "astro",
+      tag: "Kerr · Hawking · ISCO",
+      title: "Kara Delik Fizik Simülatörü",
+    },
+    {
+      id: 7,
+      icon: ICONS.doppler,
+      cat: "astro",
+      tag: "JWST · Görelilikçi z",
+      title: "Kozmik Doppler Kayması",
+    },
+    {
+      id: 8,
+      icon: ICONS.tele,
+      cat: "quantum",
+      tag: "Bell Ölçümü · Werner",
+      title: "Kuantum Işınlanma",
+    },
+    {
+      id: 9,
+      icon: ICONS.bloch,
+      cat: "quantum",
+      tag: "Rabi · T₁/T₂ Dekolerans",
+      title: "Bloch Küresi",
+    },
+    {
+      id: 10,
+      icon: ICONS.cat,
+      cat: "wave",
+      tag: "Zurek · Yoğunluk Matrisi",
+      title: "Schrödinger'in Kedisi",
+    },
+    {
+      id: 11,
+      icon: ICONS.tunnel,
+      cat: "wave",
+      tag: "Ramsauer · STM · WKB",
+      title: "Kuantum Tünelleme",
+    },
+    {
+      id: 12,
+      icon: ICONS.slit,
+      cat: "wave",
+      tag: "Fraunhofer · V²+D²≤1",
+      title: "Çift Yarık Deneyi",
+    },
+    {
+      id: 13,
+      icon: ICONS.walk,
+      cat: "quantum",
+      tag: "Balistik · Grover",
+      title: "Kuantum Yürüyüşü",
+    },
   ];
 
   const CATS = [
@@ -95,7 +179,14 @@
     const q = searchQuery.trim().toLowerCase();
     const items = CATALOG.filter((c) => {
       if (activeCat !== "all" && c.cat !== activeCat) return false;
-      if (q && !(c.title.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q) || String(c.id) === q)) {
+      if (
+        q &&
+        !(
+          c.title.toLowerCase().includes(q) ||
+          c.tag.toLowerCase().includes(q) ||
+          String(c.id) === q
+        )
+      ) {
         return false;
       }
       return true;
@@ -167,8 +258,11 @@
     document.querySelectorAll("[data-sdk-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         sdkTab = btn.dataset.sdkTab;
-        document.querySelectorAll("[data-sdk-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-        if (cmdEl) cmdEl.textContent = sdkTab === "pip" ? "pip install quantro" : "npm install quantro-js";
+        document
+          .querySelectorAll("[data-sdk-tab]")
+          .forEach((b) => b.classList.toggle("active", b === btn));
+        if (cmdEl)
+          cmdEl.textContent = sdkTab === "pip" ? "pip install quantro" : "npm install quantro-js";
       });
     });
     if (copyBtn && cmdEl) {
@@ -240,7 +334,9 @@
       const btn = e.target.closest("[data-cat]");
       if (!btn) return;
       activeCat = btn.dataset.cat;
-      cockpit.querySelectorAll(".qdock-cat").forEach((b) => b.classList.toggle("active", b === btn));
+      cockpit
+        .querySelectorAll(".qdock-cat")
+        .forEach((b) => b.classList.toggle("active", b === btn));
       renderDockList();
     });
 
@@ -322,7 +418,8 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      if (window.QLab && window.QLab.toast) window.QLab.toast("Araştırma sertifikası indirildi (.svg)");
+      if (window.QLab && window.QLab.toast)
+        window.QLab.toast("Araştırma sertifikası indirildi (.svg)");
     });
 
     // Ctrl+K / Cmd+K klavye kısayolu: Enstrüman aramaya anında odaklan

@@ -167,7 +167,12 @@ test("/api/lab-archive — GET/POST bellek yedeği, kapı temizleme, honeypot ve
   assert.equal(rBad.statusCode, 400);
 
   const rHp = mockRes();
-  await labArchive(makeReq("POST", { body: { author: "Bot", title: "Spam", module_id: 1, website: "http://spam" } }), rHp);
+  await labArchive(
+    makeReq("POST", {
+      body: { author: "Bot", title: "Spam", module_id: 1, website: "http://spam" },
+    }),
+    rHp,
+  );
   assert.equal(rHp.statusCode, 200);
   assert.equal(rHp.body.persisted, false);
 
@@ -213,7 +218,12 @@ test("/api/lab-archive — GET/POST bellek yedeği, kapı temizleme, honeypot ve
 test("cloud-archive.js — XSS kaçışı ve JSON yedek doğrulama", () => {
   const sb = {
     window: {},
-    document: { readyState: "complete", addEventListener: () => {}, getElementById: () => null, querySelector: () => null },
+    document: {
+      readyState: "complete",
+      addEventListener: () => {},
+      getElementById: () => null,
+      querySelector: () => null,
+    },
     location: { search: "", hash: "", origin: "https://x.test", pathname: "/quantro-lab.html" },
     URLSearchParams,
     setTimeout: () => 0,
@@ -253,7 +263,12 @@ test("Stüdyo Neural MP3 anlatım klipleri (26 TR + 7 EN = 33 dosya) mevcut", ()
 
 test("Anti-AI-Slop — Kokpit, Workbench, Arşiv ve Site Turu içinde ham UI emojisi yok", () => {
   const re = /🇹🇷|⚛|🔐|🌌|📈|🎯|📓|📸|📄|💡|✦|🔊|🔇|🕳|🐱|💀|🎲|📡|🌐|⏱/;
-  for (const f of ["lab/cockpit.js", "lab/workbench.js", "lab/cloud-archive.js", "js/site-narrator.js"]) {
+  for (const f of [
+    "lab/cockpit.js",
+    "lab/workbench.js",
+    "lab/cloud-archive.js",
+    "js/site-narrator.js",
+  ]) {
     assert.ok(!re.test(fs.readFileSync(f, "utf8")), `${f} içinde ham emoji bulundu`);
   }
   const t10 = fs.readFileSync("lab/tool-10.js", "utf8");
@@ -270,5 +285,8 @@ test("Yeni Rasathane, Benchmark ve HD Devre Kartı dosyaları hatasız & emojisi
   const ara = fs.readFileSync("arastirma.html", "utf8");
   assert.ok(idx.includes('id="qtr-observatory"'), "index.html içinde Canlı Rasathane eksik");
   assert.ok(ara.includes('id="qtr-research-bench"'), "arastirma.html içinde Benchmark eksik");
-  assert.ok(fs.readFileSync("lab/tool-2.js", "utf8").includes("exportCircuitCardSvg"), "HD Devre Kartı exporter eksik");
+  assert.ok(
+    fs.readFileSync("lab/tool-2.js", "utf8").includes("exportCircuitCardSvg"),
+    "HD Devre Kartı exporter eksik",
+  );
 });

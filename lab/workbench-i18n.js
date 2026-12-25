@@ -23,7 +23,13 @@
       hudS4: "ANU Vakum · MIT",
       catalog: "ENSTRÜMAN KATALOĞU",
       search: "Modül veya kavram ara…",
-      cats: { all: "Tümü", quantum: "Kuantum", crypto: "Kripto", wave: "Dalga", astro: "Astrofizik" },
+      cats: {
+        all: "Tümü",
+        quantum: "Kuantum",
+        crypto: "Kripto",
+        wave: "Dalga",
+        astro: "Astrofizik",
+      },
       share: "Paylaş",
       backup: "Yedekle",
       cert: "Sertifika",
@@ -64,7 +70,13 @@
       hudS4: "ANU Vacuum · MIT",
       catalog: "INSTRUMENT CATALOG",
       search: "Search module or concept…",
-      cats: { all: "All", quantum: "Quantum", crypto: "Crypto", wave: "Wave", astro: "Astrophysics" },
+      cats: {
+        all: "All",
+        quantum: "Quantum",
+        crypto: "Crypto",
+        wave: "Wave",
+        astro: "Astrophysics",
+      },
       share: "Share",
       backup: "Backup",
       cert: "Certificate",
@@ -93,7 +105,12 @@
   };
 
   function getLang() {
-    const l = (window.LANG || localStorage.getItem("qlang") || document.documentElement.lang || "tr").toLowerCase();
+    const l = (
+      window.LANG ||
+      localStorage.getItem("qlang") ||
+      document.documentElement.lang ||
+      "tr"
+    ).toLowerCase();
     return l.startsWith("tr") ? "tr" : "en";
   }
 
@@ -177,7 +194,11 @@
       };
       window.toggleLang.__qwbHooked = true;
     }
-    if (window.QWorkbench && typeof window.QWorkbench.mount === "function" && !window.QWorkbench.mount.__i18nHooked) {
+    if (
+      window.QWorkbench &&
+      typeof window.QWorkbench.mount === "function" &&
+      !window.QWorkbench.mount.__i18nHooked
+    ) {
       const origMount = window.QWorkbench.mount;
       window.QWorkbench.mount = function () {
         const r = origMount.apply(this, arguments);
