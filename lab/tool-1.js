@@ -129,10 +129,11 @@ async function chiRun() {
   const el = document.getElementById("qstatstext");
   el.textContent = t("chi.busy");
   const o = await qBytes(1024);
+  const sample = o.bytes.slice(0, 1024);
   const K = 16;
   const counts = new Array(K).fill(0);
-  o.bytes.slice(0, 1024).forEach((b) => counts[(b & 255) >> 4]++);
-  const N = o.bytes.length,
+  sample.forEach((b) => counts[(b & 255) >> 4]++);
+  const N = sample.length,
     exp = N / K;
   let chi = 0;
   counts.forEach((c) => (chi += ((c - exp) * (c - exp)) / exp));

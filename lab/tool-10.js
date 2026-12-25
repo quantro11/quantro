@@ -35,7 +35,7 @@ async function catOpen() {
     catState = decayed ? "dead" : "alive";
     catLog.unshift({ alive: !decayed });
     if (catLog.length > 12) catLog.pop();
-    go.innerHTML = decayed ? "💀 " + t("t10.open") : "🐱 " + t("t10.open");
+    go.innerHTML = t("t10.open");
     go.disabled = false;
     const el = document.getElementById("cat-src");
     if (el) el.textContent = label;

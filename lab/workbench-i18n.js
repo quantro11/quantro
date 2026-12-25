@@ -39,6 +39,14 @@
       },
       snap: "Deney Kaydet",
       report: "Rapor (.md)",
+      compLblQ: "Kübitler",
+      compLblAlg: "Algoritmalar",
+      compLblPal: "Kapı Paleti (Tıkla veya Telle Sürükle)",
+      compQunit: "Kübit",
+      compMeasure: "⟨ψ| Ölç (1024 Atış)",
+      compQasm: "OpenQASM 2.0 Kopyala",
+      compReset: "Devreyi Sıfırla",
+      compSummary: "OpenQASM 2.0 Çıktısını Göster",
     },
     en: {
       ribbon: "TURKEY'S FIRST PUBLIC QUANTUM PACKAGE · MIT · v1.8",
@@ -71,6 +79,14 @@
       },
       snap: "Save Run",
       report: "Report (.md)",
+      compLblQ: "Qubits",
+      compLblAlg: "Algorithms",
+      compLblPal: "Gate Palette (Click or Drag to Wire)",
+      compQunit: "Qubits",
+      compMeasure: "⟨ψ| Measure (1024 Shots)",
+      compQasm: "Copy OpenQASM 2.0",
+      compReset: "Reset Circuit",
+      compSummary: "Show OpenQASM 2.0 Output",
     },
   };
 
@@ -133,6 +149,18 @@
 
     document.querySelectorAll('[data-act="snap"]').forEach((b) => (b.textContent = d.snap));
     document.querySelectorAll('[data-act="report"]').forEach((b) => (b.textContent = d.report));
+
+    // Sync Quantum Composer labels
+    setTxt(".qcomp-qbtns .qcomp-lbl", d.compLblQ);
+    setTxt(".qcomp-presets .qcomp-lbl", d.compLblAlg);
+    setTxt(".qcomp-palette .qcomp-lbl", d.compLblPal);
+    document.querySelectorAll(".qcomp-qbtn[data-qn]").forEach((b) => {
+      b.textContent = `${b.dataset.qn} ${d.compQunit}`;
+    });
+    setTxt(".qcomp-actions .btn-p", d.compMeasure);
+    setTxt(".qcomp-actions .btn-g", d.compQasm);
+    setTxt(".qcomp-actions .btn-r", d.compReset);
+    setTxt(".qcomp-qasm-box summary", d.compSummary);
   }
 
   // Hook into global toggleLang if present

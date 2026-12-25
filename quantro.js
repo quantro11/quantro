@@ -81,6 +81,14 @@
     [c(1), c(0)],
     [c(0), c(-1)],
   ];
+  var S = [
+    [c(1), c(0)],
+    [c(0), c(0, 1)],
+  ];
+  var T = [
+    [c(1), c(0)],
+    [c(0), c(invSqrt2, invSqrt2)],
+  ];
   var I2 = [
     [c(1), c(0)],
     [c(0), c(1)],
@@ -128,6 +136,22 @@
   };
   QuantumCircuit.prototype.z = function (q) {
     return this.applySingle(Z, q);
+  };
+  QuantumCircuit.prototype.s = function (q) {
+    return this.applySingle(S, q);
+  };
+  QuantumCircuit.prototype.t = function (q) {
+    return this.applySingle(T, q);
+  };
+  QuantumCircuit.prototype.rz = function (theta, q) {
+    var h = theta / 2;
+    return this.applySingle(
+      [
+        [c(Math.cos(h), -Math.sin(h)), c(0)],
+        [c(0), c(Math.cos(h), Math.sin(h))],
+      ],
+      q,
+    );
   };
   QuantumCircuit.prototype.ry = function (theta, q) {
     var c0 = Math.cos(theta / 2),

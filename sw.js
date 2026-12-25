@@ -1,4 +1,4 @@
-const CACHE = "quantro-v1.15.0";
+const CACHE = "quantro-v1.16.0";
 const SHELL = [
   "/index.html",
   "/hakkimizda.html",

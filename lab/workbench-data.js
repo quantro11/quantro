@@ -144,7 +144,7 @@
         },
         {
           name: "Ki-Kare Dağılım Testi",
-          desc: "10 kutulu χ² uyum iyiliği testini anında başlat.",
+          desc: "16 kutulu χ² uyum iyiliği testini anında başlat.",
           apply() {
             const st = document.getElementById("qstats");
             if (st && st.hidden && window.chiToggle) window.chiToggle();
@@ -251,11 +251,11 @@
           id: "m2",
           title: "2. Ki-Kare (χ²) Uyum İyiliği Testi",
           est: "6 dk",
-          desc: "Simülatörde χ² testini açıp çalıştırın. 9 serbestlik derecesinde (df=9, α=0.05) kritik χ² eşik değeri yaklaşık kaçtır?",
-          answer: 16.92,
+          desc: "Simülatörde χ² testini açıp çalıştırın. 16 kutulu testte (df=15, α=0.05) kritik χ² eşik değeri yaklaşık kaçtır?",
+          answer: 25.0,
           tol: 0.6,
           unit: "χ²_crit",
-          hint: "Standart ki-kare tablosunda df = k - 1 = 10 - 1 = 9 ve α = 0.05 için kritik değer 16.919'dur.",
+          hint: "Standart ki-kare tablosunda df = K - 1 = 16 - 1 = 15 ve α = 0.05 için kritik değer 24.996'dır (simülatör çıktısıyla birebir aynıdır).",
         },
         {
           id: "m3",
@@ -303,7 +303,7 @@
             title: "Ki-Kare İstatistiği & Otokorelasyon",
             formula: "χ² = ∑ (Oᵢ − Eᵢ)² / Eᵢ   |   r_k = Cov(X_t, X_{t+k}) / Var(X)",
             points: [
-              "<strong>Serbestlik Derecesi:</strong> k=10 eşit kutu için df = 9; p-değeri > 0.05 ise tekdüze dağılım reddedilmez.",
+              "<strong>Serbestlik Derecesi:</strong> Simülatördeki K=16 eşit kutu için df = 15 (kritik χ² ≈ 24.996); p-değeri > 0.05 ise tekdüze dağılım reddedilmez.",
               "<strong>Beyaz Gürültü:</strong> Gerçek kuantum akışında tüm k ≥ 1 için |r_k| < 1.96/√N beklenir.",
             ],
           },
@@ -359,7 +359,6 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
           g1 = window.circ[1] ? window.circ[1].length : 0;
         }
         let entropy = 0;
-        let probs = [1, 0, 0, 0];
         if (window.Quantro) {
           const qc = new window.Quantro.QuantumCircuit(nQ);
           if (ops.length) {
@@ -368,6 +367,8 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
               else if (op.g === "X") qc.x(op.q);
               else if (op.g === "Y") qc.y(op.q);
               else if (op.g === "Z") qc.z(op.q);
+              else if (op.g === "S" && typeof qc.s === "function") qc.s(op.q);
+              else if (op.g === "T" && typeof qc.t === "function") qc.t(op.q);
               else if (op.g === "RY") qc.ry(Math.PI / 4, op.q);
               else if (op.g === "CNOT") qc.cx(op.q, op.t);
               else if (op.g === "CZ") qc.cz(op.q, op.t);
@@ -377,27 +378,38 @@ print(f"Shannon H = {H:.4f} bit/B | Min-Entropi H_inf = {H_min:.4f} bit/B")`;
               if (g.g === "H") qc.h(0);
               else if (g.g === "X") qc.x(0);
               else if (g.g === "Z") qc.z(0);
+              else if (g.g === "S" && typeof qc.s === "function") qc.s(0);
+              else if (g.g === "T" && typeof qc.t === "function") qc.t(0);
               else if (g.g === "CNOT") qc.cx(0, 1);
             });
             window.circ[1].forEach((g) => {
               if (g.g === "H") qc.h(1);
               else if (g.g === "X") qc.x(1);
               else if (g.g === "Z") qc.z(1);
+              else if (g.g === "S" && typeof qc.s === "function") qc.s(1);
+              else if (g.g === "T" && typeof qc.t === "function") qc.t(1);
             });
           }
-          probs = qc.probabilities();
           const sv = qc.state || null;
-          if (nQ === 2 && sv && sv.length >= 4) {
-            const r0 = sv[0].re * sv[3].re - sv[0].im * sv[3].im;
-            const i0 = sv[0].re * sv[3].im + sv[0].im * sv[3].re;
-            const r1 = sv[1].re * sv[2].re - sv[1].im * sv[2].im;
-            const i1 = sv[1].re * sv[2].im + sv[1].im * sv[2].re;
-            const conc = Math.min(1, 2 * Math.hypot(r0 - r1, i0 - i1));
-            const lam = (1 + Math.sqrt(Math.max(0, 1 - conc * conc))) / 2;
+          if (sv && sv.length >= 2) {
+            // Exact reduced density matrix ρ_0 = Tr_{1..n-1}(|ψ⟩⟨ψ|) for MSB qubit q0
+            const half = sv.length >> 1;
+            let r00 = 0,
+              r11 = 0,
+              r01Re = 0,
+              r01Im = 0;
+            for (let k = 0; k < half; k++) {
+              const a = sv[k];
+              const b = sv[k + half];
+              r00 += a.re * a.re + a.im * a.im;
+              r11 += b.re * b.re + b.im * b.im;
+              r01Re += a.re * b.re + a.im * b.im;
+              r01Im += a.im * b.re - a.re * b.im;
+            }
+            const det = Math.max(0, r00 * r11 - (r01Re * r01Re + r01Im * r01Im));
+            const disc = Math.sqrt(Math.max(0, 1 - 4 * det));
+            const lam = (1 + disc) / 2;
             entropy = h2(lam);
-          } else if (nQ > 2) {
-            const hasEnt = ops.some((o) => o.g === "CNOT" || o.g === "CZ") && ops.some((o) => o.g === "H");
-            entropy = hasEnt ? 1.0 : 0.0;
           }
         }
         return {

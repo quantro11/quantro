@@ -9,14 +9,37 @@ let circN = 2;
 let circOps = []; // [{ g, q, t }]
 let circSelectedQ = 0;
 
-const S_GATE = [
-  [{ re: 1, im: 0 }, { re: 0, im: 0 }],
-  [{ re: 0, im: 0 }, { re: 0, im: 1 }],
-];
-const T_GATE = [
-  [{ re: 1, im: 0 }, { re: 0, im: 0 }],
-  [{ re: 0, im: 0 }, { re: Math.SQRT1_2, im: Math.SQRT1_2 }],
-];
+const ALLOWED_GATES = new Set(["H", "X", "Y", "Z", "S", "T", "RY", "CNOT", "CZ"]);
+
+function sanitizeComposerState(st) {
+  if (!st || typeof st !== "object" || !Array.isArray(st.ops)) return null;
+  const n = Math.max(2, Math.min(4, Math.floor(Number(st.n) || 2)));
+  const ops = [];
+  for (let i = 0; i < Math.min(64, st.ops.length); i++) {
+    const raw = st.ops[i];
+    if (!raw || typeof raw !== "object") continue;
+    const g = String(raw.g || "").toUpperCase();
+    if (!ALLOWED_GATES.has(g)) continue;
+    const q = Math.floor(Number(raw.q));
+    if (!Number.isInteger(q) || q < 0 || q >= n) continue;
+    if (g === "CNOT" || g === "CZ") {
+      let t = Math.floor(Number(raw.t));
+      if (!Number.isInteger(t) || t < 0 || t >= n || t === q) t = (q + 1) % n;
+      ops.push({ g, q, t });
+    } else {
+      ops.push({ g, q });
+    }
+  }
+  return { n, ops };
+}
+
+function notifyWorkbench() {
+  if (window.QWorkbench && typeof window.QWorkbench.refreshLive === "function") {
+    try {
+      window.QWorkbench.refreshLive(2);
+    } catch (e) {}
+  }
+}
 
 function syncLegacyCirc() {
   circ = Array.from({ length: Math.max(2, circN) }, () => []);
@@ -142,8 +165,8 @@ function buildCircuitInstance() {
     else if (op.g === "X") qc.x(op.q);
     else if (op.g === "Y") qc.y(op.q);
     else if (op.g === "Z") qc.z(op.q);
-    else if (op.g === "S") qc.applySingle(S_GATE, op.q);
-    else if (op.g === "T") qc.applySingle(T_GATE, op.q);
+    else if (op.g === "S") qc.s(op.q);
+    else if (op.g === "T") qc.t(op.q);
     else if (op.g === "RY") qc.ry(Math.PI / 4, op.q);
     else if (op.g === "CNOT") qc.cx(op.q, op.t);
     else if (op.g === "CZ") qc.cz(op.q, op.t);
@@ -227,6 +250,7 @@ function rend() {
 
   const qasmPre = document.getElementById("qcomp-qasm-pre");
   if (qasmPre) qasmPre.textContent = generateQasm();
+  notifyWorkbench();
 }
 
 async function mc() {
@@ -287,6 +311,7 @@ async function mc() {
   const qasmPre = document.getElementById("qcomp-qasm-pre");
   if (qasmPre) qasmPre.textContent = generateQasm();
   document.getElementById("cr").style.display = "block";
+  notifyWorkbench();
 }
 
 function composerPreset(name) {
@@ -342,10 +367,11 @@ function bellDemo() {
 window.QuantumComposer = {
   getState: () => ({ n: circN, ops: circOps.slice() }),
   loadState: (st) => {
-    if (!st || !Array.isArray(st.ops)) return;
+    const clean = sanitizeComposerState(st);
+    if (!clean) return;
     buildComposerUI();
-    setQubitCount(st.n || 2);
-    circOps = st.ops.slice();
+    setQubitCount(clean.n);
+    circOps = clean.ops;
     rend();
     mc();
   },
