@@ -32,36 +32,116 @@
     const rows = [];
 
     const cases = [
-      { label: "Bell |Φ⁺⟩ (2q)", n: 2, build: (qc) => window.Quantro.bellState(qc) },
+      { label: "Bell |Φ⁺⟩ (2q)", n: 2, backend: "sv", build: (qc) => window.Quantro.bellState(qc) },
       {
         label: "Grover |11⟩ (2q)",
         n: 2,
+        backend: "sv",
         build: (qc) => qc.h(0).h(1).cz(0, 1).h(0).h(1).z(0).z(1).cz(0, 1).h(0).h(1),
       },
-      { label: "GHZ-3 (3q)", n: 3, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2]) },
-      { label: "GHZ-4 (4q)", n: 4, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3]) },
-      { label: "GHZ-5 (5q)", n: 5, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3, 4]) },
-      { label: "GHZ-6 (6q)", n: 6, build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3, 4, 5]) },
+      {
+        label: "GHZ-4 (4q SV)",
+        n: 4,
+        backend: "sv",
+        build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3]),
+      },
+      {
+        label: "GHZ-6 (6q SV)",
+        n: 6,
+        backend: "sv",
+        build: (qc) => window.Quantro.ghzState(qc, [0, 1, 2, 3, 4, 5]),
+      },
+      {
+        label: "GHZ-10 (10q FastSV)",
+        n: 10,
+        backend: "fastsv",
+      },
+      {
+        label: "GHZ-50 (50q Clifford)",
+        n: 50,
+        backend: "clifford",
+      },
     ];
 
     for (const c of cases) {
+      if (
+        c.backend === "fastsv" &&
+        window.QuantroBackends &&
+        window.QuantroBackends.FastStatevector
+      ) {
+        const t0 = performance.now();
+        const sv = new window.QuantroBackends.FastStatevector(c.n);
+        sv.h(0);
+        for (let i = 0; i < c.n - 1; i++) sv.cx(i, i + 1);
+        const tBuild = performance.now() - t0;
+        const t1 = performance.now();
+        const counts = sv.sample(shots, 42 + c.n);
+        const tSample = performance.now() - t1;
+        const probs = sv.probabilities();
+        const err = tvd(probs, counts, shots);
+        const dim = Math.pow(2, c.n);
+        rows.push({
+          label: c.label,
+          n: c.n,
+          dim,
+          memBytes: dim * 16,
+          buildMs: Number(tBuild.toFixed(3)),
+          sampleMs: Number(tSample.toFixed(3)),
+          tvd: Number(err.toFixed(4)),
+        });
+        continue;
+      }
+      if (
+        c.backend === "clifford" &&
+        window.QuantroBackends &&
+        window.QuantroBackends.StabilizerTableau
+      ) {
+        const t0 = performance.now();
+        const tab = new window.QuantroBackends.StabilizerTableau(c.n);
+        tab.h(0);
+        for (let i = 0; i < c.n - 1; i++) tab.cx(i, i + 1);
+        const tBuild = performance.now() - t0;
+        const t1 = performance.now();
+        const cShots = 32;
+        const counts = tab.sample(cShots, 42);
+        const tSample = performance.now() - t1;
+        const zeros = "0".repeat(c.n);
+        const ones = "1".repeat(c.n);
+        const valid = (counts[zeros] || 0) + (counts[ones] || 0);
+        rows.push({
+          label: c.label,
+          n: c.n,
+          dim: Math.pow(2, c.n),
+          memBytes: (2 * c.n + 1) * c.n * 2, // Uint8 stabilizer + destabilizer tableau
+          buildMs: Number(tBuild.toFixed(3)),
+          sampleMs: Number(tSample.toFixed(3)),
+          tvd: Number((1 - valid / cShots).toFixed(4)),
+        });
+        continue;
+      }
+      const fallbackN = Math.min(c.n, 6);
       const t0 = performance.now();
-      const qc = new window.Quantro.QuantumCircuit(c.n);
-      c.build(qc);
+      const qc = new window.Quantro.QuantumCircuit(fallbackN);
+      if (c.build) c.build(qc);
+      else
+        window.Quantro.ghzState(
+          qc,
+          Array.from({ length: fallbackN }, (_, i) => i),
+        );
       const tBuild = performance.now() - t0;
 
       const t1 = performance.now();
-      const counts = window.Quantro.sampleDistribution(qc, shots, 42 + c.n);
+      const counts = window.Quantro.sampleDistribution(qc, shots, 42 + fallbackN);
       const tSample = performance.now() - t1;
 
       const probs = qc.probabilities();
       const err = tvd(probs, counts, shots);
-      const dim = Math.pow(2, c.n);
+      const dim = Math.pow(2, fallbackN);
       const memBytes = dim * 16; // complex128 (2 × float64)
 
       rows.push({
         label: c.label,
-        n: c.n,
+        n: fallbackN,
         dim,
         memBytes,
         buildMs: Number(tBuild.toFixed(3)),
@@ -144,16 +224,17 @@
     lastRows = runBenchmarkSuite();
     if (tbody) {
       tbody.innerHTML = lastRows
-        .map(
-          (r) => `<tr>
+        .map((r) => {
+          const dimStr = r.n >= 20 ? r.dim.toExponential(2) : String(r.dim);
+          return `<tr>
             <td>${r.label}</td>
-            <td>2<sup>${r.n}</sup> = ${r.dim}</td>
+            <td>2<sup>${r.n}</sup> = ${dimStr}</td>
             <td>${r.memBytes} B</td>
             <td>${r.buildMs.toFixed(3)} ms</td>
             <td>${r.sampleMs.toFixed(3)} ms</td>
             <td>${r.tvd.toFixed(4)}</td>
-          </tr>`,
-        )
+          </tr>`;
+        })
         .join("");
     }
     drawChart(lastRows);

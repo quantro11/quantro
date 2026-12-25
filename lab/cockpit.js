@@ -242,7 +242,8 @@
     updateHudStats();
 
     try {
-      history.replaceState(null, "", "#mod-" + n);
+      const cktMatch = n === 2 ? (location.hash || "").match(/(&ckt=[A-Za-z0-9._-]+)/) : null;
+      history.replaceState(null, "", "#mod-" + n + (cktMatch ? cktMatch[1] : ""));
     } catch (e) {}
 
     if (scrollIntoStage) {
@@ -311,6 +312,8 @@
             </div>
           </div>
           <div class="qstage-nav">
+            <button type="button" class="qstage-btn" id="qlab-colab-btn" title="Bu modülü Google Colab / Jupyter (.ipynb) olarak indir">Colab .ipynb</button>
+            <button type="button" class="qstage-btn" id="qlab-cb-btn" title="Renk körü dostu yüksek kontrast modunu aç/kapat" aria-pressed="false">Kontrast</button>
             <button type="button" class="qstage-btn" id="qlab-share-mod" title="Bu modülü linkle paylaş">Paylaş</button>
             <button type="button" class="qstage-btn" id="qlab-backup-btn" title="İlerlemeyi JSON olarak yedekle">Yedekle</button>
             <button type="button" class="qstage-btn" id="qlab-cert-btn" title="Araştırma özet sertifikası indir (SVG)">Sertifika</button>
@@ -328,6 +331,69 @@
     cockpit.querySelector("#qlab-search").addEventListener("input", (e) => {
       searchQuery = e.target.value || "";
       renderDockList();
+    });
+
+    // PhET tarzı iframe gömülü mod (?embed=1)
+    try {
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.body.classList.add("qlab-embed");
+      }
+      if (localStorage.getItem("qlab_cb_v1") === "1") {
+        document.body.classList.add("qlab-cb");
+        cockpit.querySelector("#qlab-cb-btn").setAttribute("aria-pressed", "true");
+      }
+    } catch (e) {}
+
+    // Renk körü dostu yüksek kontrast anahtarı
+    cockpit.querySelector("#qlab-cb-btn").addEventListener("click", (e) => {
+      const on = document.body.classList.toggle("qlab-cb");
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+      try {
+        localStorage.setItem("qlab_cb_v1", on ? "1" : "0");
+      } catch (err) {}
+      if (window.QLab && window.QLab.toast) {
+        window.QLab.toast(on ? "Renk körü dostu mod açık" : "Varsayılan palet etkin");
+      }
+    });
+
+    // Google Colab / Jupyter (.ipynb) indirici
+    cockpit.querySelector("#qlab-colab-btn").addEventListener("click", () => {
+      const B = window.QuantroBackends;
+      if (!B || !B.toColabNotebook) return;
+      const meta = CATALOG.find((c) => c.id === activeId) || { title: `MOD-${activeId}`, tag: "" };
+      let code = "import quantro\nprint('Quantro Lab modülü hazır')";
+      try {
+        const mod = window.QWB_MODULES && window.QWB_MODULES[activeId];
+        if (mod && typeof mod.codeGen === "function") {
+          const live = typeof mod.readLive === "function" ? mod.readLive() : {};
+          code = mod.codeGen(live || {}) || code;
+        }
+      } catch (err) {}
+      const qiskitCode =
+        activeId === 2 && window.QuantumComposer && B.toQiskitSamplerV2
+          ? B.toQiskitSamplerV2(
+              window.QuantumComposer.getState().n,
+              window.QuantumComposer.getState().ops,
+            )
+          : "";
+      const nb = B.toColabNotebook({
+        title: `Quantro MOD-${String(activeId).padStart(2, "0")}: ${meta.title}`,
+        description: `${meta.tag} — Quantro Lab üzerinden dışa aktarılan etkileşimli Jupyter/Colab deney defteri.`,
+        code,
+        qiskitCode,
+      });
+      const blob = new Blob([JSON.stringify(nb, null, 2)], { type: "application/x-ipynb+json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `quantro-mod-${String(activeId).padStart(2, "0")}.ipynb`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (window.QLab && window.QLab.toast) {
+        window.QLab.toast(`MOD-${String(activeId).padStart(2, "0")} Colab defteri indirildi`);
+      }
     });
 
     cockpit.querySelector("#qlab-cats").addEventListener("click", (e) => {

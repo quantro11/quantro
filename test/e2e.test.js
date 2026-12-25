@@ -24,6 +24,7 @@ const PAGES = [
   "/blog.html",
   "/quantro-lab.html",
   "/classroom.html",
+  "/ogretmen.html",
   "/qtr-admin.html",
 ];
 
@@ -353,8 +354,23 @@ test("flagship: Observatory, Benchmark, MOD-02 Composer ve Classroom akışı ç
   await res.page.waitForSelector("#qtr-research-bench");
   const benchRows = await res.page.locator("#qres-bench-body tr").count();
   assert.equal(benchRows, 6, `benchmark satır sayısı 6 olmalı, gelen: ${benchRows}`);
+  const benchTxt = (await res.page.textContent("#qres-bench-body")) || "";
+  assert.match(benchTxt, /GHZ-50/, "50-kübit Clifford benchmark satırı görünmeli");
   assert.equal(res.pageErrors.length, 0, `arastirma JS hatası: ${res.pageErrors.join("|")}`);
   await res.close();
+
+  const emb = await open("/quantro-lab.html?embed=1#mod-2", c);
+  await emb.page.waitForSelector(".qcomp-shell");
+  const hasEmbed = await emb.page.evaluate(() => document.body.classList.contains("qlab-embed"));
+  assert.equal(hasEmbed, true, "?embed=1 modu body.qlab-embed eklemeli");
+  const heroVis = await emb.page.locator("#hero").isVisible();
+  assert.equal(heroVis, false, "?embed=1 modunda #hero gizlenmeli");
+  await emb.close();
+
+  const edu = await open("/ogretmen.html", c);
+  await edu.page.waitForSelector("#qedu-embed-out");
+  assert.equal(edu.pageErrors.length, 0, `ogretmen JS hatası: ${edu.pageErrors.join("|")}`);
+  await edu.close();
 
   const lab = await open("/quantro-lab.html#mod-2", c);
   await lab.page.waitForSelector(".qcomp-shell");

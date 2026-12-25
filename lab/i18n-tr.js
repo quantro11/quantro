@@ -6,7 +6,7 @@ I18N["tr"] = {
     "Kuantum mekaniğini ve astrofiziki bizzat deneyimleyin. İlk Türkçe, açık kaynak (MIT) kuantum + astrofizik araç seti.",
   "hero.badge": "🇹🇷 Açık Kaynak (MIT) · 13 Araç · 8 Dil",
   "hero.scroll": "Keşfet",
-  "intro.h2": "13 Özgün<br>Araç",
+  "intro.h2": "13 Özgün Araç",
   "intro.count": "Açık Kaynak (MIT) Kuantum + Astrofizik Araç Seti · Quantro ARGE · 2025",
   "badge.first": "Açık Kaynak (MIT)",
   "badge.new": "Yeni",

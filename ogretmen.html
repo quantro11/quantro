@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quantro Öğretmen Merkezi — Lise ve üniversiteler için 10 haftalık kuantum müfredatı, değerlendirme rubriği, yazdırılabilir ders planı ve Moodle/Canvas iframe gömme aracı." />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="canonical" href="https://quantro-1.vercel.app/ogretmen.html" />
+  <title>Quantro Öğretmen Merkezi — 10 Haftalık Müfredat &amp; Rubrik</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
+  <style>
+    .qedu-hero{padding:118px 0 42px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .qedu-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .qedu-card{background:rgba(13,14,19,.95);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;margin-top:24px}
+    .qedu-card h2{font-family:var(--fd,"Newsreader",Georgia,serif);font-size:24px;font-weight:500;margin:0 0 8px;color:#f4f0e8}
+    .qedu-embed-row{display:grid;grid-template-columns:220px 1fr auto;gap:10px;align-items:end;margin-top:14px}
+    @media(max-width:860px){.qedu-embed-row{grid-template-columns:1fr}}
+    .qedu-select,.qedu-code{width:100%;box-sizing:border-box;background:#08090d;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;color:#f4f0e8;font-family:var(--fm,monospace);font-size:12px}
+    .qedu-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    @media(max-width:860px){.qedu-grid-2{grid-template-columns:1fr}}
+    .qedu-card .qres-table th,.qedu-card .qres-table td{padding:9px 8px;font-size:12px}
+    .qedu-card .qres-table th:last-child,.qedu-card .qres-table td:last-child{white-space:nowrap}
+    .qedu-rubric li{margin-bottom:8px;font-size:13.5px;color:#c9c3b8;line-height:1.55}
+    .qedu-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:#161820;border:1px solid #d1925c;color:#f4f0e8;padding:10px 18px;border-radius:9999px;font-family:var(--fm,monospace);font-size:11.5px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:10080}
+    .qedu-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    #nav a.nb{text-decoration:none!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;height:36px;line-height:1}
+    @media(max-width:480px){#nav a.nb{padding:0 11px;font-size:11px;height:32px}}
+    @media print{#nav,.qedu-actions,.qedu-embed-box,#qtr-tour-dock,#qtr-chat{display:none!important}.qedu-card{border:1px solid #ccc;background:#fff;color:#000}.qedu-card h2,td,th{color:#000!important}}
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="nav-word">Quantro</span></a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="classroom.html" class="nb">Classroom</a>
+        <a href="quantro-lab.html" class="nb">Lab</a>
+        <a href="index.html" class="nb">← Ana Sayfa</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="qedu-hero">
+      <div class="qobs-wrap">
+        <div class="qobs-eyebrow">Eğitim Kaynak Merkezi · Quantum4Edu &amp; PhET Eşdeğeri</div>
+        <h1 class="qobs-h2" style="font-size:clamp(32px,4.5vw,50px)">10 Haftalık Kuantum Müfredatı</h1>
+        <p class="qobs-sub">Lise fizik/bilişim ve üniversite giriş dersleri için kurulumsuz, tamamen ücretsiz ve MIT lisanslı ders planı, öğrenme çıktıları, değerlendirme rubriği ve LMS (Moodle / Canvas / Notion) iframe gömme aracı.</p>
+        <div class="qedu-actions">
+          <a href="classroom.html" class="btn btn-p">Sınıf Oluştur (Classroom) →</a>
+          <button type="button" class="btn btn-g" onclick="window.print()">Ders Planını Yazdır / PDF</button>
+          <a href="docs/PILOT-DAVET.md" class="btn btn-g">Pilot Davet &amp; LOI Şablonu</a>
+        </div>
+
+        <!-- 10 Haftalık Müfredat Tablosu -->
+        <div class="qedu-card">
+          <h2>Haftalık Ders Akışı (10 Hafta · 13 Modül · 65 Görev + 39 Quiz)</h2>
+          <div style="overflow-x:auto">
+            <table class="qres-table">
+              <thead>
+                <tr>
+                  <th>Hafta</th>
+                  <th>Konu Başlığı</th>
+                  <th>Modüller</th>
+                  <th>Önkoşul</th>
+                  <th>Süre</th>
+                  <th>Ölçülebilir Çıktı</th>
+                  <th>Bağlantı</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>H1</td><td>Klasik vs Kuantum Rastgelelik</td><td>MOD-01 (QRNG)</td><td>Temel olasılık</td><td>45 dk</td><td>K=16 ki-kare (df=15) &amp; Shannon entropisi yorumu</td><td><a href="quantro-lab.html#mod-1">Aç →</a></td></tr>
+                <tr><td>H2</td><td>Tek Kübit ve Bloch Küresi</td><td>MOD-09 (Bloch)</td><td>Trigonometri</td><td>45 dk</td><td>Rabi salınımı, T₁/T₂ farkı ve |+⟩, |−⟩ durumları</td><td><a href="quantro-lab.html#mod-9">Aç →</a></td></tr>
+                <tr><td>H3</td><td>Süperpozisyon ve Çift Yarık</td><td>MOD-12 (Çift Yarık)</td><td>Dalga girişimi</td><td>45 dk</td><td>Fraunhofer saçak aralığı ve V² + D² ≤ 1 deneyi</td><td><a href="quantro-lab.html#mod-12">Aç →</a></td></tr>
+                <tr><td>H4</td><td>Belirsizlik ve Tünelleme</td><td>MOD-05, MOD-11</td><td>Üstel fonksiyon</td><td>60 dk</td><td>Gauss paket sıkıştırma &amp; WKB geçirim analizi</td><td><a href="quantro-lab.html#mod-11">Aç →</a></td></tr>
+                <tr><td>H5</td><td>2–8 Kübit Devre Bestecisi</td><td>MOD-02 (Composer)</td><td>Basit matrisler</td><td>60 dk</td><td>Bell |Φ⁺⟩, GHZ-4, HD SVG kart &amp; OpenQASM 2.0</td><td><a href="quantro-lab.html#mod-2">Aç →</a></td></tr>
+                <tr><td>H6</td><td>Kuantum Algoritmaları &amp; Gürültü</td><td>MOD-02 (QFT/Grover/NISQ)</td><td>Hafta 5</td><td>60 dk</td><td>Grover |11⟩, NISQ depolarizan fidelite ölçümü</td><td><a href="quantro-lab.html#mod-2">Aç →</a></td></tr>
+                <tr><td>H7</td><td>Kuantum Şifreleme (BB84)</td><td>MOD-04 (QKD)</td><td>Olasılık</td><td>45 dk</td><td>Sifting, Eve saldırısı (%25 QBER) &amp; Shor–Preskill</td><td><a href="quantro-lab.html#mod-4">Aç →</a></td></tr>
+                <tr><td>H8</td><td>Işınlanma ve Dekolerans</td><td>MOD-08, MOD-10</td><td>Hafta 5</td><td>60 dk</td><td>No-cloning, 2 klasik bit, yoğunluk matrisi söndürme</td><td><a href="quantro-lab.html#mod-8">Aç →</a></td></tr>
+                <tr><td>H9</td><td>Kuantum Yürüyüşü &amp; Ölçek</td><td>MOD-13 + arastirma.html</td><td>Klasik rastgele yürüyüş</td><td>45 dk</td><td>Balistik σ~t &amp; Clifford 50-kübit canlı benchmark</td><td><a href="arastirma.html">Aç →</a></td></tr>
+                <tr><td>H10</td><td>Kozmoloji &amp; Bitirme Projesi</td><td>MOD-03, MOD-06, MOD-07</td><td>Kuvvet/logaritma</td><td>60 dk</td><td>ΛCDM yaş hesabı, Hawking T_H &amp; Classroom CSV teslim</td><td><a href="quantro-lab.html#mod-3">Aç →</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LMS / Moodle / Canvas Iframe Gömme Aracı -->
+        <div class="qedu-card qedu-embed-box">
+          <h2>LMS Iframe Gömme Aracı (Moodle / Canvas / Notion)</h2>
+          <p class="qobs-sub" style="font-size:13.5px;margin:0">PhET tarzı tek modül gömme: öğrenciler ders sayfanızdan ayrılmadan doğrudan simülatörü çalıştırır.</p>
+          <div class="qedu-embed-row">
+            <div>
+              <label style="display:block;font-family:var(--fm,monospace);font-size:10px;color:#a6a095;margin-bottom:5px;text-transform:uppercase">Modül Seç</label>
+              <select id="qedu-mod-sel" class="qedu-select">
+                <option value="1">MOD-01 · QRNG &amp; Entropi</option>
+                <option value="2" selected>MOD-02 · 8-Kübit Composer</option>
+                <option value="3">MOD-03 · Evren Yaşı (ΛCDM)</option>
+                <option value="4">MOD-04 · BB84 QKD</option>
+                <option value="5">MOD-05 · Heisenberg</option>
+                <option value="6">MOD-06 · Kara Delik</option>
+                <option value="7">MOD-07 · Kozmik Doppler</option>
+                <option value="8">MOD-08 · Kuantum Işınlanma</option>
+                <option value="9">MOD-09 · Bloch Küresi</option>
+                <option value="10">MOD-10 · Schrödinger'in Kedisi</option>
+                <option value="11">MOD-11 · Kuantum Tünelleme</option>
+                <option value="12">MOD-12 · Çift Yarık</option>
+                <option value="13">MOD-13 · Kuantum Yürüyüşü</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-family:var(--fm,monospace);font-size:10px;color:#a6a095;margin-bottom:5px;text-transform:uppercase">HTML Iframe Kodu</label>
+              <input id="qedu-embed-out" class="qedu-code" readonly />
+            </div>
+            <button type="button" class="btn btn-p" id="qedu-copy-btn">Kopyala</button>
+          </div>
+        </div>
+
+        <!-- Değerlendirme Rubriği & Öğrenci Çıktıları -->
+        <div class="qedu-grid-2">
+          <div class="qedu-card" style="margin-top:0">
+            <h2>Değerlendirme Rubriği (100 Puan)</h2>
+            <ul class="qedu-rubric">
+              <li><strong>Görev Tamamlama (40p):</strong> Classroom tablosundaki 65 hedeften atanan görevlerin doğrulanması.</li>
+              <li><strong>Kavram Doğrulama Quizleri (25p):</strong> Modül içi 39 açıklamalı soruda en az %70 başarı.</li>
+              <li><strong>Deney Çıktısı / Kanıt (25p):</strong> HD SVG devre kartı, CSV tarama verisi veya Colab (.ipynb) notebook teslimi.</li>
+              <li><strong>Fiziksel Yorum (10p):</strong> Deney defteri notunda teorik beklenti ile gözlem farkının (TVD / QBER) açıklanması.</li>
+            </ul>
+          </div>
+          <div class="qedu-card" style="margin-top:0">
+            <h2>Sınıf İçi Erişilebilirlik &amp; KVKK</h2>
+            <ul class="qedu-rubric">
+              <li><strong>Kurulumsuz &amp; Hesapsız:</strong> Öğrencilerden e-posta, şifre veya kart bilgisi istenmez.</li>
+              <li><strong>Renk Körü Dostu Mod:</strong> Lab üst çubuğundaki <em>Kontrast</em> düğmesiyle yüksek kontrast paletine geçilir.</li>
+              <li><strong>Çevrimdışı PWA:</strong> Service Worker sayesinde internet kesildiğinde bile tüm 13 simülatör çalışmaya devam eder.</li>
+              <li><strong>Açık Lisans (MIT):</strong> Tüm içerik okul içi ders materyallerine serbestçe uyarlanabilir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="qedu-toast" id="qedu-toast" role="status"></div>
+  <script>
+    (function () {
+      var sel = document.getElementById("qedu-mod-sel");
+      var out = document.getElementById("qedu-embed-out");
+      var btn = document.getElementById("qedu-copy-btn");
+      var toast = document.getElementById("qedu-toast");
+      function upd() {
+        var id = sel.value || "2";
+        out.value = '<iframe src="https://quantro-1.vercel.app/quantro-lab.html?embed=1#mod-' + id + '" width="100%" height="760" style="border:1px solid #222;border-radius:12px" loading="lazy" title="Quantro Lab MOD-' + id + '"></iframe>';
+      }
+      sel.addEventListener("change", upd);
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(function () {});
+        toast.textContent = "Iframe gömme kodu kopyalandı";
+        toast.classList.add("show");
+        setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      });
+      upd();
+    })();
+  </script>
+  <script src="js/site-narrator.js" defer></script>
+</body>
+</html>

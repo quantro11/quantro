@@ -1520,3 +1520,227 @@
   color: var(--ql-muted);
   margin-top: 2px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPOSER v2 — BLOCH MİNİ KÜRELER, FAZ DİSKLERİ, SCRUBBER, GÜRÜLTÜ
+   QUIZ KARTLARI, EMBED (?embed=1) & RENK KÖRÜ DOSTU MOD
+   ═══════════════════════════════════════════════════════════════════ */
+.qcomp-controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  margin-top: 12px;
+  background: #0a0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  .qcomp-controls-row {
+    grid-template-columns: 1fr;
+  }
+}
+.qcomp-ctrl-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.qcomp-ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: #d1925c;
+  cursor: pointer;
+}
+.qcomp-ctrl-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.qcomp-ctrl-btns .qwb-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.qcomp-bloch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.qcomp-bloch-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 6px;
+  background: #0b0c11;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+.qcomp-bloch-meta {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fm, monospace);
+  line-height: 1.25;
+}
+.qcomp-bloch-meta strong {
+  font-size: 11px;
+  color: #f4f0e8;
+}
+.qcomp-bloch-meta span {
+  font-size: 9.5px;
+  color: #a6a095;
+}
+.qcomp-disc {
+  display: block;
+  margin: 4px auto 2px;
+}
+.qcomp-op-future {
+  opacity: 0.3 !important;
+  filter: grayscale(1);
+}
+.qcomp-res-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qcomp-fid-badge {
+  font-family: var(--fm, monospace);
+  font-size: 10.5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+.qcomp-fid-badge.noisy {
+  background: rgba(209, 146, 92, 0.14);
+  border-color: rgba(209, 146, 92, 0.45);
+  color: #f3c69c;
+}
+.qcomp-exp-wrap {
+  margin-top: 12px;
+}
+.qcomp-exp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/* ── Etkileşimli Kavram Doğrulama Testi (Quiz) ── */
+.qqz-panel {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #0a0b10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.qqz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qqz-head h4 {
+  margin: 0;
+  font-family: var(--fd, Georgia, serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: #f4f0e8;
+}
+.qqz-score {
+  font-family: var(--fm, monospace);
+  font-size: 11px;
+  color: #d1925c;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(209, 146, 92, 0.35);
+}
+.qqz-q {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.qqz-q p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: #ece7dd;
+  line-height: 1.5;
+}
+.qqz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qqz-opt {
+  text-align: left;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101218;
+  color: #d8d2c6;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.qqz-opt:hover {
+  border-color: rgba(209, 146, 92, 0.55);
+}
+.qqz-opt.correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+}
+.qqz-opt.wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+.qqz-exp {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #a6a095;
+  line-height: 1.5;
+}
+
+/* ── PhET Tarzı Gömülü Mod (?embed=1) ── */
+body.qlab-embed #nav,
+body.qlab-embed #hero,
+body.qlab-embed .qlab-hero,
+body.qlab-embed #qlab-sdk-bar,
+body.qlab-embed #qlab-sidebar,
+body.qlab-embed .qlab-dock,
+body.qlab-embed .qlab-hud,
+body.qlab-embed .lab-method-strip,
+body.qlab-embed .tools-intro,
+body.qlab-embed .tools-top,
+body.qlab-embed .thdr,
+body.qlab-embed footer,
+body.qlab-embed #qtr-tour-dock,
+body.qlab-embed #qtr-chat,
+body.qlab-embed #qc-banner {
+  display: none !important;
+}
+body.qlab-embed .tools {
+  padding-top: 12px !important;
+}
+body.qlab-embed #qlab-cockpit {
+  grid-template-columns: 1fr !important;
+  padding: 12px !important;
+  margin-top: 0 !important;
+}
+
+/* ── Erişilebilir / Renk Körü Dostu Yüksek Kontrast Modu ── */
+body.qlab-cb {
+  --ql-copper: #f0b429;
+  --ql-copper-hi: #ffd166;
+  --cyan: #56b4e9;
+}
+body.qlab-cb .qcomp-fid-badge {
+  border-color: #56b4e9;
+  color: #b7e2fa;
+}

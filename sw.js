@@ -1,4 +1,4 @@
-const CACHE = "quantro-v1.19.0";
+const CACHE = "quantro-v1.20.0";
 const SHELL = [
   "/index.html",
   "/hakkimizda.html",
@@ -8,11 +8,15 @@ const SHELL = [
   "/simulasyon.html",
   "/blog.html",
   "/classroom.html",
+  "/ogretmen.html",
   "/docs.html",
   "/iletisim.html",
   "/quantro-lab.html",
   "/quantro-grid.html",
   "/quantro.js",
+  "/quantro-backends.js",
+  "/lab/quiz-data.js",
+  "/lab/quiz.js",
   "/js/grid-i18n.js",
   "/js/grid-client.js",
   "/js/grid-worker.js",
