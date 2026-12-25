@@ -11,8 +11,9 @@ const newsletter = require("../apifns/newsletter.js");
 const zenai = require("../apifns/zenai.js");
 const grid = require("../apifns/grid.js");
 const labArchive = require("../apifns/lab-archive.js");
+const classroom = require("../apifns/classroom.js");
 
-const ROUTES = { health, stats, newsletter, zenai, grid, "lab-archive": labArchive };
+const ROUTES = { health, stats, newsletter, zenai, grid, "lab-archive": labArchive, classroom };
 
 module.exports = async function handler(req, res) {
   const seg = (req.url.split("?")[0].split("/")[2] || "").replace(/\.json$/, "").toLowerCase();

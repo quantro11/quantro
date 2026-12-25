@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quantro Classroom — Öğretmenler ve üniversiteler için açık kaynak kuantum laboratuvarı sınıf, ödev ve öğrenci ilerleme yönetim paneli." />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="canonical" href="https://quantro-1.vercel.app/classroom.html" />
+  <title>Quantro Classroom — Sınıf &amp; Ödev Paneli</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
+  <style>
+    .qcls-hero{padding:118px 0 42px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .qcls-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+    @media(max-width:900px){.qcls-grid{grid-template-columns:1fr}}
+    .qcls-card{background:rgba(13,14,19,.95);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px}
+    .qcls-card h2{font-family:var(--fd,"Newsreader",Georgia,serif);font-size:24px;font-weight:500;margin:0 0 6px;color:#f4f0e8}
+    .qcls-card p.lead{font-size:13.5px;color:#a6a095;margin:0 0 18px;line-height:1.55}
+    .qcls-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+    .qcls-field label{font-family:var(--fm,monospace);font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#a6a095}
+    .qcls-field input{width:100%;box-sizing:border-box;background:#090a0e;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:#f4f0e8;font-size:13.5px}
+    .qcls-field input:focus{outline:none;border-color:#d1925c}
+    .qcls-mod-picks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+    .qcls-chip-check{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9999px;background:#090a0e;border:1px solid rgba(255,255,255,.1);font-family:var(--fm,monospace);font-size:10.5px;color:#d8d2c6;cursor:pointer}
+    .qcls-chip-check input{accent-color:#d1925c}
+    .qcls-dash{margin-top:26px;background:rgba(13,14,19,.96);border:1px solid rgba(209,146,92,.35);border-radius:16px;padding:24px}
+    .qcls-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+    @media(max-width:900px){.qcls-tiers{grid-template-columns:1fr}}
+    .qcls-tier{background:#0b0c10;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px}
+    .qcls-tier.featured{border-color:rgba(209,146,92,.5)}
+    .qcls-tier h3{font-family:var(--fd,Georgia,serif);font-size:21px;font-weight:500;margin:6px 0 4px;color:#f4f0e8}
+    .qcls-tier ul{margin:12px 0 0;padding-left:18px;font-size:13px;color:#a6a095;line-height:1.7}
+    .qcls-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:#161820;border:1px solid #d1925c;color:#f4f0e8;padding:10px 18px;border-radius:9999px;font-family:var(--fm,monospace);font-size:11.5px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:10080}
+    .qcls-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .qcls-hp{position:absolute;left:-9999px;width:1px;height:1px}
+    @media print{#nav,.qcls-grid,.qcls-tiers,footer,#qtr-tour-dock,#qtr-chat{display:none!important}.qcls-dash{border:0;background:#fff;color:#000}}
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="nav-word">Quantro</span></a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="quantro-lab.html" class="nb">Kuantum Lab</a>
+        <a href="index.html" class="nb">← Ana Sayfa</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="qcls-hero">
+      <div class="qobs-wrap">
+        <div class="qobs-eyebrow">Open-Core · Eğitim &amp; Kurumsal Pilot</div>
+        <h1 class="qobs-h2" style="font-size:clamp(32px,4.5vw,50px)">Quantro Classroom</h1>
+        <p class="qobs-sub">Lise fizik öğretmenleri, üniversite hocaları ve kuantum kulüpleri için sınıf açma, 13 derin modülden ödev atama, öğrenci tamamlama takibi ve CSV not çizelgesi paneli.</p>
+
+        <div class="qcls-grid">
+          <!-- Öğretmen Paneli -->
+          <div class="qcls-card">
+            <div class="qobs-eyebrow">Eğitmen Akışı</div>
+            <h2>Yeni Sınıf Oluştur</h2>
+            <p class="lead">Sınıf kodu (`QTR-XXXX`) otomatik üretilir; öğrencilerinize davet linkini gönderip 65 görevdeki gerçek ilerlemelerini tek tabloda izleyin.</p>
+            <form id="qcls-create-form">
+              <div class="qcls-field"><label for="qcls-title">Ders / Sınıf Adı</label><input id="qcls-title" required minlength="3" maxlength="100" placeholder="örn. FİZ-204 Kuantum Bilişime Giriş"></div>
+              <div class="qcls-field"><label for="qcls-teacher">Öğretmen / Eğitmen</label><input id="qcls-teacher" required minlength="2" maxlength="60" placeholder="örn. Doç. Dr. Mehmet Kaya"></div>
+              <div class="qcls-field"><label for="qcls-inst">Kurum / Okul (İsteğe Bağlı)</label><input id="qcls-inst" maxlength="100" placeholder="örn. Erciyes Üniversitesi"></div>
+              <input id="qcls-hp-t" class="qcls-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div style="font-family:var(--fm,monospace);font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#a6a095;margin-top:6px">Ödev Atanan Modüller</div>
+              <div class="qcls-mod-picks" id="qcls-mod-picks"></div>
+              <button type="submit" class="btn btn-p">Sınıfı Oluştur</button>
+            </form>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:8px;flex-wrap:wrap">
+              <input id="qcls-lookup-code" placeholder="Sınıf Kodu (QTR-XXXX)" style="flex:1;min-width:160px;background:#090a0e;border:1px solid rgba(255,255,255,.12);border-radius:9999px;padding:8px 14px;color:#f4f0e8;font-family:var(--fm,monospace);font-size:12px">
+              <button type="button" class="btn btn-g" id="qcls-load-btn">Sınıfı Aç</button>
+            </div>
+          </div>
+
+          <!-- Öğrenci Gönderim Paneli -->
+          <div class="qcls-card">
+            <div class="qobs-eyebrow">Öğrenci Akışı</div>
+            <h2>Lab İlerlemeni Gönder</h2>
+            <p class="lead">Quantro Lab'da tamamladığınız görevler ve oturum süreniz tarayıcınızdan otomatik okunur; tek tıkla sınıf çizelgesine gönderilir.</p>
+            <div id="qcls-stu-preview" style="padding:11px 14px;background:#090a0e;border:1px solid rgba(209,146,92,.3);border-radius:10px;font-family:var(--fm,monospace);font-size:11.5px;color:#e0a673;margin-bottom:16px"></div>
+            <form id="qcls-stu-form">
+              <div class="qcls-field"><label for="qcls-join-code">Sınıf Kodu</label><input id="qcls-join-code" required placeholder="QTR-XXXX"></div>
+              <div class="qcls-field"><label for="qcls-stu-name">Ad Soyad</label><input id="qcls-stu-name" required minlength="2" maxlength="60" placeholder="örn. Zeynep Yılmaz"></div>
+              <div class="qcls-field"><label for="qcls-stu-ref">Öğrenci No (İsteğe Bağlı)</label><input id="qcls-stu-ref" maxlength="32" placeholder="örn. 20261042"></div>
+              <input id="qcls-hp-s" class="qcls-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="submit" class="btn btn-p">İlerlemeyi Gönder</button>
+                <a href="quantro-lab.html" class="btn btn-g">Lab'a Dön ve Görev Çöz →</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Canlı Sınıf Paneli -->
+        <div class="qcls-dash" id="qcls-dash" hidden>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:16px">
+            <div>
+              <h2 id="qcls-dash-title" style="font-family:var(--fd,Georgia,serif);font-size:26px;margin:0;color:#f4f0e8">—</h2>
+              <div id="qcls-dash-meta" style="font-family:var(--fm,monospace);font-size:11.5px;color:#d1925c;margin-top:4px">—</div>
+              <div id="qcls-dash-mods" style="font-family:var(--fm,monospace);font-size:10.5px;color:#a6a095;margin-top:4px">—</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-g" id="qcls-copy-link">Davet Linkini Kopyala</button>
+              <button type="button" class="btn btn-g" id="qcls-csv-btn">CSV Not Çizelgesi</button>
+              <button type="button" class="btn btn-g" id="qcls-print-btn">Yazdır / PDF</button>
+            </div>
+          </div>
+          <input id="qcls-dash-link" readonly style="width:100%;box-sizing:border-box;margin-bottom:16px;background:#08090d;border:1px solid rgba(255,255,255,.1);border-radius:9999px;padding:8px 14px;color:#a6a095;font-family:var(--fm,monospace);font-size:11.5px">
+          <div class="qobs-kpis" style="margin-bottom:14px">
+            <div class="qobs-kpi"><span>Gönderen Öğrenci</span><strong id="qcls-kpi-stu">0</strong></div>
+            <div class="qobs-kpi"><span>Ortalama İlerleme</span><strong id="qcls-kpi-avg">0.0 / 65</strong></div>
+            <div class="qobs-kpi"><span>Atanan Hedef</span><strong id="qcls-kpi-target">15 görev</strong></div>
+          </div>
+          <table class="qres-table">
+            <thead>
+              <tr><th>Öğrenci</th><th>Öğrenci No</th><th>Tamamlanan Görev</th><th>Aktif Süre</th><th>Gönderim</th></tr>
+            </thead>
+            <tbody id="qcls-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Open-Core Sürdürülebilirlik Modeli -->
+        <div style="margin-top:56px">
+          <div class="qobs-eyebrow">Sürdürülebilir Open-Core Modeli</div>
+          <h2 class="qobs-h2" style="font-size:clamp(24px,3vw,34px)">Bireysel kullanım sonsuza kadar açık kaynak</h2>
+          <div class="qcls-tiers">
+            <div class="qcls-tier">
+              <div class="qobs-eyebrow">Topluluk · MIT</div>
+              <h3>Ücretsiz</h3>
+              <p class="qobs-sub" style="font-size:13px;margin:0">Öğrenciler, bağımsız geliştiriciler ve araştırmacılar için.</p>
+              <ul>
+                <li>13 derin Lab modülü ve 65 görev</li>
+                <li>4-Kübit Composer &amp; OpenQASM 2.0</li>
+                <li>quantro Python &amp; npm paketleri</li>
+                <li>HD Devre Kartı &amp; Markdown rapor</li>
+              </ul>
+            </div>
+            <div class="qcls-tier featured">
+              <div class="qobs-eyebrow">Eğitim · Pilot</div>
+              <h3>Classroom</h3>
+              <p class="qobs-sub" style="font-size:13px;margin:0">Liseler, üniversite bölümleri ve kuantum kulüpleri için.</p>
+              <ul>
+                <li>Sınıf kodu, ödev seçimi &amp; öğrenci takibi</li>
+                <li>CSV not çizelgesi &amp; PDF rapor</li>
+                <li>Türkçe müfredat uyumlu rehber doküman</li>
+                <li>Ücretsiz pilot başvurusu açık</li>
+              </ul>
+            </div>
+            <div class="qcls-tier">
+              <div class="qobs-eyebrow">Kurumsal · Yol Haritası</div>
+              <h3>QRNG &amp; PQC API</h3>
+              <p class="qobs-sub" style="font-size:13px;margin:0">Ar-Ge merkezleri ve siber güvenlik ekipleri için.</p>
+              <ul>
+                <li>NIST SP 800-90B doğrulamalı entropi hattı</li>
+                <li>SLA &amp; adanmış donanım entegrasyonu</li>
+                <li>Kurumsal kuantum okuryazarlığı atölyesi</li>
+                <li>Ortak TÜBİTAK / Teknopark projeleri</li>
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:20px">
+            <a href="iletisim.html" class="btn btn-p">Ücretsiz Pilot Kurum Başvurusu →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="qcls-toast" id="qcls-toast" role="status"></div>
+  <script src="js/classroom.js" defer></script>
+  <script src="js/site-narrator.js" defer></script>
+  <script src="js/chat-widget.js" defer></script>
+</body>
+</html>

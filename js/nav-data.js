@@ -10,6 +10,7 @@ window.QUANTRO_NAV = [
   { href: "quantro-grid.html", i: "⬡", t: "GRID", t2: "Quantro GRID", k: "nav.grid" },
   { href: "blog.html", i: "✎", t: "Blog", k: "nav.blog" },
   { href: "quantro-lab.html", i: "⚗", t: "Lab", k: "nav.lab" },
+  { href: "classroom.html", i: "◫", t: "Sınıf", t2: "Quantro Classroom", k: "nav.classroom" },
   { href: "docs.html", i: "▤", t: "Docs", k: "nav.docs" },
   { href: "iletisim.html", i: "✉", t: "İletişim", k: "nav.contact" },
 ];
