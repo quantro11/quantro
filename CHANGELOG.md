@@ -3,6 +3,26 @@
 Tüm önemli değişiklikler bu dosyada not edilir. Format: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/),
 sürüm: [SemVer](https://semver.org/).
 
+## 1.8.0 — 2026-12-28
+
+### Eklenen
+- **Çoklu Simülatör Motoru (`quantro-backends.js`, `quantro-mps.js`):**
+  - `FastStatevector` (`Float64Array`, ≤14 kübit, `GHZ-10` ~0.6 ms)
+  - Aaronson–Gottesman CHP `StabilizerTableau` (50–256 kübit Clifford, `GHZ-50` canlı benchmark)
+  - 1D `MPSState` tensör ağı simülatörü (`GHZ-32` bağ boyutu `χ=2`, `<8 KB` bellek)
+  - Depolarizan + okuma NISQ gürültü kanalı ve Auto-Transpiler (`SWAP→3×CX`, `CCX→15-kapı`, derinlik/CX sayımı)
+- **8-Kübit Composer v2 (`lab/tool-2.js`):** 13 kapı, canlı Bloch mini küreleri (`S(ρ)`), genlik/faz diskleri, adım inceleyici, NISQ gürültü kaydırıcısı, `Ctrl+Z/Y`, URL permalink, `OpenQASM 2.0` / `Qiskit SamplerV2` / `Google Cirq` / `Colab (.ipynb)` / `HD SVG` dışa aktarım.
+- **Quantum Frontier Studio (`qec.html`):** Canlı 3-kübit Bit-Flip QEC sendrom çözücü, Richardson Zero-Noise Extrapolation (ZNE), 32Q+ MPS arayüzü ve çoklu sağlayıcı donanım modeli kıyası (IBM / IonQ / AWS Braket).
+- **Eğitim & Kurumsallık:** Quantro Classroom MVP (`classroom.html`, `/api/classroom`), Öğretmen Merkezi (`ogretmen.html`, 10 haftalık müfredat + `?embed=1` LMS iframe + renk körü dostu mod), 39 kavram doğrulama quizi (`lab/quiz-data.js`), Canlı Rasathane (`index.html`).
+- **TRL-8/9 Operasyon & Yönetişim:** Canlı sistem durumu sayfası (`status.html`), `CITATION.cff`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `docs/TRL8-UYUM-DOSYASI.md`, `docs/TRL9-ISLETME-VE-OLCEKLEME.md`, `docs/ERCIYES-PILOT-DOSYASI.md`, `docs/PRE-POST-TEST.md`, `load/k6-quantro.js`.
+- **Canlı Supabase Kalıcılığı:** `classrooms`, `classroom_submissions` ve `lab_experiments` tabloları RLS aktif olarak üretim veritabanına alındı (`"source":"supabase"`).
+
+### Düzeltilen
+- `js/qtr-platform.js` `setLangDirect` / `app.js` `window.setLang` senkronizasyonu.
+- `js/classroom.js` boş `localStorage` `TypeError` hatası ve mobil tablo/KPI düzeni.
+- `js/qec-studio.js` `MPSState` kurucu operatör önceliği hatası.
+- `scripts/verify-nebula.mjs` & `scripts/verify-no-white.mjs` tek sabit `hero-canvas` uyumu.
+
 ## 1.7.1 — 2026-09-20
 
 ### Eklenen

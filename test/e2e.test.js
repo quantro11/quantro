@@ -26,6 +26,7 @@ const PAGES = [
   "/classroom.html",
   "/ogretmen.html",
   "/qec.html",
+  "/status.html",
   "/qtr-admin.html",
 ];
 
@@ -386,6 +387,12 @@ test("flagship: Observatory, Benchmark, MOD-02 Composer ve Classroom akışı ç
   assert.equal(fidAfter, "100.0%", `QEC düzeltme sonrası fidelite 100.0% olmalı: ${fidAfter}`);
   assert.equal(qec.pageErrors.length, 0, `qec JS hatası: ${qec.pageErrors.join("|")}`);
   await qec.close();
+
+  const st = await open("/status.html", c);
+  await st.page.waitForSelector("#qst-services");
+  await st.page.waitForSelector("#qst-refresh-btn");
+  assert.equal(st.pageErrors.length, 0, `status JS hatası: ${st.pageErrors.join("|")}`);
+  await st.close();
 
   const lab = await open("/quantro-lab.html#mod-2", c);
   await lab.page.waitForSelector(".qcomp-shell");

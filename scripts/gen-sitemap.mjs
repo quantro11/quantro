@@ -34,6 +34,7 @@ const PAGES = [
   { file: "classroom.html", prio: "0.85", freq: "weekly" },
   { file: "ogretmen.html", prio: "0.85", freq: "weekly" },
   { file: "qec.html", prio: "0.85", freq: "weekly" },
+  { file: "status.html", prio: "0.65", freq: "daily" },
   { file: "docs.html", prio: "0.85", freq: "weekly" },
   { file: "iletisim.html", prio: "0.6", freq: "monthly" },
 ];

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quantro Canlı Sistem Durumu — API, Supabase veritabanı, Classroom, Lab Arşivi, ANU QRNG ve CI doğrulama durumlarının şeffaf ve gerçek zamanlı ölçümü." />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="canonical" href="https://quantro-1.vercel.app/status.html" />
+  <title>Quantro Sistem Durumu — Canlı Altyapı &amp; SLA</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
+  <style>
+    .qst-hero{padding:118px 0 48px}
+    .qst-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:rgba(13,14,19,.96);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 22px;margin-top:20px}
+    .qst-banner strong{font-family:var(--fd,"Newsreader",Georgia,serif);font-size:22px;font-weight:500;color:#f4f0e8}
+    .qst-dot{display:inline-block;width:9px;height:9px;border-radius:9999px;background:#a6a095;margin-right:8px}
+    .qst-dot.ok{background:#10b981}
+    .qst-dot.warn{background:#d1925c}
+    .qst-dot.err{background:#ef4444}
+    .qst-card{background:rgba(13,14,19,.95);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;margin-top:20px}
+    .qst-card h2{font-family:var(--fd,"Newsreader",Georgia,serif);font-size:22px;font-weight:500;margin:0 0 12px;color:#f4f0e8}
+    .qst-row{display:grid;grid-template-columns:1.4fr 1fr 120px 110px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13.5px}
+    @media(max-width:720px){.qst-row{grid-template-columns:1fr 1fr;gap:6px}}
+    .qst-row:first-child{border-top:0}
+    .qst-meta{font-family:var(--fm,monospace);font-size:11.5px;color:#a6a095}
+    .qst-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-family:var(--fm,monospace);font-size:10.5px;border:1px solid rgba(255,255,255,.14);color:#d8d2c6;width:fit-content}
+    .qst-badge.ok{border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.08)}
+    .qst-badge.warn{border-color:rgba(209,146,92,.45);color:#f3c69c;background:rgba(209,146,92,.1)}
+    .qst-badge.err{border-color:rgba(239,68,68,.45);color:#fca5a5;background:rgba(239,68,68,.08)}
+    .qst-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    #nav a.nb{text-decoration:none!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;height:36px;line-height:1}
+    @media(max-width:480px){#nav a.nb{padding:0 11px;font-size:11px;height:32px}}
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="nav-word">Quantro</span></a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="classroom.html" class="nb">Classroom</a>
+        <a href="quantro-lab.html" class="nb">Lab</a>
+        <a href="index.html" class="nb">← Ana Sayfa</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="qst-hero">
+      <div class="qobs-wrap">
+        <div class="qobs-eyebrow">Şeffaf Operasyon · Canlı Ölçüm (Sahte Grafik Yok)</div>
+        <h1 class="qobs-h2" style="font-size:clamp(30px,4.2vw,46px)">Quantro Sistem Durumu</h1>
+        <p class="qobs-sub">Aşağıdaki her satır sayfa açıldığında doğrudan canlı API uç noktalarına istek atarak gerçek HTTP durumunu ve ölçülen gecikme süresini (ms) gösterir.</p>
+
+        <div class="qst-banner">
+          <div>
+            <span class="qst-dot" id="qst-overall-dot"></span>
+            <strong id="qst-overall-text">Servisler kontrol ediliyor…</strong>
+            <div class="qst-meta" id="qst-checked-at" style="margin-top:4px">Son kontrol: —</div>
+          </div>
+          <button type="button" class="btn btn-p" id="qst-refresh-btn">Yeniden Ölç</button>
+        </div>
+
+        <div class="qst-card">
+          <h2>Canlı Uç Noktalar</h2>
+          <div id="qst-services">
+            <div class="qst-row">
+              <span><strong>Ölçüm başlatılıyor…</strong></span>
+              <span class="qst-meta">—</span>
+              <span class="qst-meta">—</span>
+              <span class="qst-badge">Bekliyor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="qst-card">
+          <h2>Doğrulanabilir İddia &amp; Kanıt Kaydı (data/claims-evidence.json)</h2>
+          <p class="qobs-sub" style="font-size:13px;margin:0 0 12px">GitHub Actions tarafından periyodik doğrulanan teknik kanıt özeti. Başarısız veya erişilemeyen kaynaklar gizlenmez.</p>
+          <div id="qst-claims" class="qst-meta">Yükleniyor…</div>
+        </div>
+
+        <div class="qst-card">
+          <h2>Yönetişim, Güvenlik ve Operasyon Bağlantıları</h2>
+          <div class="qst-links">
+            <a href="https://github.com/quantro11/quantro/actions" target="_blank" rel="noopener" class="btn btn-g">GitHub Actions CI ↗</a>
+            <a href="docs/TRL8-UYUM-DOSYASI.md" class="btn btn-g">TRL-8 Uyum &amp; SLA/DRP</a>
+            <a href="docs/TRL9-ISLETME-VE-OLCEKLEME.md" class="btn btn-g">TRL-9 İşletme Planı</a>
+            <a href="SECURITY.md" class="btn btn-g">Güvenlik Politikası</a>
+            <a href="CITATION.cff" class="btn btn-g">Akademik Atıf (CFF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/status-page.js" defer></script>
+  <script src="js/site-narrator.js" defer></script>
+</body>
+</html>

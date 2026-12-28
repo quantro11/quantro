@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Quantro: Browser-Native Open-Core Quantum Simulation, Education & Error-Correction Platform"
+message: "Quantro yazılımını, laboratuvar modüllerini veya simülatör çekirdeğini akademik çalışmalarınızda kullanırsanız lütfen aşağıdaki şekilde atıf yapın."
+type: software
+authors:
+  - family-names: Akpınar
+    given-names: Faruk Hilmi
+    affiliation: "Quantro Ar-Ge (Kayseri, Türkiye)"
+repository-code: "https://github.com/quantro11/quantro"
+url: "https://quantro-1.vercel.app"
+license: MIT
+version: "1.8.0"
+date-released: "2026-12-28"
+keywords:
+  - quantum-computing
+  - quantum-education
+  - quantum-simulator
+  - stabilizer-tableau
+  - matrix-product-state
+  - quantum-error-correction
+  - openqasm
+  - open-source
