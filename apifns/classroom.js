@@ -42,20 +42,29 @@ module.exports = async function handler(req, res) {
 
   // ── GET sınıf ve öğrenci ilerlemeleri ──
   if (req.method === "GET") {
+    res.setHeader("Cache-Control", "public, s-maxage=10, stale-while-revalidate=30");
     if (!CODE_RE.test(code)) {
       return res.status(400).json({ ok: false, error: "invalid-code" });
     }
+    const rawLimit = Number((req.query && req.query.limit) || url.searchParams.get("limit"));
+    const limit = Number.isFinite(rawLimit)
+      ? Math.max(1, Math.min(200, Math.floor(rawLimit)))
+      : 200;
+    const rawOffset = Number((req.query && req.query.offset) || url.searchParams.get("offset"));
+    const offset = Number.isFinite(rawOffset)
+      ? Math.max(0, Math.min(5000, Math.floor(rawOffset)))
+      : 0;
     const up = await supabaseAvailable().catch(() => false);
     if (up) {
       try {
         const cr = await supabaseFetch(
-          `/rest/v1/classrooms?code=eq.${encodeURIComponent(code)}&limit=1`,
+          `/rest/v1/classrooms?select=code,title,teacher_name,institution,modules,created_at&code=eq.${encodeURIComponent(code)}&limit=1`,
         );
         if (cr.ok) {
           const classes = await cr.json();
           if (!classes.length) return res.status(404).json({ ok: false, error: "not-found" });
           const sr = await supabaseFetch(
-            `/rest/v1/classroom_submissions?class_code=eq.${encodeURIComponent(code)}&order=missions_done.desc,submitted_at.desc&limit=200`,
+            `/rest/v1/classroom_submissions?select=id,class_code,student_name,student_ref,missions_done,minutes_spent,module_breakdown,submitted_at&class_code=eq.${encodeURIComponent(code)}&order=missions_done.desc,submitted_at.desc&limit=${limit}&offset=${offset}`,
           );
           const submissions = sr.ok ? await sr.json() : [];
           return res
@@ -68,7 +77,8 @@ module.exports = async function handler(req, res) {
     if (!cls) return res.status(404).json({ ok: false, error: "not-found" });
     const subs = (memSubs.get(code) || [])
       .slice()
-      .sort((a, b) => (b.missions_done || 0) - (a.missions_done || 0));
+      .sort((a, b) => (b.missions_done || 0) - (a.missions_done || 0))
+      .slice(offset, offset + limit);
     return res.status(200).json({ ok: true, source: "memory", classroom: cls, submissions: subs });
   }
 

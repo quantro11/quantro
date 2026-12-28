@@ -24,6 +24,6 @@ module.exports = async function handler(req, res) {
     timeMs: Date.now() - started,
     now: new Date().toISOString(),
   };
-  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Cache-Control", "public, s-maxage=10, stale-while-revalidate=20");
   res.status(200).json(body);
 };

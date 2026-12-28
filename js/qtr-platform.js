@@ -8,6 +8,7 @@
   // 1. Canlı Kuantum Telemetri (ANU API)
   let _telTimer = null;
   function updateTelemetry() {
+    if (document.hidden) return;
     const streamEl = document.getElementById("tel-stream");
     const entropyEl = document.getElementById("tel-entropy");
     const latencyEl = document.getElementById("tel-latency");

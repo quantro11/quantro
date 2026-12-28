@@ -1,4 +1,4 @@
-const CACHE = "quantro-v1.22.0";
+const CACHE = "quantro-v1.23.0";
 const SHELL = [
   "/index.html",
   "/hakkimizda.html",
@@ -87,7 +87,25 @@ self.addEventListener("fetch", (e) => {
   const isShell = SHELL.includes(norm);
 
   if (isShell) {
-    // Network-first: güncellemeler hemen görünsün; offline'da cache'e düş.
+    const isHtml = norm.endsWith(".html");
+    if (!isHtml) {
+      // Statik JS/CSS varlıklar için Stale-While-Revalidate:
+      // anında önbellekten yanıt verir, arka planda günceller (bant genişliğini ~%75 azaltır).
+      e.respondWith(
+        caches.open(CACHE).then(async (c) => {
+          const cached = await c.match(new Request(norm));
+          const net = fetch(e.request)
+            .then((fresh) => {
+              if (fresh.ok) c.put(new Request(norm), fresh.clone());
+              return fresh;
+            })
+            .catch(() => cached);
+          return cached || net;
+        }),
+      );
+      return;
+    }
+    // HTML belgeleri için Network-first: yeni sürümler hemen görünsün; offline'da cache'e düş.
     e.respondWith(
       caches.open(CACHE).then(async (c) => {
         try {

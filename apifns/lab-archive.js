@@ -43,14 +43,24 @@ function sanitizePayload(raw, modId) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-
   if (req.method === "GET") {
+    res.setHeader("Cache-Control", "public, s-maxage=15, stale-while-revalidate=60");
+    const url = new URL(req.url || "/api/lab-archive", "http://localhost");
+    const rawLimit = Number((req.query && req.query.limit) || url.searchParams.get("limit"));
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(40, Math.floor(rawLimit))) : 40;
+    const rawOffset = Number((req.query && req.query.offset) || url.searchParams.get("offset"));
+    const offset = Number.isFinite(rawOffset)
+      ? Math.max(0, Math.min(1000, Math.floor(rawOffset)))
+      : 0;
+    const rawMod = Number((req.query && req.query.module_id) || url.searchParams.get("module_id"));
+    const modFilter = Number.isInteger(rawMod) && rawMod >= 1 && rawMod <= 13 ? rawMod : null;
+
     const up = await supabaseAvailable().catch(() => false);
     if (up) {
       try {
+        const filter = modFilter ? `&module_id=eq.${modFilter}` : "";
         const r = await supabaseFetch(
-          "/rest/v1/lab_experiments?select=id,author,title,module_id,missions_done,minutes_spent,payload,created_at&order=missions_done.desc,created_at.desc&limit=40",
+          `/rest/v1/lab_experiments?select=id,author,title,module_id,missions_done,minutes_spent,payload,created_at${filter}&order=missions_done.desc,created_at.desc&limit=${limit}&offset=${offset}`,
         );
         if (r.ok) {
           const rows = await r.json();
@@ -59,11 +69,14 @@ module.exports = async function handler(req, res) {
       } catch (e) {}
     }
     const items = memArchive
+      .filter((x) => (modFilter ? x.module_id === modFilter : true))
       .slice()
       .sort((a, b) => (b.missions_done || 0) - (a.missions_done || 0))
-      .slice(0, 40);
+      .slice(offset, offset + limit);
     return res.status(200).json({ ok: true, source: "memory", items });
   }
+
+  res.setHeader("Cache-Control", "no-store");
 
   if (req.method === "POST") {
     if (!postLimiter(clientIp(req))) {
@@ -100,13 +113,17 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "validation" });
     }
 
+    const safePayload = sanitizePayload(body.payload, module_id);
+    if (JSON.stringify(safePayload).length > 8192) {
+      return res.status(413).json({ ok: false, error: "payload-too-large" });
+    }
     const record = {
       author,
       title,
       module_id,
       missions_done,
       minutes_spent,
-      payload: sanitizePayload(body.payload, module_id),
+      payload: safePayload,
     };
 
     const up = await supabaseAvailable().catch(() => false);

@@ -42,7 +42,11 @@ module.exports = async function handler(req, res) {
     const data = block.slice(off, off + len);
     off = (off + len) % 1024;
     res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cache-Control", "no-store");
+    const fresh = req.query && req.query.fresh === "1";
+    res.setHeader(
+      "Cache-Control",
+      fresh ? "no-store" : "public, s-maxage=3, stale-while-revalidate=15",
+    );
     res.json({ type: "uint8", length: len, data: data, success: true, source: "quantro-proxy" });
   } catch (e) {
     res.status(502).json({ success: false, error: String((e && e.message) || e) });

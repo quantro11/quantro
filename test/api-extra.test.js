@@ -52,7 +52,7 @@ test("health — GET 200, site ok, supabase degraded (env yok)", async () => {
   const res = mockRes();
   await health(makeReq("GET"), res);
   assert.equal(res.statusCode, 200);
-  assert.equal(res.headers["Cache-Control"], "no-store");
+  assert.equal(res.headers["Cache-Control"], "public, s-maxage=10, stale-while-revalidate=20");
   assert.equal(res.body.status, "degraded");
   assert.equal(res.body.services.site, "ok");
   assert.equal(res.body.services.supabase, "degraded");
