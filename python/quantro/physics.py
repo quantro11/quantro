@@ -53,31 +53,30 @@ def quantum_tunneling(
     Computes transmission coefficient T through a finite rectangular barrier:
     When E < V0: T = 1 / [1 + (V0^2 sinh^2(k2 * a)) / (4 * E * (V0 - E))]
     """
-    width_m = barrier_width_nm * 1e-9
-    e_j = particle_energy_ev * EV_TO_JOULE
-    v0_j = barrier_height_ev * EV_TO_JOULE
-
-    if particle_energy_ev >= barrier_height_ev:
-        # Classical pass-through regime
-        k2 = math.sqrt(2 * particle_mass_kg * (e_j - v0_j)) / H_BAR
-        arg = k2 * width_m
-        sin_sq = (math.sin(arg)) ** 2
-        denom = 1.0 + (v0_j ** 2 * sin_sq) / (4.0 * e_j * (e_j - v0_j))
-        t = 1.0 / denom if denom != 0 else 1.0
+    E, V, a = particle_energy_ev, barrier_height_ev, barrier_width_nm
+    if not all(math.isfinite(x) for x in (E,V,a,particle_mass_kg)) or min(E,V,a) < 0 or particle_mass_kg <= 0:
+        raise ValueError("E, V, width must be nonnegative; mass positive and finite")
+    k = math.sqrt(2*particle_mass_kg*EV_TO_JOULE)/H_BAR*1e-9
+    if not math.isfinite(k) or k <= 0:
+        raise ValueError("mass outside numerical domain")
+    delta = V-E
+    if E == 0:
+        t = 0.0  # no incident propagating flux
+        regime = "no_incident_flux"
+    elif V == 0 or a == 0:
+        t = 1.0
+        regime = "no_barrier"
     else:
-        # Tunneling regime
-        kappa = math.sqrt(2 * particle_mass_kg * (v0_j - e_j)) / H_BAR
-        arg = kappa * width_m
-        try:
-            sinh_sq = (math.sinh(arg)) ** 2
-        except OverflowError:
-            sinh_sq = float("inf")
-
-        if sinh_sq == float("inf"):
-            t = 0.0
+        z = k*a*math.sqrt(abs(delta))
+        regime = "tunneling" if delta > 0 else "threshold" if delta == 0 else "over_barrier"
+        if delta > 0 and z > 30:
+            t = 16*(E/V)*(1-E/V)*math.exp(-2*z)
         else:
-            denom = 1.0 + (v0_j ** 2 * sinh_sq) / (4.0 * e_j * (v0_j - e_j))
-            t = 1.0 / denom
+            # Analytic limit at E=V: sin(z)/z and sinh(z)/z both -> 1.
+            f = (1+z*z/6 if delta >= 0 else 1-z*z/6) if z < 1e-5 else (
+                math.sinh(z)/z if delta > 0 else math.sin(z)/z
+            )
+            t = 1/(1+V*V*k*k*a*a*f*f/(4*E))
 
     t_clamped = max(0.0, min(1.0, t))
     r_clamped = 1.0 - t_clamped
@@ -88,8 +87,8 @@ def quantum_tunneling(
         "particle_energy_ev": particle_energy_ev,
         "transmission_coefficient_T": t_clamped,
         "reflection_coefficient_R": r_clamped,
-        "regime": "tunneling" if particle_energy_ev < barrier_height_ev else "over_barrier",
-        "formula": "T = 1 / [1 + (V₀² sinh²(κa)) / (4E(V₀ - E))]",
+        "regime": regime,
+        "formula": "Exact rectangular barrier; threshold T = 1/[1 + k²a²V₀/4] at E=V₀ (k per sqrt(eV))",
     }
 
 

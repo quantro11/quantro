@@ -25,24 +25,24 @@ function drawHeis(dx, dp) {
   ctx.fillStyle = "#020810";
   ctx.fillRect(0, 0, W, H);
   // position wave
-  const sigma = dx * 10;
+  const sigma = dx; // standard deviation of |ψ|² in a₀
   ctx.beginPath();
   ctx.strokeStyle = "rgba(0,200,240,0.8)";
   ctx.lineWidth = 1.5;
   for (let x = 0; x <= W; x++) {
     const xv = (x - W / 2) / 10;
-    const y = H * 0.3 - Math.exp((-xv * xv) / (2 * sigma * sigma)) * H * 0.22;
+    const y = H * 0.3 - Math.exp((-xv * xv) / (4 * sigma * sigma)) * H * 0.22;
     x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }
   ctx.stroke();
   // momentum wave
-  const sigmaP = 0.5 / dx;
+  const sigmaP = dp; // standard deviation of |φ|² in ℏ/a₀
   ctx.beginPath();
   ctx.strokeStyle = "rgba(160,96,255,0.7)";
   ctx.lineWidth = 1.5;
   for (let x = 0; x <= W; x++) {
     const xv = (x - W / 2) / 10;
-    const y = H * 0.7 - Math.exp((-xv * xv) / (2 * sigmaP * sigmaP)) * H * 0.22;
+    const y = H * 0.7 - Math.exp((-xv * xv) / (4 * sigmaP * sigmaP)) * H * 0.22;
     x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }
   ctx.stroke();

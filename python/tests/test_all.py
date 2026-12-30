@@ -111,5 +111,20 @@ class TestQuantroModules(unittest.TestCase):
         self.assertTrue(res["entropy"] > 0)
 
 
+
+class TestBarrierThreshold(unittest.TestCase):
+    def test_rectangular_barrier_threshold_and_domains(self):
+        threshold = quantum_tunneling(barrier_width_nm=.5, barrier_height_ev=4, particle_energy_ev=4)
+        self.assertAlmostEqual(threshold["transmission_coefficient_T"], .1322452, delta=1e-6)
+        self.assertEqual(threshold["regime"], "threshold")
+        for energy in [4-1e-7, 4+1e-7]:
+            r = quantum_tunneling(barrier_width_nm=.5, barrier_height_ev=4, particle_energy_ev=energy)
+            self.assertAlmostEqual(r["transmission_coefficient_T"], threshold["transmission_coefficient_T"], delta=1e-6)
+        self.assertEqual(quantum_tunneling(particle_energy_ev=0)["transmission_coefficient_T"], 0)
+        self.assertEqual(quantum_tunneling(barrier_width_nm=0)["transmission_coefficient_T"], 1)
+        with self.assertRaises(ValueError):
+            quantum_tunneling(particle_energy_ev=-1)
+
+
 if __name__ == "__main__":
     unittest.main()
