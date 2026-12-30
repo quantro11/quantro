@@ -334,10 +334,11 @@ window.__qc={};
       <canvas id="qres-bench-cv" style="width:100%;height:210px;display:block;background:#08090d;border-radius:10px"></canvas>
       <table class="qres-table">
         <thead>
-          <tr><th>Devre</th><th>Boyut</th><th>Bellek</th><th>Üniter Evrim</th><th>1024 Örnekleme</th><th>TVD Sapma</th></tr>
+          <tr><th>Devre</th><th>Boyut</th><th>Bellek</th><th>Üniter Evrim</th><th>Örnekleme (atış)</th><th>TVD Sapma</th></tr>
         </thead>
-        <tbody id="qres-bench-body"></tbody>
+        <tbody id="qres-bench-body" aria-busy="true"></tbody>
       </table>
+      <p id="qres-bench-status" role="status" aria-live="polite">Ölçüm hazırlanıyor…</p>
     </div>
     <div class="qres-preprints">
       <article class="qres-paper">

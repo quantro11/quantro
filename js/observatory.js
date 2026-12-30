@@ -215,28 +215,32 @@
         return (claim.kanitlar || []).find((k) => k.makineDogrulama === key) || null;
       };
 
-      const npm = findEv("ilk-01", "npm-registry");
       const gh = findEv("ilk-01", "github-repo");
       const tools = findEv("ilk-01", "tools-astro");
       const i18n = findEv("ilk-03", "i18n-8");
+      const t = Date.parse(j.uretim);
+      const fresh = Number.isFinite(t) && t <= Date.now() && Date.now() - t <= 48 * 60 * 60 * 1000;
 
       const add = (tag, title, ev, fallbackUrl, fallbackVal) => {
-        const ok = ev && ev.durum === "dogrulandi";
+        const ok = fresh && ev && ev.durum === "dogrulandi";
         cards.push({
           tag,
           title,
           url: (ev && ev.url) || fallbackUrl,
-          val: (ev && ev.sonuc && ev.sonuc.deger) || fallbackVal,
+          val:
+            !fresh && ev
+              ? "Kanıt tarihi eski veya geçersiz"
+              : (ev && ev.sonuc && ev.sonuc.deger) || fallbackVal,
           status: ok ? "ok" : "warn",
         });
       };
 
       add(
-        "NPM KAYDI",
-        "quantro-js (MIT)",
-        npm,
-        "https://www.npmjs.com/package/quantro-js",
-        "Doğrulanıyor",
+        "SDK KAYNAĞI",
+        "Python / JavaScript",
+        null,
+        "docs.html",
+        "Registry sahipliği ayrıca doğrulanmalı",
       );
       add(
         "AÇIK KAYNAK",
@@ -255,7 +259,7 @@
       add(
         "ULUSLARARASI",
         "8 Dil Sözlük Kapsamı",
-        null,
+        i18n,
         "docs.html",
         "Sayfa bazlı çeviri ayrıca doğrulanmalı",
       );

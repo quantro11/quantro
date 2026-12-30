@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import cmath
 import random
-from typing import List, Dict, Any
+from typing import Dict, Any
 
 # Physical constants (SI units)
 H_BAR = 1.054571817e-34  # J*s (Planck constant / 2pi)

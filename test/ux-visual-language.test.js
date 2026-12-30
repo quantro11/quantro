@@ -149,3 +149,43 @@ test("The reader pages skip global entropy canvas and the two tour anchors are i
     /\.qtr-home-page \.qtr-hero-container\s*\{\s*grid-template-columns: minmax\(0, 1\.15fr\) minmax\(0, 0\.85fr\)/,
   );
 });
+
+test("Workspace index consolidates audience choices outside the hero without losing links", () => {
+  const html = read("index.html");
+  const hero = html.split('<section id="hero"')[1].split("</section>")[0];
+  const workspaces = html.split('<section id="qtr-workspaces"')[1].split("</section>")[0];
+  assert.equal((hero.match(/class="btn-p"/g) || []).length, 1);
+  assert.doesNotMatch(hero, /href="(?:ogretmen|docs|classroom)\.html"/);
+  assert.equal((workspaces.match(/<article class="qtr-ws-card/g) || []).length, 3);
+  assert.match(workspaces, /aria-labelledby="qtr-workspaces-title"/);
+  for (const href of [
+    "#bento-section",
+    "ogretmen.html",
+    "classroom.html",
+    "docs.html",
+    "https://github.com/quantro11/quantro",
+  ]) {
+    assert.ok(workspaces.includes('href="' + href + '"'), href);
+  }
+  const keys = [...workspaces.matchAll(/data-i18n-text="([^"]+)"/g)].map((m) => m[1]);
+  const f = fixture("tr", keys, "ux.home.documentTitle");
+  vm.runInContext(read("app.js").split("/* ══ NAV + MOBILE MENU + REVEAL ══ */")[0], f.v);
+  assert.ok(f.nodes.every((n) => n.textContent.trim() && n.textContent !== n.dataset.i18nText));
+  f.ctx.setLang("en");
+  assert.ok(f.nodes.every((n) => n.textContent.trim() && n.textContent !== n.dataset.i18nText));
+  assert.equal(
+    f.nodes[keys.indexOf("ux.workspace.eduTitle")].textContent,
+    "Science in your classroom",
+  );
+  assert.equal(f.nodes[keys.indexOf("ux.workspace.devTitle")].textContent, "Build with Quantro");
+  assert.match(
+    read("style.css"),
+    /\.qtr-ws-grid\s*\{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/,
+  );
+  assert.match(
+    read("style.css"),
+    /@media \(max-width: 820px\)[\s\S]*?\.qtr-ws-grid\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/,
+  );
+  assert.match(read("style.css"), /\.qtr-ws-link:focus-visible/);
+  assert.match(read("sw.js"), /const CACHE = "quantro-v1\.23\.2"/);
+});

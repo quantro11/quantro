@@ -116,26 +116,31 @@
         return;
       }
       const d = await r.json();
-      const claims = Array.isArray(d.iddialar)
-        ? d.iddialar
-        : Array.isArray(d.claims)
-          ? d.claims
-          : [];
-      const dt = d.tarih || d.checkedAt || d.updatedAt || "—";
+      const claims = Array.isArray(d.iddaialar) ? d.iddaialar : [];
+      const dt = typeof d.uretim === "string" ? d.uretim : "—";
+      const time = Date.parse(dt);
+      const now = Date.now();
+      const fresh = Number.isFinite(time) && time <= now && now - time <= 48 * 60 * 60 * 1000;
       if (!claims.length) {
-        el.textContent = `Kanıt kaydı mevcut (güncelleme: ${dt}).`;
+        el.textContent = "Kanıt içeriği eksik veya geçersiz; doğrulanmış sayılmaz.";
         return;
       }
       el.innerHTML =
-        `<div style="margin-bottom:8px">Son doğrulama: <strong>${esc(dt)}</strong> · Kayıt: ${claims.length}</div>` +
+        `<div style="margin-bottom:8px">Son doğrulama: <strong>${esc(dt)}</strong> · Kayıt: ${claims.length}${fresh ? "" : " · Kanıt eski veya tarih geçersiz"}</div>` +
         claims
           .slice(0, 10)
           .map((c) => {
-            const st = String(c.durum || c.status || "bilinmiyor").toLowerCase();
-            const cls = st.includes("dogru") || st === "ok" || st === "pass" ? "ok" : "warn";
+            const recorded = c.ozet && c.ozet.durum;
+            const st =
+              recorded === "DOGRULANMADI"
+                ? "doğrulanmadı"
+                : recorded === "dogrulandi" && fresh
+                  ? "doğrulandı"
+                  : "bilinmiyor";
+            const cls = st === "doğrulandı" ? "ok" : st === "doğrulanmadı" ? "err" : "warn";
             return `<div class="qst-row">
               <span>${esc(c.id || c.ad || "iddia")}</span>
-              <span class="qst-meta">${esc(c.metin || c.label || "")}</span>
+              <span class="qst-meta">${esc(c.baslik || "")}</span>
               <span class="qst-meta">—</span>
               <span class="qst-badge ${cls}">${esc(st)}</span>
             </div>`;

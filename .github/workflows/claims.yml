@@ -32,7 +32,7 @@ jobs:
           node-version: 22
       - run: npm ci
       - name: Kanıtları doğrula (ağ + kaynak)
-        run: node scripts/verify-claims.mjs
+        run: node scripts/verify-claims.mjs --report-only
       - name: Kanıt değiştiyse commit (yeniden deploy tetikler)
         run: |
           if git diff --quiet -- data/claims-evidence.json; then
@@ -53,14 +53,17 @@ jobs:
               echo "Push çakıştı, $deneme. deneme yapılıyor…"
               sleep 5
             done
-            echo "::warning::Kanıt güncellenemedi (push çakışması). Sonraki çalışmada denenecek."
+            echo "::error::Kanıt güncellenemedi (push çakışması)."
+            exit 1
           fi
       - name: Bir kanıt yanlışlandıysa uyar
         run: |
           node -e '
           const j=require("./data/claims-evidence.json");
           const kotu=j.iddaialar.filter(i=>i.ozet.durum==="DOGRULANMADI");
-          if(!kotu.length){console.log("Tüm ilk iddiaları kanıtlı ✓");}
+          const eksik=j.iddaialar.filter(i=>i.ozet.durum==="bilinmiyor");
+          eksik.forEach(i=>console.warn("KANIT EKSİK / BİLİNMİYOR:",i.id,i.baslik));
+          if(!kotu.length){console.log("Makine kontrolünde yanlışlanan kayıt yok; bağımsız öncelik ve eksik kanıtlar doğrulanmış sayılmaz.");}
           else{kotu.forEach(i=>console.error("KANIT YANLIŞLANDI:",i.id,i.baslik));process.exit(1);}'
       - name: Canlı ZENAI duman testi (bilgi amaçlı, bloklamaz)
         # ZENAI'nin sağlayıcısı ara sıra HTTP 500 döndürüyor; bu yüzden

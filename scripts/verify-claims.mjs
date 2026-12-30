@@ -28,6 +28,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const defPath = path.join(root, "data", "claims.json");
 const outPath = path.join(root, "data", "claims-evidence.json");
 const checkOnly = process.argv.includes("--check");
+const reportOnly = process.argv.includes("--report-only");
 
 const SITE = "https://quantro-1.vercel.app";
 // Bağımsız arşiv alıntısı (sabitlenmiş anlık görüntü — değiştirilemez tarih)
@@ -109,24 +110,31 @@ const KONTROLLER = {
     };
   },
   "i18n-8": async () => {
-    const sayilar = {};
-    let anahtar = 0;
+    const dictionaries = {};
     for (const l of LANGS) {
       const p = path.join(root, "lab", `i18n-${l}.js`);
-      const c2 = { window: {} };
-      c2.window = c2;
-      vm.createContext(c2);
-      vm.runInContext(fs.readFileSync(p, "utf8"), c2);
-      const n = Object.keys(c2.I18N[l] || {}).length;
-      sayilar[l] = n;
-      anahtar = Math.max(anahtar, n);
+      const ctx = { window: {} };
+      ctx.window = ctx;
+      vm.createContext(ctx);
+      vm.runInContext(fs.readFileSync(p, "utf8"), ctx);
+      dictionaries[l] = ctx.I18N[l] || {};
     }
-    const dolu = Object.values(sayilar).filter((n) => n >= anahtar).length;
+    const required = Object.keys(dictionaries.tr).sort();
+    const coverage = LANGS.map((lang) => {
+      const dict = dictionaries[lang];
+      const keys = Object.keys(dict).sort();
+      const missing = required.filter((key) => typeof dict[key] !== "string" || !dict[key].trim());
+      const extra = keys.filter((key) => !required.includes(key));
+      return { lang, missing, extra, ok: required.length > 0 && !missing.length && !extra.length };
+    });
+    const full = coverage.filter((entry) => entry.ok).length;
     return {
-      dogrulukDogru: dolu === LANGS.length,
-      deger: `${dolu}/${LANGS.length} dil tam (${Object.values(sayilar)[0]}/${anahtar} anahtar)`,
-      kanit: `8 dilin tamamı da ${anahtar} anahtarın tamamına sahip; boş çeviri yok.`,
+      dogrulukDogru: full === LANGS.length,
+      deger: `${full}/${LANGS.length} laboratuvar sözlüğü · ${required.length} ortak anahtar`,
+      kanit:
+        "Yalnızca kayıtlı sözlük anahtarları ve boş olmayan değerleri denetlendi; tüm sayfaların veya blogun çevirisi doğrulanmış değildir.",
       url: "https://github.com/quantro11/quantro/tree/main/lab",
+      kapsam: coverage,
     };
   },
   // Bağımsız üçüncü taraf zaman damgası. Kendi sunucumuz da yalan söyleyemez;
@@ -185,8 +193,13 @@ async function dogrula(def) {
     dogrulanan,
     bilinmiyor: sonuc.kanitlar.filter((k) => k.durum === "bilinmiyor").length,
     yanlis,
-    // Yalnızca bir kanıt yanlışlanırsa iddia düşer; "bilinmiyor" düşürmez.
-    durum: yanlis > 0 ? "DOGRULANMADI" : dogrulanan > 0 ? "dogrulandi" : "bilinmiyor",
+    // Eksik/manuel kanıtlar olumlu toplu durum üretmez.
+    durum:
+      yanlis > 0
+        ? "DOGRULANMADI"
+        : dogrulanan === sonuc.kanitlar.length && dogrulanan > 0
+          ? "dogrulandi"
+          : "bilinmiyor",
   };
   return sonuc;
 }
@@ -210,8 +223,16 @@ const cikti = {
 
 const metin = JSON.stringify(cikti, null, 2) + "\n";
 if (checkOnly) {
-  const eski = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8") : "";
-  const ayni = eski === metin;
+  let eski = null;
+  try {
+    eski = JSON.parse(fs.readFileSync(outPath, "utf8"));
+  } catch {}
+  const semantik = (value) => {
+    const fields = { ...value };
+    delete fields.uretim;
+    return JSON.stringify(fields);
+  };
+  const ayni = Boolean(eski && semantik(eski) === semantik(cikti));
   console.log(ayni ? "claims-evidence.json güncel ✓" : "claims-evidence.json GÜNCEL DEĞİL");
   process.exit(ayni ? 0 : 1);
 }
@@ -226,4 +247,4 @@ for (const i of iddaialar) {
 console.log(
   `\n${cikti.ozet.dogrulanan}/${cikti.ozet.iddia} iddia doğrulandı → data/claims-evidence.json`,
 );
-if (toplamYanlis) process.exitCode = 1;
+if (toplamYanlis && !reportOnly) process.exitCode = 1;
