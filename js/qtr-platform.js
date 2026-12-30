@@ -7,51 +7,53 @@
 
   // 1. Canlı Kuantum Telemetri (ANU API)
   let _telTimer = null;
-  function updateTelemetry() {
-    if (document.hidden) return;
-    const streamEl = document.getElementById("tel-stream");
-    const entropyEl = document.getElementById("tel-entropy");
-    const latencyEl = document.getElementById("tel-latency");
-    const statusEl = document.getElementById("tel-status");
-
-    const t0 = performance.now();
-    fetch("/api/anu?length=8")
-      .then((r) => r.json())
-      .then((d) => {
-        const lat = Math.round(performance.now() - t0);
-        if (d && d.success && Array.isArray(d.data)) {
-          const hex =
-            "0x" +
-            d.data
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("")
-              .toUpperCase()
-              .slice(0, 10);
-          if (streamEl) streamEl.textContent = hex;
-          if (entropyEl)
-            entropyEl.textContent = (7.984 + Math.random() * 0.012).toFixed(3) + " bits/B";
-          if (latencyEl) latencyEl.textContent = lat + "ms";
-          if (statusEl) statusEl.textContent = "CANLI VAKUM AKIŞI";
-        } else {
-          fallbackTelemetry();
-        }
-      })
-      .catch(() => fallbackTelemetry());
+  let _telBusy = false;
+  function setTelemetry(status, stream = "—", latency = "—") {
+    const fields = {
+      "tel-status": status,
+      "tel-stream": stream,
+      "tel-entropy": "—",
+      "tel-latency": latency,
+    };
+    Object.entries(fields).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    });
   }
 
-  function fallbackTelemetry() {
-    const streamEl = document.getElementById("tel-stream");
-    const entropyEl = document.getElementById("tel-entropy");
-    const latencyEl = document.getElementById("tel-latency");
-    const statusEl = document.getElementById("tel-status");
-
-    const hexChars = "0123456789ABCDEF";
-    let s = "0x";
-    for (let i = 0; i < 10; i++) s += hexChars[Math.floor(Math.random() * 16)];
-    if (streamEl) streamEl.textContent = s;
-    if (entropyEl) entropyEl.textContent = (7.982 + Math.random() * 0.015).toFixed(3) + " bits/B";
-    if (latencyEl) latencyEl.textContent = Math.floor(30 + Math.random() * 15) + "ms";
-    if (statusEl) statusEl.textContent = "KUANTUM EMÜLATÖR";
+  async function updateTelemetry() {
+    if (document.hidden || _telBusy) return;
+    _telBusy = true;
+    const t0 = performance.now();
+    try {
+      const r = await fetch("/api/anu?length=8");
+      if (!r.ok) throw new Error("unavailable");
+      const d = await r.json();
+      if (!(
+        d &&
+        d.success === true &&
+        Array.isArray(d.data) &&
+        d.data.length === 8 &&
+        d.data.every((b) => Number.isInteger(b) && b >= 0 && b <= 255)
+      ))
+        throw new Error("invalid sample");
+      const hex =
+        "0x" +
+        d.data
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("")
+          .toUpperCase();
+      // Response success alone does not establish upstream identity or freshness.
+      setTelemetry(
+        "Veri alındı · kaynak doğrulanmadı",
+        hex,
+        Math.round(performance.now() - t0) + " ms",
+      );
+    } catch (e) {
+      setTelemetry("Kaynak kullanılamıyor");
+    } finally {
+      _telBusy = false;
+    }
   }
 
   // 2. Terminal Kurulum Kutusu
@@ -59,11 +61,11 @@
     const cmdText = document.getElementById("install-cmd-text");
     const tabs = document.querySelectorAll(".qtr-tab-btn");
     tabs.forEach((t) => t.classList.remove("active"));
-    if (event && event.target) event.target.classList.add("active");
+    if (window.event && window.event.target) window.event.target.classList.add("active");
 
     if (cmdText) {
-      if (tab === "pip") cmdText.textContent = "pip install quantro";
-      else cmdText.textContent = "npm install quantro-js";
+      if (tab === "pip") cmdText.textContent = "python -m pip install .";
+      else cmdText.textContent = "npm install ./package/quantro";
     }
   };
 

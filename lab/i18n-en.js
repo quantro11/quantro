@@ -1,9 +1,15 @@
 window.I18N = window.I18N || {};
 I18N["en"] = {
+  "ux.lab.desc":
+    "Explore quantum and astrophysics models in your browser. Live source access depends on availability.",
+  "ux.lab.heading": "13 Laboratory Tools",
+  "ux.lab.count": "Quantum + astrophysics · education and simulation",
+  "ux.lab.locale":
+    "Language coverage is partial; some technical labels may remain in another language.",
   "nav.home": "← Home",
   "hero.ey": "Quantro Lab · Interactive Tools · 13 Modules",
   "hero.desc":
-    "Experience quantum mechanics and astrophysics firsthand. The first Turkish, open-source (MIT) quantum + astrophysics toolkit.",
+    "Experience quantum mechanics and astrophysics firsthand. An open-source (MIT) quantum + astrophysics toolkit.",
   "hero.badge": "🇹🇷 Open Source (MIT) · 13 Tools · 8 Languages",
   "hero.scroll": "Explore",
   "intro.h2": "13 Original<br>Tools",

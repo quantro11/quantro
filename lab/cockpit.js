@@ -197,11 +197,14 @@
       return;
     }
 
+    const focusedId = list.contains(document.activeElement)
+      ? document.activeElement.closest("[data-mod]")?.dataset.mod
+      : null;
     list.innerHTML = items
       .map((c) => {
         const done = getProgress(c.id);
         const isAct = c.id === activeId;
-        return `<button type="button" class="qdock-item ${isAct ? "active" : ""}" data-mod="${c.id}">
+        return `<button type="button" class="qdock-item ${isAct ? "active" : ""}" data-mod="${c.id}" aria-current="${isAct ? "true" : "false"}" aria-controls="tb${c.id}">
           <span class="qdock-num">${String(c.id).padStart(2, "0")}</span>
           <span class="qdock-ic" aria-hidden="true">${c.icon}</span>
           <span class="qdock-info">
@@ -212,6 +215,17 @@
         </button>`;
       })
       .join("");
+    if (focusedId) {
+      const item = Array.from(list.querySelectorAll("[data-mod]")).find(
+        (btn) => btn.dataset.mod === focusedId,
+      );
+      if (item) item.focus({ preventScroll: true });
+    }
+  }
+
+  function moduleFromHash(hash) {
+    const m = /^(?:#mod-|#tb)([1-9]|1[0-3])(?:&|$)/i.exec(hash || "");
+    return m ? Number(m[1]) : null;
   }
 
   async function selectModule(id, scrollIntoStage) {
@@ -263,7 +277,8 @@
           .querySelectorAll("[data-sdk-tab]")
           .forEach((b) => b.classList.toggle("active", b === btn));
         if (cmdEl)
-          cmdEl.textContent = sdkTab === "pip" ? "pip install quantro" : "npm install quantro-js";
+          cmdEl.textContent =
+            sdkTab === "pip" ? "python -m pip install ." : "npm install ./package/quantro";
       });
     });
     if (copyBtn && cmdEl) {
@@ -506,9 +521,11 @@
 
     initSdkBar();
 
-    const hashMatch = (location.hash || "").match(/mod-(\d+)/i);
-    const startId = hashMatch ? Number(hashMatch[1]) : 1;
-    selectModule(startId, false);
+    selectModule(moduleFromHash(location.hash) || 1, false);
+    window.addEventListener("hashchange", () => {
+      const id = moduleFromHash(location.hash);
+      if (id !== null) selectModule(id, false);
+    });
 
     setInterval(updateHudStats, 4000);
   }

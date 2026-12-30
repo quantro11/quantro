@@ -66,20 +66,14 @@ function qwStep() {
   const N = qw.steps;
   const up = Math.sqrt(qw.p),
     dn = Math.sqrt(1 - qw.p);
-  if (qw.observe) {
-    const d = qwCoin();
-    qw.pos += d;
-    if (qw.pos < 0) qw.pos = 0;
-    if (qw.pos > 2 * N) qw.pos = 2 * N;
-    qw.cl[qw.pos]++;
-  } else {
-    const ncl = new Array(2 * N + 1).fill(0);
-    for (let i = 0; i <= 2 * N; i++) {
-      if (qw.cl[i] <= 0) continue;
-      ncl[i + 1] += qw.cl[i] * qw.p;
-      ncl[i - 1] += qw.cl[i] * (1 - qw.p);
-    }
-    qw.cl = ncl;
+  // Terminal ensemble, not a histogram of one path's past visits.
+  const ncl = new Array(2 * N + 1).fill(0);
+  for (let i = 0; i <= 2 * N; i++) {
+    if (i < 2 * N) ncl[i + 1] += qw.cl[i] * qw.p;
+    if (i > 0) ncl[i - 1] += qw.cl[i] * (1 - qw.p);
+  }
+  qw.cl = ncl;
+  if (!qw.observe) {
     const nu = new Array(2 * N + 1).fill(0),
       nd = new Array(2 * N + 1).fill(0);
     for (let i = 0; i <= 2 * N; i++) {
@@ -87,8 +81,8 @@ function qwStep() {
         d = qw.aDn[i];
       const ru = up * u + dn * d;
       const rd = dn * u - up * d;
-      nu[i + 1] += ru;
-      nd[i - 1] += rd;
+      if (i < 2 * N) nu[i + 1] += ru;
+      if (i > 0) nd[i - 1] += rd;
     }
     qw.aUp = nu;
     qw.aDn = nd;
@@ -131,7 +125,7 @@ function qwDraw() {
     cx.lineTo(x, bottom);
     cx.stroke();
   }
-  const qp = qwProb(qw.aUp, qw.aDn, N);
+  const qp = qw.observe ? qw.cl : qwProb(qw.aUp, qw.aDn, N);
   let qmax = 0;
   for (let i = 0; i <= 2 * N; i++) if (qp[i] > qmax) qmax = qp[i];
   for (let i = 0; i <= 2 * N; i++) {
@@ -140,7 +134,7 @@ function qwDraw() {
     cx.fillStyle = "rgba(160,96,255,.45)";
     cx.fillRect(i * barW, bottom - h, barW, h);
   }
-  if (qmax > 0)
+  if (!qw.observe && qmax > 0)
     for (let i = 0; i <= 2 * N; i++) {
       if (qp[i] <= 0) continue;
       const h = (qp[i] / qmax) * (bottom - top);
@@ -154,7 +148,7 @@ function qwDraw() {
   cx.stroke();
   cx.font = "10px JetBrains Mono,monospace";
   cx.fillStyle = "rgba(0,200,240,.85)";
-  cx.fillText(t("t13.canvas.quantum"), 10, 18);
+  if (!qw.observe) cx.fillText(t("t13.canvas.quantum"), 10, 18);
   cx.fillStyle = "rgba(160,96,255,.85)";
   cx.fillText(t("t13.canvas.classical"), 100, 18);
   cx.fillStyle = "rgba(255,255,255,.28)";
@@ -162,13 +156,12 @@ function qwDraw() {
   const sQ = qwSigma(qp, N),
     sC = qwSigma(qw.cl, N);
   cx.fillStyle = "rgba(0,200,240,.75)";
-  cx.fillText(
-    t("t13.canvas.sigmaQ")
-      .replace("{0}", sQ.toFixed(2))
-      .replace("{1}", (0.5 * qw.step).toFixed(1)),
-    10,
-    H - 22,
-  );
+  if (!qw.observe)
+    cx.fillText(
+      t("t13.canvas.sigmaQ").replace("{0}", sQ.toFixed(2)).replace("{1}", "—"),
+      10,
+      H - 22,
+    );
   cx.fillStyle = "rgba(160,96,255,.75)";
   cx.fillText(
     t("t13.canvas.sigmaC")
@@ -193,15 +186,10 @@ function qwTick(ms) {
   qw.raf = requestAnimationFrame(qwTick);
 }
 async function qwRun() {
-  qwRead();
   if (qw.run) return;
+  qwRead();
   if (qw.step >= qw.steps) {
     qwInit();
-  }
-  try {
-    qw.pool = await Qrng.bytes(Math.min(qw.steps * 2, 256));
-  } catch (e) {
-    qw.pool = null;
   }
   qw.run = true;
   qw.t0 = performance.now();
@@ -214,6 +202,5 @@ function qwReset() {
   qwDraw();
 }
 function qwSet() {
-  qwRead();
-  qwDraw();
+  qwReset();
 }

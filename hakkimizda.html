@@ -93,7 +93,7 @@ window.__qc={};
 }
 </script>
 </head>
-<body>
+<body class="qtr-reader-page" data-ux-title-key="ux.about.documentTitle">
 <a href="#main-content" class="skip-link" data-i18n="skip">İçeriğe Geç</a>
 
 <!-- ══ NAV ══ -->
@@ -138,8 +138,8 @@ window.__qc={};
 </nav>
 
 <main id="main-content">
-<nav class="crumbs" aria-label="breadcrumb"><a href="index.html">Ana Sayfa</a><span class="csep">›</span><span aria-current="page">Hakkımızda</span></nav>
-<section class="page-head"><div class="container"><div class="ph-eyebrow" data-i18n="a.label">Hakkımızda</div><h1><span data-i18n="a.h2a">Bağımsız</span> <em data-i18n="a.h2b">Bilim Üssü</em></h1><p class="ph-sub" data-i18n="a.desc">Quantro; kuantum mekaniği ve astrofizik alanlarında bağımsız, derinlemesine araştırma yürüten bir ARGE merkezidir. Planck ölçeğinden kozmolojik ufka uzanan geniş bir spektrumda çalışmalar yürütülür.</p></div></section>
+<nav class="crumbs" aria-label="breadcrumb"><a href="index.html" data-i18n-text="ux.crumb.home">Ana Sayfa</a><span class="csep">›</span><span aria-current="page" data-i18n-text="nav.about">Hakkımızda</span></nav>
+<section class="page-head"><div class="container"><div class="ph-eyebrow" data-i18n="a.label">Hakkımızda</div><h1><span data-i18n-text="ux.about.titleA">Bilimi</span> <em data-i18n-text="ux.about.titleB">deneyimle.</em></h1><p class="ph-sub" data-i18n-text="ux.about.desc">Quantro, kuantum ve astrofizik öğrenme araçları geliştiren bağımsız bir projedir. Tarayıcı simülasyonları, açık kaynak kod ve yöntem açıklamalarıyla deneyleri incelemeyi amaçlar.</p></div></section>
 <!-- ══ ABOUT ══ -->
 <section class="about" id="about">
   <div class="container">
@@ -197,8 +197,8 @@ window.__qc={};
         <div class="f-avatar" aria-hidden="true">FA</div>
         <div class="f-name">Faruk Hilmi AKPINAR</div>
         <div class="f-role" data-i18n="f.role">Kurucu · Baş Araştırmacı</div>
-        <p class="f-bio" data-i18n="f.bio">Kuantum mekaniği ve astrofizik kesişiminde özgün teorik araştırmalar yürüten bağımsız bir ARGE merkezi. Evrenin temel yapısını anlamaya adanmış çalışmalar.</p>
-        <div class="f-links" style="margin:16px 0 4px;font-family:var(--fm);font-size:12px;letter-spacing:.04em"><a href="https://github.com/quantro11" target="_blank" rel="noopener me">GitHub</a> · <a href="https://www.instagram.com/quantro38/" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.npmjs.com/package/quantro-js" target="_blank" rel="noopener me">npm: quantro-js</a> · <a href="mailto:quantro38@gmail.com">E-posta</a></div>
+        <p class="f-bio" data-i18n-text="ux.about.bio">Kuantum ve astrofizik eğitim araçları, açık kaynak geliştirme ve bilim iletişimi üzerine çalışan bağımsız bir proje.</p>
+        <div class="f-links" style="margin:16px 0 4px;font-family:var(--fm);font-size:12px;letter-spacing:.04em"><a href="https://github.com/quantro11" target="_blank" rel="noopener me">GitHub</a> · <a href="https://www.instagram.com/quantro38/" target="_blank" rel="noopener me">Instagram</a> · <a href="docs.html">SDK kaynak kurulumu</a> · <a href="mailto:quantro38@gmail.com">E-posta</a></div>
         <div class="f-domains">
           <div class="fdi" data-i18n="f.d1">Kuantum Mekaniği</div>
           <div class="fdi" data-i18n="f.d2">Astrofizik &amp; Kozmoloji</div>
@@ -209,11 +209,9 @@ window.__qc={};
       <div class="founder-text">
         <div class="sec-label reveal"><span data-i18n="f.label">Vizyon</span></div>
         <h2 class="sec-h2 reveal"><span data-i18n="f.h2a">Sınırları</span><br><span data-i18n="f.h2b">Zorlayan</span><br><span data-i18n="f.h2c">Araştırma</span></h2>
-        <p class="sec-sub reveal" data-i18n="f.desc">
-          Quantro, kurumsal kısıtlamalardan bağımsız biçimde en temel fizik sorularına odaklanmak amacıyla kuruldu. Büyük laboratuvarların görmezden geldiği teorik açıkları kapatmak, özgün matematiksel çerçeveler geliştirmek ve evren hakkındaki anlayışımızı ilerletmek temel misyonumuzdur.
-        </p>
+        <p class="sec-sub reveal" data-i18n-text="ux.about.vision">Hedefimiz, bilimsel modelleri anlaşılır, deneylenebilir ve tekrar incelenebilir araçlara dönüştürmek. Simülasyonlar eğitim ve prototipleme içindir; fiziksel deney veya akademik doğrulama yerine geçmez.</p>
         <div class="founder-quote reveal">
-          <p data-i18n="f.q1">"İbni Haldun'un dediği gibi: Geleceği inşa etmek isteyenler, önce vizyonlarını netleştirmelidir."</p>
+          <p data-i18n-text="ux.about.philosophy">Her sonuç bir model, girdi ve sınırlılıkla birlikte okunmalıdır.</p>
           <cite data-i18n="f.qc">— Quantro Araştırma Felsefesi</cite>
         </div>
       </div>
@@ -226,8 +224,8 @@ window.__qc={};
 <footer>
   <div class="footer-inner">
     <a href="index.html" class="footer-logo">Q<span>U</span>ANTRO</a>
-    <span class="footer-founder">Kurucu · <a href="hakkimizda.html#founder" rel="author">Faruk Hilmi AKPINAR</a></span>
-    <span class="footer-copy" data-i18n="ft.copy">© <span id="fyear">2025</span> Quantro ARGE Merkezi</span>
+    <span class="footer-founder"><span data-i18n-text="ux.footer.founder">Kurucu</span> · <a href="hakkimizda.html#founder" rel="author">Faruk Hilmi AKPINAR</a></span>
+    <span class="footer-copy" data-i18n-text="ux.footer.copy">© Quantro AR-GE Merkezi</span>
     <span class="footer-sys">ARŞİV :: QTR-2026 · MONOGRAFİ</span>
     <span class="footer-sys"><a href="https://github.com/quantro11/quantro/issues/new" target="_blank" rel="noopener" style="color:rgba(0,200,240,.7)" data-i18n="ft.bug">Hata bildir / Fikir öner →</a></span>
   </div>

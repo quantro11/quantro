@@ -1827,7 +1827,7 @@ print("z:", "${live.params.z}", "| λ_obs:", "${live.params.lambdaObs} nm")`;
 
 # Quantro MOD-08 · Kuantum Işınlanma (3-Kübit)
 res = quantum_teleportation()
-print("Başarı:", res["success"], "| Düzeltme:", res.get("correction"))`;
+print("İdeal simülasyon sadakati:", res["fidelity"], "| Başarı:", res["success"])`;
       },
     },
 
@@ -2413,12 +2413,22 @@ print("T:", res["transmission_coefficient_T"])`;
         const d = Number(document.getElementById("ds-sep")?.value || 45);
         const lam = Number(document.getElementById("ds-wave")?.value || 6);
         const which = !!document.getElementById("ds-which")?.checked;
-        const missingOrder = d / a;
+        // Allowed integer orders satisfy m*a = n*d and |m*lambda/d| <= 1.
+        let missingOrder = null;
+        for (let m = 1; m <= Math.floor(d / lam); m++) {
+          if (Math.abs((m * a) / d - Math.round((m * a) / d)) < 1e-10) {
+            missingOrder = m;
+            break;
+          }
+        }
         return {
           params: { a, d, lambda: lam, gozlem: which },
           metrics: [
-            { k: "Saçak Aralığı Δy ∝ λ/d", v: (lam / d).toFixed(3) + " rad" },
-            { k: "Kayıp Mertebe (d/a)", v: "m = " + missingOrder.toFixed(1) },
+            { k: "sinθ uzayında saçak aralığı λ/d", v: (lam / d).toFixed(3) },
+            {
+              k: "İlk fiziksel kayıp mertebe",
+              v: missingOrder === null ? "Yok" : "m = " + missingOrder,
+            },
             { k: "Görünürlük V", v: which ? "0.00 (Çöktü)" : "1.00 (Tam Girişim)" },
             {
               k: "Ayırt Edilebilirlik D",
@@ -2464,9 +2474,9 @@ print("T:", res["transmission_coefficient_T"])`;
           label: "Ekran Açısı θ (°) vs Girişim × Kırınım Şiddeti I(θ)",
           xLabel: "Açı θ (derece)",
           yLabel: "Normalize Şiddet I(θ)",
-          min: -20,
-          max: 20,
-          points: 160,
+          min: -90,
+          max: 90,
+          points: 361,
           secLabel: "Görünürlük V (0..1)",
           secDefault: 1.0,
           secMin: 0,
@@ -2604,26 +2614,48 @@ print("T:", res["transmission_coefficient_T"])`;
         return `from quantro.physics import double_slit_interference
 
 # Quantro MOD-12 · Çift Yarık Girişimi
-res = double_slit_interference(wavelength_nm=${live.params.lambda * 80}, slit_distance_um=${live.params.d})
-print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
+# Select a common length scale (micrometres); preserve browser ratios.
+res = double_slit_interference(wavelength_nm=${live.params.lambda * 1000}, slit_distance_um=${live.params.d}, slit_width_um=${live.params.a}, visibility=${live.params.gozlem ? 0 : 1})
+print("İdeal model, görünürlük:", res["visibility"], " | Örnek sayısı:", len(res["pattern"]))`;
       },
     },
 
     13: {
       code: "MOD-13",
-      title: "Kuantum Yürüyüşü, Balistik Yayılım & Grover Hızlanması",
+      title: "Kuantum Yürüyüşü, Balistik ve Klasik Yayılım",
       estMinutes: 35,
       readLive() {
         const N = Number(document.getElementById("qw-steps")?.value || 60);
         const obs = !!document.getElementById("qw-observe")?.checked;
-        const sigQ = 0.541 * N;
-        const sigC = Math.sqrt(N);
+        const p = Number(document.getElementById("qw-bias")?.value ?? 50) / 100;
+        const sigC = Math.sqrt(4 * N * p * (1 - p));
+        // Same initial right coin and terminal ensemble as the Lab/SDK.
+        let u = new Float64Array(2 * N + 1),
+          d = new Float64Array(2 * N + 1);
+        u[N] = 1;
+        for (let step = 0; step < N; step++) {
+          const nu = new Float64Array(2 * N + 1),
+            nd = new Float64Array(2 * N + 1);
+          for (let i = 0; i <= 2 * N; i++) {
+            if (i < 2 * N) nu[i + 1] += Math.sqrt(p) * u[i] + Math.sqrt(1 - p) * d[i];
+            if (i > 0) nd[i - 1] += Math.sqrt(1 - p) * u[i] - Math.sqrt(p) * d[i];
+          }
+          u = nu;
+          d = nd;
+        }
+        const probs = Array.from(u, (x, i) => x * x + d[i] * d[i]);
+        const norm = probs.reduce((a, b) => a + b, 0);
+        const mean = probs.reduce((a, b, i) => a + b * (i - N), 0) / norm;
+        const sigQ = Math.sqrt(probs.reduce((a, b, i) => a + b * (i - N - mean) ** 2, 0) / norm);
         return {
-          params: { adimN: N, gozlem: obs },
+          params: { adimN: N, gozlem: obs, bias: p },
           metrics: [
             { k: "Kuantum Yayılım σ_Q", v: (obs ? sigC : sigQ).toFixed(2) },
-            { k: "Klasik Yayılım σ_C = √N", v: sigC.toFixed(2) },
-            { k: "Kuadratik Hızlanma σ_Q/σ_C", v: (obs ? 1.0 : sigQ / sigC).toFixed(2) + "×" },
+            { k: "Klasik Yayılım σ_C = √(4Np(1−p))", v: sigC.toFixed(2) },
+            {
+              k: "Yayılım oranı σ_Q/σ_C (algoritma hızı değil)",
+              v: (obs ? 1.0 : sigQ / sigC).toFixed(2) + "×",
+            },
             { k: "Rejim", v: obs ? "Difüzif (α = 0.5)" : "Balistik (α = 1.0)" },
           ],
         };
@@ -2651,7 +2683,7 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
         },
         {
           name: "Derin Asimptotik Rejim (N=150)",
-          desc: "Kuantum/Klasik hızlanma oranının ~6.6×'ya ulaştığı uzun yürüyüş.",
+          desc: "Uzun yürüyüşte terminal dağılımların genişliklerini karşılaştırın.",
           apply() {
             document.getElementById("qw-steps").value = 150;
             document.getElementById("qw-observe").checked = false;
@@ -2663,13 +2695,13 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
       sweeps: [
         {
           id: "qw_scaling",
-          label: "Adım Sayısı N vs Standart Sapma σ_Q(N) ve σ_C(N) = √N",
+          label: "Sembolik yaklaşım: N vs σ (dengeli/simetrik ideal coin)",
           xLabel: "Adım Sayısı N",
           yLabel: "Standart Sapma σ",
           min: 5,
           max: 160,
           points: 60,
-          secLabel: "Adım Başı Dekolerans p_dec",
+          secLabel: "Örnek enterpolasyon ağırlığı (fiziksel dekolerans değil)",
           secDefault: 0,
           secMin: 0,
           secMax: 1,
@@ -2687,7 +2719,7 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
         },
         {
           id: "qw_alpha",
-          label: "Dekolerans p_dec vs Ölçekleme Üssü α (σ ∝ N^α)",
+          label: "Örnek enterpolasyon (fiziksel dekolerans modeli değil)",
           xLabel: "Ölçüm / Dekolerans Olasılığı p_dec",
           yLabel: "Yayılım Üssü α",
           min: 0,
@@ -2704,7 +2736,7 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
                 {
                   name: "Üs α (1.0=Balistik → 0.5=Difüzif)",
                   color: "#38e5a7",
-                  data: xs.map((p) => 0.5 + 0.5 * Math.exp(-4 * p)),
+                  data: xs.map((p) => 1 - 0.5 * p),
                 },
               ],
               refLine: { y: 0.5, label: "Klasik Difüzyon Sınırı (α = 0.5)" },
@@ -2770,7 +2802,7 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
             title: "Ayrık-Zamanlı Hadamard Kuantum Yürüyüşü Operatörü",
             formula: "U = S · (I ⊗ H_coin)   |   σ_Q(N) ≈ √(1 − 1/√2) · N ≈ 0.541 N",
             points: [
-              "<strong>Kuadratik Hızlanma:</strong> Klasik yürüyüş √N ile yayılırken kuantum yürüyüşü N ile (balistik) yayılır — arama algoritmalarında O(√N) hızlanmanın temelidir.",
+              "<strong>Yayılım:</strong> Dengeli klasik yürüyüş √N, ideal koherent yürüyüş asimptotik olarak N ile yayılır. Yayılım oranı algoritmik hızlanma ölçümü değildir.",
               "<strong>Fotosentez & Biyoloji:</strong> Klorofil komplekslerinde uyarım enerjisinin kuantum yürüyüşüyle reaksiyon merkezine %95+ verimle ulaştığı düşünülmektedir.",
             ],
           },
@@ -2790,8 +2822,8 @@ print("Kayıp mertebe d/a =", ${(live.params.d / live.params.a).toFixed(2)})`;
         return `from quantro.physics import quantum_walk
 
 # Quantro MOD-13 · Ayrık Zamanlı Kuantum Yürüyüşü
-qw = quantum_walk(steps=${live.params.adimN})
-print("Hızlanma:", qw["quantum_speedup"])`;
+qw = quantum_walk(steps=${live.params.adimN}, bias=${live.params.bias ?? 0.5}, observe_every_step=${live.params.gozlem ? "True" : "False"})
+print("Terminal standart sapma:", qw["std_deviation"], "| Yayılım oranı:", qw["spread_ratio"])`;
       },
     },
   };

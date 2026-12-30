@@ -2,8 +2,7 @@ window.I18N = window.I18N || {};
 I18N["ko"] = {
   "nav.home": "← 홈",
   "hero.ey": "Quantro Lab · 대화형 도구 · 13개 모듈",
-  "hero.desc":
-    "양자 역학과 천체 물리를 직접 체험하세요. 터키 최초의 오픈소스(MIT) 양자 + 천체물리 툴킷.",
+  "hero.desc": "양자 역학과 천체 물리를 직접 체험하세요. 오픈소스(MIT) 양자 + 천체물리 툴킷.",
   "hero.badge": "🇹🇷 오픈소스(MIT) · 13개 도구 · 8개국어",
   "hero.scroll": "탐색",
   "intro.h2": "13가지 독창적인<br>도구",

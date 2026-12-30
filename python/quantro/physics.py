@@ -6,6 +6,7 @@ Double Slit interference, Schrödinger's Cat decoherence, Quantum Walk, and Quan
 
 from __future__ import annotations
 import math
+import cmath
 import random
 from typing import List, Dict, Any
 
@@ -53,31 +54,30 @@ def quantum_tunneling(
     Computes transmission coefficient T through a finite rectangular barrier:
     When E < V0: T = 1 / [1 + (V0^2 sinh^2(k2 * a)) / (4 * E * (V0 - E))]
     """
-    width_m = barrier_width_nm * 1e-9
-    e_j = particle_energy_ev * EV_TO_JOULE
-    v0_j = barrier_height_ev * EV_TO_JOULE
-
-    if particle_energy_ev >= barrier_height_ev:
-        # Classical pass-through regime
-        k2 = math.sqrt(2 * particle_mass_kg * (e_j - v0_j)) / H_BAR
-        arg = k2 * width_m
-        sin_sq = (math.sin(arg)) ** 2
-        denom = 1.0 + (v0_j ** 2 * sin_sq) / (4.0 * e_j * (e_j - v0_j))
-        t = 1.0 / denom if denom != 0 else 1.0
+    E, V, a = particle_energy_ev, barrier_height_ev, barrier_width_nm
+    if not all(math.isfinite(x) for x in (E,V,a,particle_mass_kg)) or min(E,V,a) < 0 or particle_mass_kg <= 0:
+        raise ValueError("E, V, width must be nonnegative; mass positive and finite")
+    k = math.sqrt(2*particle_mass_kg*EV_TO_JOULE)/H_BAR*1e-9
+    if not math.isfinite(k) or k <= 0:
+        raise ValueError("mass outside numerical domain")
+    delta = V-E
+    if E == 0:
+        t = 0.0  # no incident propagating flux
+        regime = "no_incident_flux"
+    elif V == 0 or a == 0:
+        t = 1.0
+        regime = "no_barrier"
     else:
-        # Tunneling regime
-        kappa = math.sqrt(2 * particle_mass_kg * (v0_j - e_j)) / H_BAR
-        arg = kappa * width_m
-        try:
-            sinh_sq = (math.sinh(arg)) ** 2
-        except OverflowError:
-            sinh_sq = float("inf")
-
-        if sinh_sq == float("inf"):
-            t = 0.0
+        z = k*a*math.sqrt(abs(delta))
+        regime = "tunneling" if delta > 0 else "threshold" if delta == 0 else "over_barrier"
+        if delta > 0 and z > 30:
+            t = 16*(E/V)*(1-E/V)*math.exp(-2*z)
         else:
-            denom = 1.0 + (v0_j ** 2 * sinh_sq) / (4.0 * e_j * (v0_j - e_j))
-            t = 1.0 / denom
+            # Analytic limit at E=V: sin(z)/z and sinh(z)/z both -> 1.
+            f = (1+z*z/6 if delta >= 0 else 1-z*z/6) if z < 1e-5 else (
+                math.sinh(z)/z if delta > 0 else math.sin(z)/z
+            )
+            t = 1/(1+V*V*k*k*a*a*f*f/(4*E))
 
     t_clamped = max(0.0, min(1.0, t))
     r_clamped = 1.0 - t_clamped
@@ -88,8 +88,8 @@ def quantum_tunneling(
         "particle_energy_ev": particle_energy_ev,
         "transmission_coefficient_T": t_clamped,
         "reflection_coefficient_R": r_clamped,
-        "regime": "tunneling" if particle_energy_ev < barrier_height_ev else "over_barrier",
-        "formula": "T = 1 / [1 + (V₀² sinh²(κa)) / (4E(V₀ - E))]",
+        "regime": regime,
+        "formula": "Exact rectangular barrier; threshold T = 1/[1 + k²a²V₀/4] at E=V₀ (k per sqrt(eV))",
     }
 
 
@@ -98,32 +98,43 @@ def double_slit_interference(
     slit_distance_um: float = 20.0,
     screen_distance_m: float = 1.0,
     num_points: int = 100,
+    slit_width_um: float = 0.0,
+    visibility: float = 1.0,
+    screen_half_width_m: float = 0.05,
 ) -> Dict[str, Any]:
+    """Fraunhofer pattern with finite slit envelope and prescribed visibility.
+
+    Zero width is the legacy ideal point-slit limit. Visibility zero models
+    fully distinguishable paths; this is not a detector dynamics simulation.
     """
-    Computes Fraunhofer double-slit wave interference pattern.
-    Intensity I(theta) = I0 * cos^2(pi * d * sin(theta) / lambda)
-    """
+    if (not all(math.isfinite(v) for v in (wavelength_nm, slit_distance_um,
+            screen_distance_m, slit_width_um, visibility, screen_half_width_m))
+            or min(wavelength_nm, slit_distance_um, screen_distance_m, screen_half_width_m) <= 0
+            or not 0 <= slit_width_um <= slit_distance_um
+            or not 0 <= visibility <= 1 or not isinstance(num_points, int)
+            or not 2 <= num_points <= 10000):
+        raise ValueError("Invalid Fraunhofer parameters")
     lam = wavelength_nm * 1e-9
     d = slit_distance_um * 1e-6
-    l_dist = screen_distance_m
-
-    # Width of view on screen: +/- 0.05m
-    x_range = 0.05
+    a = slit_width_um * 1e-6
     curve = []
     for i in range(num_points):
-        x = -x_range + (2.0 * x_range * i / (num_points - 1))
-        theta = math.atan2(x, l_dist)
-        sin_theta = math.sin(theta)
-        phase = (math.pi * d * sin_theta) / lam
-        intensity = (math.cos(phase)) ** 2
-        curve.append({"x_mm": round(x * 1000, 2), "intensity": round(intensity, 4)})
-
+        x = screen_half_width_m * (2 * i / (num_points - 1) - 1)
+        theta = math.atan2(x, screen_distance_m)
+        alpha = math.pi * a * math.sin(theta) / lam
+        beta = math.pi * d * math.sin(theta) / lam
+        envelope = 1.0 if alpha == 0 else (math.sin(alpha) / alpha) ** 2
+        intensity = envelope * (0.5 + 0.5 * visibility * math.cos(2 * beta))
+        curve.append({"x_mm": x * 1000, "intensity": intensity})
     return {
         "wavelength_nm": wavelength_nm,
         "slit_distance_um": slit_distance_um,
+        "slit_width_um": slit_width_um,
         "screen_distance_m": screen_distance_m,
+        "screen_half_width_m": screen_half_width_m,
+        "visibility": visibility,
         "pattern": curve,
-        "formula": "I = I₀ cos²(π d sin θ / λ)",
+        "formula": "I/I₀ = sinc²(πa sin θ/λ)[1+V cos(2πd sin θ/λ)]/2",
     }
 
 
@@ -160,83 +171,52 @@ def schrodinger_cat(decay_probability: float = 0.5, observe: bool = False) -> Di
 
 
 def quantum_walk(
-    steps: int = 30, coin_type: str = "hadamard", observe_every_step: bool = False
+    steps: int = 30, coin_type: str = "hadamard", observe_every_step: bool = False,
+    bias: float = 0.5,
 ) -> Dict[str, Any]:
-    """
-    1D Discrete-time Quantum Walk with a 2-state coin.
-    Shows quadratic ballistic spreading (sigma ~ N) vs classical (sigma ~ sqrt(N)).
-    """
-    steps = max(1, min(steps, 100))
-    # State mapping: position -> [amp_left, amp_right]
-    state: Dict[int, List[complex]] = {0: [complex(1 / math.sqrt(2), 0), complex(0, 1 / math.sqrt(2))]}
+    """Ideal 1D terminal ensemble. Observed mode resets the coin at each step.
 
-    inv_sqrt2 = 1.0 / math.sqrt(2.0)
-
+    The initial coin is right-moving, as in the browser. Observed mode is an
+    independent biased classical step model, not arbitrary partial decoherence.
+    """
+    if (not isinstance(steps, int) or not 1 <= steps <= 160
+            or coin_type != "hadamard" or not math.isfinite(bias)
+            or not 0 <= bias <= 1):
+        raise ValueError("Invalid quantum walk parameters")
+    state = {0: [1.0, 0.0]}
+    classical = {0: 1.0}
+    up, dn = math.sqrt(bias), math.sqrt(1 - bias)
     for _ in range(steps):
-        next_state: Dict[int, List[complex]] = {}
-
+        nxt_cl = {}
+        for pos, prob in classical.items():
+            for shift, weight in ((1, bias), (-1, 1-bias)):
+                nxt_cl[pos + shift] = nxt_cl.get(pos + shift, 0.0) + weight * prob
+        classical = nxt_cl
         if observe_every_step:
-            # Collapse each position into classical choice
-            # Sample one position
-            all_probs = []
-            pos_list = list(state.keys())
-            for pos in pos_list:
-                al, ar = state[pos]
-                prob = al.real ** 2 + al.imag ** 2 + ar.real ** 2 + ar.imag ** 2
-                all_probs.append(prob)
-            total = sum(all_probs)
-            r = random.random() * total
-            cur = 0.0
-            chosen = pos_list[0]
-            for p, pos in zip(all_probs, pos_list):
-                cur += p
-                if r <= cur:
-                    chosen = pos
-                    break
-            # Step classically
-            step_dir = -1 if random.random() < 0.5 else 1
-            state = {chosen + step_dir: [complex(inv_sqrt2, 0), complex(inv_sqrt2, 0)]}
             continue
-
-        for pos, (a_left, a_right) in state.items():
-            # Hadamard coin:
-            # |L> -> (|L> + |R>)/sqrt(2)
-            # |R> -> (|L> - |R>)/sqrt(2)
-            new_l = inv_sqrt2 * (a_left + a_right)
-            new_r = inv_sqrt2 * (a_left - a_right)
-
-            # Shift operator: Left moves to pos-1, Right moves to pos+1
-            left_pos = pos - 1
-            right_pos = pos + 1
-
-            if left_pos not in next_state:
-                next_state[left_pos] = [complex(0, 0), complex(0, 0)]
-            next_state[left_pos][0] += new_l
-
-            if right_pos not in next_state:
-                next_state[right_pos] = [complex(0, 0), complex(0, 0)]
-            next_state[right_pos][1] += new_r
-
-        state = next_state
-
-    # Calculate distribution
-    distribution = {}
-    variance = 0.0
-    for pos in sorted(state.keys()):
-        al, ar = state[pos]
-        prob = (al.real ** 2 + al.imag ** 2) + (ar.real ** 2 + ar.imag ** 2)
-        if prob > 1e-6:
-            distribution[pos] = round(prob, 5)
-            variance += (pos ** 2) * prob
-
+        nxt = {}
+        for pos, (u, d) in state.items():
+            nxt.setdefault(pos + 1, [0.0, 0.0])[0] += up*u + dn*d
+            nxt.setdefault(pos - 1, [0.0, 0.0])[1] += dn*u - up*d
+        state = nxt
+    distribution = classical if observe_every_step else {
+        pos: u*u + d*d for pos, (u, d) in state.items()
+    }
+    total = sum(distribution.values())
+    distribution = {pos: prob/total for pos, prob in distribution.items()}
+    mean = sum(pos*prob for pos, prob in distribution.items())
+    variance = sum((pos-mean)**2*prob for pos, prob in distribution.items())
     std_dev = math.sqrt(variance)
-
+    classical_std = math.sqrt(4*steps*bias*(1-bias))
+    ratio = std_dev/classical_std if classical_std > 0 else None
     return {
-        "steps": steps,
+        "steps": steps, "bias": bias,
         "observe_every_step": observe_every_step,
-        "std_deviation": round(std_dev, 3),
-        "classical_expected_std": round(math.sqrt(steps), 3),
-        "quantum_speedup": round(std_dev / (math.sqrt(steps) or 1), 2),
+        "model": "classical_coin_reset" if observe_every_step else "coherent",
+        "mean": mean, "std_deviation": std_dev,
+        "classical_expected_std": classical_std,
+        "spread_ratio": ratio,
+        "quantum_speedup": ratio,  # legacy field; spread ratio, not algorithmic speedup
         "distribution": distribution,
     }
 
@@ -250,14 +230,18 @@ def quantum_teleportation(alpha: complex = complex(0.6, 0), beta: complex = comp
     from quantro.circuit import QuantumCircuit
 
     # Normalize state
-    norm = math.sqrt(alpha.real ** 2 + alpha.imag ** 2 + beta.real ** 2 + beta.imag ** 2)
+    norm = math.hypot(abs(alpha), abs(beta))
+    if not math.isfinite(norm) or norm == 0:
+        raise ValueError("State must be finite and nonzero")
     alpha = alpha / norm
     beta = beta / norm
 
     qc = QuantumCircuit(3)
     # 1. Prepare initial state on q0: rotation around Y
-    theta = 2.0 * math.acos(max(-1.0, min(1.0, alpha.real)))
+    theta = 2.0 * math.atan2(abs(beta), abs(alpha))
+    phi = cmath.phase(beta) - cmath.phase(alpha)
     qc.ry(0, theta)
+    qc.rz(0, phi)
 
     # 2. Create EPR pair between Alice (q1) and Bob (q2)
     qc.h(1)
@@ -272,11 +256,19 @@ def quantum_teleportation(alpha: complex = complex(0.6, 0), beta: complex = comp
     qc.cz(0, 2)
 
     probs = qc.get_probabilities()
+    state = qc.get_statevector()
+    # q2 is the least-significant bit; trace out the two Alice qubits.
+    fidelity = sum(abs(alpha.conjugate()*state[i] + beta.conjugate()*state[i+1])**2
+                   for i in range(0, len(state), 2))
+    fidelity = min(1.0, max(0.0, fidelity))
     return {
         "initial_alpha": round(alpha.real, 4),
         "initial_beta": round(beta.real, 4),
         "protocol": "Bennett et al. (1993)",
         "circuit_qasm": qc.to_qasm(),
         "final_probabilities": probs,
-        "success": True,
+        "input_amplitudes": [[alpha.real, alpha.imag], [beta.real, beta.imag]],
+        "fidelity": fidelity,
+        "simulation": "ideal_coherent_deferred_measurement",
+        "success": fidelity >= 1 - 1e-10,
     }

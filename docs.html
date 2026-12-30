@@ -54,7 +54,7 @@ window.__qc={};
   "applicationCategory": "DeveloperApplication / Simulation",
   "description": "A clean-room, zero-dependency quantum circuit simulator written in pure JavaScript. State-vector simulation, H·X·Y·Z·RY gates, CX/CZ entanglement, Bell/GHZ state preparation, seeded sampling.",
   "codeRepository": "https://github.com/quantro11/quantro",
-  "downloadUrl": "https://www.npmjs.com/package/quantro-js",
+  "downloadUrl": "https://github.com/quantro11/quantro",
   "license": "https://opensource.org/licenses/MIT",
   "operatingSystem": "Any (browser & Node.js)",
   "programmingLanguage": "JavaScript",
@@ -62,7 +62,7 @@ window.__qc={};
 }
 </script>
 </head>
-<body>
+<body class="qtr-reader-page" data-ux-title-key="ux.docs.documentTitle">
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <!-- ══ NAV ══ -->
@@ -108,25 +108,29 @@ window.__qc={};
 </nav>
 
 <main id="main-content">
-<nav class="crumbs" aria-label="breadcrumb"><a href="index.html">Quantro</a><span class="csep">›</span><span aria-current="page">Docs</span></nav>
-<section class="page-head"><div class="container">
+<nav class="crumbs" aria-label="breadcrumb"><a href="index.html">Quantro</a><span class="csep">›</span><span aria-current="page" data-i18n-text="ux.docs.lbl">JavaScript API belgesi</span></nav>
+<div class="container ux-docs-language"><p class="ux-language-note" data-i18n-text="ux.docs.locale">Bu başvuru belgesi JavaScript API için İngilizcedir. Türkçe gezinme seçimi teknik belge dilini değiştirmez.</p></div>
+<section class="page-head" lang="en"><div class="container">
   <div class="ph-eyebrow">quantro-js · API Reference</div>
   <h1>Quantum Circuit Simulator <span style="color:var(--cyan)">for JavaScript</span></h1>
   <p class="ph-sub">A clean-room, <strong>zero-dependency</strong> state-vector quantum circuit simulator, written in pure JavaScript. Runs in the browser via plain <code>&lt;script&gt;</code> or in Node.js via <code>require()</code>. MIT licensed.</p>
-  <p class="ph-sub"><a href="quantro-lab.html" style="color:var(--cyan)">→ Live interactive demo (Lab)</a> · <a href="https://www.npmjs.com/package/quantro-js" style="color:var(--cyan)" target="_blank" rel="noopener">npm</a> · <a href="https://github.com/quantro11/quantro" style="color:var(--cyan)" target="_blank" rel="noopener">source</a></p>
+  <p class="ph-sub"><a href="quantro-lab.html" style="color:var(--cyan)">→ Live interactive demo (Lab)</a> · <a href="https://github.com/quantro11/quantro" style="color:var(--cyan)" target="_blank" rel="noopener">source</a></p>
 </div></section>
 
-<section class="docs" style="padding:60px 0">
+<section class="docs" lang="en" style="padding:60px 0">
   <div class="container" style="max-width:880px">
 
-    <h2 class="sec-h2" style="text-align:left">Install</h2>
-    <pre><code>npm install quantro-js</code></pre>
-    <p class="sec-sub">&nbsp;— or load straight from unpkg in any page:</p>
-    <pre><code>&lt;script src="https://unpkg.com/quantro-js"&gt;&lt;/script&gt;</code></pre>
+    <h2 class="sec-h2" style="text-align:left">Source install — JavaScript and Python</h2>
+    <p class="sec-sub">Use the project's GitHub source. Registry publication, ownership and installed package versions must be independently verified before using registry shortcuts.</p>
+    <pre><code>git clone https://github.com/quantro11/quantro.git
+cd quantro
+# JavaScript: use quantro.js directly (Node 18+)
+# Python: use a virtual environment and install this checkout
+python -m pip install .</code></pre>
 
     <h2 class="sec-h2" style="text-align:left">Quick start — a Bell pair</h2>
-    <p class="sec-sub">Two qubits, an H gate and a CNOT: that is entanglement. This is a real, reproducible run (seed <code>42</code>):</p>
-    <pre><code>const { QuantumCircuit, bellState, sampleDistribution } = require('quantro-js');
+    <p class="sec-sub">Two qubits, an H gate and a CNOT: that is entanglement. This is a reproducible software simulation (seed <code>42</code>):</p>
+    <pre><code>const { QuantumCircuit, bellState, sampleDistribution } = require('./quantro.js');
 
 const qc = new QuantumCircuit(2);
 bellState(qc);                     // |00&gt; + |11&gt;
@@ -136,7 +140,7 @@ console.log(qc.probabilities());
 
 const counts = sampleDistribution(qc, 1024, 42);
 console.log(counts);
-// { 0: 494, 3: 530 }            → measured half in |00&gt;, half in |11&gt;</code></pre>
+// { 0: 494, 3: 530 }            → simulated samples in |00&gt; and |11&gt;</code></pre>
 
     <h2 class="sec-h2" style="text-align:left">GHZ three-qubit state</h2>
     <p class="sec-sub">Gates chain, and every method returns the circuit:</p>
@@ -210,7 +214,7 @@ qc.measureAll(() =&gt; 0.9);           // → 1</code></pre>
 <footer>
   <div class="footer-inner">
     <a href="index.html" class="footer-logo">Q<span>U</span>ANTRO</a>
-    <span class="footer-founder">Kurucu · <a href="hakkimizda.html#founder" rel="author">Faruk Hilmi AKPINAR</a></span>
+    <span class="footer-founder"><span data-i18n-text="ux.footer.founder">Kurucu</span> · <a href="hakkimizda.html#founder" rel="author">Faruk Hilmi AKPINAR</a></span>
     <span class="footer-copy">© <span id="fyear">2025</span> Quantro · R&amp;D Center</span>
     <span class="footer-sys">ARŞİV :: QTR-2026 · MONOGRAFİ</span>
     <span class="footer-sys"><a href="https://github.com/quantro11/quantro/issues/new" target="_blank" rel="noopener" style="color:rgba(0,200,240,.7)">Report an issue / Suggest →</a></span>

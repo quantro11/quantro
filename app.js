@@ -1,6 +1,51 @@
 const LANGS_ORDER = ["tr", "en", "fr", "es", "it", "ru", "ko", "ar"];
 const I18N = {
   tr: {
+    "ux.home.documentTitle": "Quantro · Kuantum ve astrofizik laboratuvarı",
+    "ux.home.eyebrow": "Ücretsiz web laboratuvarı · MIT açık kaynak",
+    "ux.home.titleA": "Kuantumu tarayıcında dene.",
+    "ux.home.titleB": "İlk deneyini şimdi yap.",
+    "ux.home.desc":
+      "13 kuantum ve astrofizik modülü. Tarayıcıda simülasyonları keşfet; yöntem ve sonuçları incele. Canlı rastgelelik erişimi kaynağa bağlıdır.",
+    "ux.home.firstCta": "İlk deneyini yap →",
+    "ux.home.teacherCta": "Öğretmen kaynakları",
+    "ux.home.devCta": "Geliştirici ve SDK",
+    "ux.home.modulesCta": "13 modülü keşfet",
+    "ux.nav.classroom": "Sınıf",
+    "ux.nav.enterprise": "Kurumsal",
+    "ux.nav.docs": "Dokümanlar",
+    "ux.locale.partial":
+      "Dil kapsamı: TR/EN ana gezinme ve başlıklar; bazı araçlar, teknik terimler ve içerikler farklı dilde kalabilir.",
+    "ux.about.documentTitle": "Quantro · Hakkımızda",
+    "ux.about.titleA": "Bilimi",
+    "ux.about.titleB": "deneyimle.",
+    "ux.about.desc":
+      "Quantro, kuantum ve astrofizik öğrenme araçları geliştiren bağımsız bir projedir. Tarayıcı simülasyonları, açık kaynak kod ve yöntem açıklamalarıyla deneyleri incelemeyi amaçlar.",
+    "ux.about.vision":
+      "Hedefimiz, bilimsel modelleri anlaşılır, deneylenebilir ve tekrar incelenebilir araçlara dönüştürmek. Simülasyonlar eğitim ve prototipleme içindir; fiziksel deney veya akademik doğrulama yerine geçmez.",
+    "ux.about.bio":
+      "Kuantum ve astrofizik eğitim araçları, açık kaynak geliştirme ve bilim iletişimi üzerine çalışan bağımsız bir proje.",
+    "ux.about.philosophy": "Her sonuç bir model, girdi ve sınırlılıkla birlikte okunmalıdır.",
+    "ux.crumb.home": "Ana Sayfa",
+    "ux.footer.founder": "Kurucu",
+    "ux.footer.copy": "© Quantro AR-GE Merkezi",
+    "ux.ach.documentTitle": "Quantro · Ürün kanıtları",
+    "ux.ach.title": "Ürün kanıtları",
+    "ux.ach.desc": "Ürün özellikleri, teknik kayıtlar ve kapsam sınırları.",
+    "ux.ach.card1": "MIT lisanslı kuantum ve astrofizik araçları; kaynak kodu inceleyin.",
+    "ux.ach.card1link": "Kaynak kodu ↗",
+    "ux.ach.card2":
+      "Rastgelelik aracı; canlı kaynak erişime bağlıdır, yazılım yedeği ayrı etiketlenmelidir.",
+    "ux.ach.card2link": "Yöntem ve kapsam →",
+    "ux.ach.card3":
+      "Sekiz dil için sözlük dosyaları bulunur. Anahtar kapsamı, tüm ekran ve içeriklerin eksiksiz çevrildiği anlamına gelmez.",
+    "ux.ach.card3link": "Dil dosyaları ↗",
+    "ux.ach.foot":
+      "Bu sayfa ürün özelliklerini açıklar; ödül, kurumsal onay veya doğrulanmış fiziksel performans iddiası değildir.",
+    "ux.docs.documentTitle": "Quantro · JavaScript API dokümanları",
+    "ux.docs.locale":
+      "Bu başvuru belgesi JavaScript API için İngilizcedir. Türkçe gezinme seçimi teknik belge dilini değiştirmez.",
+    "ux.docs.lbl": "JavaScript API belgesi",
     "qc.title": "Çerez Tercihleri",
     "qc.body":
       "Gizliliğinize saygı duyuyoruz. Ziyaret istatistikleri için Google Analytics çerezleri (izleme amaçlı) kullanılabilir; bunlar için onayınızı istiyoruz. Onay verdiğinizde yalnızca izleme çerezleri yüklenir.",
@@ -19,7 +64,7 @@ const I18N = {
     "nav.grid": "GRID",
     "nav.sim": "Simülasyon",
     "nav.contact": "İletişim",
-    "nav.achievements": "Başarılarımız",
+    "nav.achievements": "Ürün kanıtları",
     "hero.eyebrow": "Quantro · Kuantum &amp; Astrofizik ARGE · Est. 2025",
     "hero.h1a": "Evrenin",
     "hero.h1b": "Dokusu",
@@ -208,6 +253,52 @@ const I18N = {
     "ft.bug": "Hata bildir / Fikir öner →",
   },
   en: {
+    "ux.home.documentTitle": "Quantro · Quantum and astrophysics lab",
+    "ux.home.eyebrow": "Free web laboratory · MIT open source",
+    "ux.home.titleA": "Try quantum in your browser.",
+    "ux.home.titleB": "Run your first experiment.",
+    "ux.home.desc":
+      "13 quantum and astrophysics modules. Explore browser simulations and examine methods and results. Live randomness depends on source availability.",
+    "ux.home.firstCta": "Run your first experiment →",
+    "ux.home.teacherCta": "Teacher resources",
+    "ux.home.devCta": "Developer and SDK",
+    "ux.home.modulesCta": "Explore 13 modules",
+    "ux.nav.classroom": "Classroom",
+    "ux.nav.enterprise": "For organizations",
+    "ux.nav.docs": "Documentation",
+    "ux.locale.partial":
+      "Language scope: TR/EN main navigation and headings; some tools, technical terms and content may remain in another language.",
+    "ux.about.documentTitle": "Quantro · About",
+    "ux.about.titleA": "Experience",
+    "ux.about.titleB": "science.",
+    "ux.about.desc":
+      "Quantro is an independent project developing quantum and astrophysics learning tools. It aims to make experiments explorable through browser simulations, open-source code and method explanations.",
+    "ux.about.vision":
+      "Our aim is to turn scientific models into understandable, testable and inspectable learning tools. Simulations support education and prototyping; they do not replace physical experiments or academic validation.",
+    "ux.about.bio":
+      "An independent project focused on quantum and astrophysics education tools, open-source development and science communication.",
+    "ux.about.philosophy":
+      "Every result should be read together with its model, inputs and limitations.",
+    "ux.crumb.home": "Home",
+    "ux.footer.founder": "Founder",
+    "ux.footer.copy": "© Quantro R&D Center",
+    "ux.ach.documentTitle": "Quantro · Product evidence",
+    "ux.ach.title": "Product evidence",
+    "ux.ach.desc": "Product features, technical records and scope limits.",
+    "ux.ach.card1": "MIT-licensed quantum and astrophysics tools; inspect the source code.",
+    "ux.ach.card1link": "Source code ↗",
+    "ux.ach.card2":
+      "Randomness tool; live source depends on availability, and software fallback should be separately labelled.",
+    "ux.ach.card2link": "Method and scope →",
+    "ux.ach.card3":
+      "Dictionary files exist for eight languages. Key coverage does not demonstrate complete translation of all screens and content.",
+    "ux.ach.card3link": "Language files ↗",
+    "ux.ach.foot":
+      "This page describes product features; it makes no claim of an award, institutional endorsement or verified physical performance.",
+    "ux.docs.documentTitle": "Quantro · JavaScript API documentation",
+    "ux.docs.locale":
+      "This JavaScript API reference is in English. Changing the navigation language does not translate the technical document.",
+    "ux.docs.lbl": "JavaScript API reference",
     "qc.title": "Cookie Preferences",
     "qc.body":
       "We respect your privacy. Google Analytics cookies (tracking) may be used for visit statistics; we ask for your consent. When you consent, only tracking cookies are loaded.",
@@ -226,7 +317,7 @@ const I18N = {
     "nav.grid": "GRID",
     "nav.sim": "Simulation",
     "nav.contact": "Contact",
-    "nav.achievements": "Achievements",
+    "nav.achievements": "Product evidence",
     "hero.eyebrow": "Quantro · Quantum &amp; Astrophysics R&amp;D · Est. 2025",
     "hero.h1a": "The Fabric",
     "hero.h1b": "of the",
@@ -1676,7 +1767,7 @@ const EXT = {
     "faq.h2b": "Edilenler",
     "faq.q1": "Quantro nedir?",
     "faq.a1":
-      "Quantro; kuantum mekaniği ve astrofiziğin kesişiminde bağımsız araştırma yürüten bir ARGE merkezidir. Site; açık kaynak (MIT) araçlar, 8 dilde blog ve canlı kuantum rastgelelik motoru sunar.",
+      "Quantro; kuantum mekaniği ve astrofiziğin kesişiminde bağımsız araştırma yürüten bir ARGE merkezidir. Site, açık kaynak (MIT) araçlar, araştırma notları ve kaynağa bağlı rastgelelik deneyleri sunar.",
     "faq.q2": "Kuantum rastgelelik motoru gerçek mi?",
     "faq.a2":
       "Evet. API, Avustralya Ulusal Üniversitesi'nin (ANU) fiziksel kuantum kaynağına bağlanır; tahmin edilemeyen ölçüm belirsizliğinden gerçek rastgele bayt üretir.",
@@ -1684,7 +1775,8 @@ const EXT = {
     "faq.a3":
       "Evet; tüm araçlar ücretsiz ve MIT lisansıyla açık kaynaktır. Kuantum rastgelelik, devre simülatörü ve 13 interaktif modül içerir.",
     "faq.q4": "Hangi diller destekleniyor?",
-    "faq.a4": "Arayüz ve blog sekiz dilde sunulur: TR, EN, FR, ES, IT, RU, KO ve AR.",
+    "faq.a4":
+      "TR/EN gezinme ve seçili başlıklar için dil desteği vardır; sekiz dil için sözlük dosyaları bulunur. Tüm ekranların ve içeriklerin eşit çeviri kapsamı garanti edilmez.",
     "stat.title": "Topluluk &amp; Kanıt",
     "stat.loading": "Canlı göstergeler yükleniyor…",
     "stat.off": "Canlı göstergeye şu an ulaşılamadı.",
@@ -1710,7 +1802,7 @@ const EXT = {
     "faq.h2b": "Asked",
     "faq.q1": "What is Quantro?",
     "faq.a1":
-      "Quantro is an independent R&amp;D center at the intersection of quantum mechanics and astrophysics. It offers MIT-licensed tools, a blog in 8 languages and a live quantum randomness engine.",
+      "Quantro is an independent R&amp;D center at the intersection of quantum mechanics and astrophysics. It offers MIT-licensed tools, research notes and source-dependent randomness experiments.",
     "faq.q2": "Is the quantum randomness engine real?",
     "faq.a2":
       "Yes. The API connects to the Australian National University's (ANU) physical quantum source, producing genuine random bytes from measurement uncertainty.",
@@ -1719,7 +1811,7 @@ const EXT = {
       "Yes; all tools are free and open-source (MIT): quantum randomness, circuit simulator and 13 interactive modules.",
     "faq.q4": "Which languages are supported?",
     "faq.a4":
-      "The interface and blog are offered in 8 languages: TR, EN, FR, ES, IT, RU, KO and AR.",
+      "TR/EN navigation and selected headings are localized; dictionary files exist for eight languages. Equal translation coverage across all screens and content is not guaranteed.",
     "stat.title": "Community &amp; Proof",
     "stat.loading": "Loading live stats…",
     "stat.off": "Live stats unavailable right now.",
@@ -1947,6 +2039,8 @@ function t(k, ...a) {
 function applyLang() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  const uxTitle = document.body?.dataset.uxTitleKey;
+  if (uxTitle) document.title = t(uxTitle);
   const btn = document.getElementById("langbtn");
   if (btn) btn.textContent = LANG === "tr" ? "TR" : LANG.toUpperCase();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1964,6 +2058,7 @@ function applyLang() {
   document.querySelectorAll(".qtr-lang-btn").forEach((el) => {
     const code = (el.dataset.lang || el.textContent || "").trim().toLowerCase();
     el.classList.toggle("active", code === LANG);
+    el.setAttribute("aria-pressed", String(code === LANG));
   });
   const qc = document.getElementById("qc-banner");
   if (qc) {
@@ -1974,6 +2069,7 @@ function applyLang() {
     const rej = qc.querySelector(".qc-reject");
     if (rej) rej.textContent = t("qc.reject");
   }
+  document.dispatchEvent(new CustomEvent("quantro:language-change", { detail: { lang: LANG } }));
 }
 function toggleLang() {
   LANG = LANGS_ORDER[(LANGS_ORDER.indexOf(LANG) + 1) % LANGS_ORDER.length];

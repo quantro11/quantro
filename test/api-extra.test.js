@@ -66,8 +66,21 @@ test("health — POST 405", async () => {
 });
 
 test("stats — GET 200 ve gerekli şekil", async () => {
+  const previousFetch = global.fetch;
+  global.fetch = async (url) => {
+    if (url.includes("api.github.com"))
+      return Response.json({ stargazers_count: 7, forks_count: 2, open_issues_count: 1 });
+    if (url.includes("api.npmjs.org")) return Response.json({ downloads: 42 });
+    if (url.includes("registry.npmjs.org"))
+      return Response.json({ "dist-tags": { latest: "1.0.0" } });
+    return new Response(null, { status: 503 });
+  };
   const res = mockRes();
-  await stats(makeReq("GET"), res);
+  try {
+    await stats(makeReq("GET"), res);
+  } finally {
+    global.fetch = previousFetch;
+  }
   assert.equal(res.statusCode, 200);
   assert.equal(res.headers["Cache-Control"], "public, max-age=600");
   const b = res.body;

@@ -20,8 +20,8 @@ function blochSet(th, ph) {
   blochReadout();
 }
 function blochReadout() {
-  const th = (bloch.th * Math.PI) / 180,
-    ph = (bloch.ph * Math.PI) / 180;
+  const th = (thv() * Math.PI) / 180,
+    ph = (phv() * Math.PI) / 180;
   const a = Math.cos(th / 2),
     b = Math.sin(th / 2);
   const x = Math.sin(th) * Math.cos(ph),
@@ -36,13 +36,14 @@ function blochStart() {
     return;
   }
   bloch = new BlochSphere();
+  blochReadout();
 }
 class BlochSphere {
   constructor() {
     this.c = document.getElementById("bloch-canvas");
     this.ctx = this.c.getContext("2d");
-    this.th = thv() || 90;
-    this.ph = phv() || 0;
+    this.th = Number.isFinite(thv()) ? thv() : 90;
+    this.ph = Number.isFinite(phv()) ? phv() : 0;
     this.yaw = -0.7;
     this.pitch = 0.42;
     this.drag = false;

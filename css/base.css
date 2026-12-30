@@ -589,3 +589,30 @@ button[type="submit"].btn-p:hover {
 .gate-btn:active {
   transform: translateY(0) scale(0.975) !important;
 }
+
+/* In-flow tour control: preserve the existing narrator without covering page controls. */
+.qtr-tour-anchor:empty {
+  display: none;
+}
+.qtr-tour-anchor #qtr-tour-dock.qtr-tour-inline {
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 8px 0;
+  flex-wrap: wrap;
+  z-index: auto;
+}
+.qtr-reader-page {
+  background: var(--ink-950);
+}
+.qtr-reader-page #entropy-bg {
+  display: none !important;
+}
+.ux-language-note {
+  color: var(--text-2);
+  font-family: var(--fb);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}

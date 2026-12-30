@@ -252,7 +252,13 @@
         "quantro-lab.html",
         "verify-claims ile denetlenir",
       );
-      add("ULUSLARARASI", "8 Dil Tam Çeviri", i18n, "docs.html", "TR/EN/FR/ES/IT/RU/KO/AR");
+      add(
+        "ULUSLARARASI",
+        "8 Dil Sözlük Kapsamı",
+        null,
+        "docs.html",
+        "Sayfa bazlı çeviri ayrıca doğrulanmalı",
+      );
 
       strip.innerHTML = cards
         .map(

@@ -9,7 +9,7 @@
 
   const DICT = {
     tr: {
-      ribbon: "TÜRKİYE'NİN İLK HALKA AÇIK KUANTUM PAKETİ · MIT · v1.8",
+      ribbon: "KUANTUM VE ASTROFİZİK EĞİTİMİ · MIT",
       copy: "Kopyala",
       hudK1: "Derin Modüller",
       hudV1: "13 Enstrüman",
@@ -56,7 +56,7 @@
       compSummary: "OpenQASM 2.0 Çıktısını Göster",
     },
     en: {
-      ribbon: "TURKEY'S FIRST PUBLIC QUANTUM PACKAGE · MIT · v1.8",
+      ribbon: "QUANTUM AND ASTROPHYSICS EDUCATION · MIT",
       copy: "Copy",
       hudK1: "Deep Modules",
       hudV1: "13 Instruments",
@@ -105,12 +105,8 @@
   };
 
   function getLang() {
-    const l = (
-      window.LANG ||
-      localStorage.getItem("qlang") ||
-      document.documentElement.lang ||
-      "tr"
-    ).toLowerCase();
+    // Read the locale the core has actually applied, not a pending saved preference.
+    const l = (document.documentElement.lang || "tr").toLowerCase();
     return l.startsWith("tr") ? "tr" : "en";
   }
 
@@ -183,17 +179,9 @@
     setTxt(".qcomp-qasm-box summary", d.compSummary);
   }
 
-  // Hook into global toggleLang if present
+  // Core dispatches only after its locale has been applied (async dictionaries included).
+  document.addEventListener("quantro:language-change", applyCockpitI18n);
   function hookLang() {
-    if (typeof window.toggleLang === "function" && !window.toggleLang.__qwbHooked) {
-      const orig = window.toggleLang;
-      window.toggleLang = function () {
-        const res = orig.apply(this, arguments);
-        setTimeout(applyCockpitI18n, 120);
-        return res;
-      };
-      window.toggleLang.__qwbHooked = true;
-    }
     if (
       window.QWorkbench &&
       typeof window.QWorkbench.mount === "function" &&

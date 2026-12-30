@@ -427,6 +427,11 @@ if (window.THREE && document.getElementById("hero-canvas")) {
 /* ══ I18N (TR — fallback çekirdek) ══ */
 window.I18N = {
   tr: {
+    "ux.lab.desc":
+      "Kuantum ve astrofizik modellerini inceleyin; tarayıcıda simülasyonları deneyin. Canlı kaynak erişimi bağlantıya bağlıdır.",
+    "ux.lab.heading": "13 Laboratuvar Aracı",
+    "ux.lab.count": "Kuantum + astrofizik · eğitim ve simülasyon",
+    "ux.lab.locale": "Dil kapsamı kısmi; bazı teknik etiketler başka dilde kalabilir.",
     "nav.home": "← Ana Sayfa",
     "hero.ey": "Quantro Lab · Etkileşimli Araçlar · 13 Modül",
     "hero.desc":
@@ -673,7 +678,7 @@ function applyLang() {
   document.documentElement.lang = LANG;
   const btn = document.getElementById("langbtn");
   if (btn) btn.textContent = LANG === "tr" ? "TR" : LANG.toUpperCase();
-  btn.title = "Dil / Language / Langue / Idioma / Lingua / Язык";
+  if (btn) btn.title = "Dil / Language / Langue / Idioma / Lingua / Язык";
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.innerHTML = t(el.dataset.i18n);
   });
@@ -690,6 +695,7 @@ function applyLang() {
     const rej = qc.querySelector(".qc-reject");
     if (rej) rej.textContent = t("qc.reject");
   }
+  document.dispatchEvent(new CustomEvent("quantro:language-change", { detail: { lang: LANG } }));
 }
 function toggleLang() {
   const ns = LANGS_ORDER[(LANGS_ORDER.indexOf(LANG) + 1) % LANGS_ORDER.length];
@@ -701,7 +707,17 @@ function toggleLang() {
       if (window.gtag) gtag("event", "lab_lang_change", { lang: LANG });
     } catch (e) {}
   };
-  loadI18n(LANG).then(done).catch(done);
+  const requested = LANG;
+  loadI18n(requested)
+    .then(() => {
+      if (LANG === requested) done();
+    })
+    .catch(() => {
+      if (LANG === requested) {
+        LANG = "tr";
+        done();
+      }
+    });
 }
 
 /* ══ SHARED HELPERS ══ */
@@ -891,10 +907,20 @@ if ("serviceWorker" in navigator) {
 (function boot() {
   const _u = new URLSearchParams(location.search).get("lang");
   const saved = localStorage.getItem("qlang");
-  LANG = _u || (saved && I18N[saved] ? saved : "tr");
+  LANG = LANGS_ORDER.includes(_u) ? _u : LANGS_ORDER.includes(saved) ? saved : "tr";
   if (LANG === "tr") {
     applyLang();
     return;
   }
-  loadI18n(LANG).then(applyLang).catch(applyLang);
+  const requested = LANG;
+  loadI18n(requested)
+    .then(() => {
+      if (LANG === requested) applyLang();
+    })
+    .catch(() => {
+      if (LANG === requested) {
+        LANG = "tr";
+        applyLang();
+      }
+    });
 })();

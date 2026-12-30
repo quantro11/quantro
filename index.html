@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Quantro — Kuantum Mekaniği ve Astrofizik alanında ileri araştırmalar yürüten bağımsız ARGE merkezi."
+      content="Quantro Physics — 13 kuantum ve astrofizik modülüyle tarayıcıda etkileşimli deneyler ve açık kaynak simülasyon."
     />
     <meta name="theme-color" content="#0E0F12" />
-    <meta property="og:title" content="Quantro · ARGE Merkezi" />
+    <meta property="og:title" content="Quantro Physics | Kuantum ve Astrofizik Laboratuvarı" />
     <meta
       property="og:description"
-      content="Kuantum sınırında araştırma. Evrenin dokusunu anlama yolculuğu."
+      content="Kuantum devreleri ve fizik simülasyonlarını tarayıcıda keşfet."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -39,13 +39,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://quantro-1.vercel.app/img/og-quantro.png" />
-    <meta name="twitter:title" content="Quantro · ARGE Merkezi" />
+    <meta name="twitter:title" content="Quantro Physics | Kuantum ve Astrofizik Laboratuvarı" />
     <meta
       name="twitter:description"
-      content="Kuantum sınırında araştırma. Evrenin dokusunu anlama yolculuğu."
+      content="Kuantum devreleri ve fizik simülasyonlarını tarayıcıda keşfet."
     />
     <meta name="google-site-verification" content="6kVae3BCWZqzRghV6XfTETawe0JeVPFZ7KcPkiu6sIQ" />
-    <title>Quantro · ARGE Merkezi</title>
+    <title>Quantro Physics | Kuantum ve Astrofizik Laboratuvarı</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -165,7 +165,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="css/observatory.css" />
   </head>
-  <body>
+  <body class="qtr-home-page" data-ux-title-key="ux.home.documentTitle">
     <a href="#main-content" class="skip-link" data-i18n="skip">İçeriğe Geç</a>
 
     <!-- ══ CANLI KUANTUM TELEMETRİ BARI (ANU QRNG) ══ -->
@@ -173,13 +173,13 @@
       <div class="qtr-tel-inner">
         <div class="qtr-tel-left">
           <span class="qtr-tel-pulse"></span>
-          <span class="qtr-tel-label">ANU QRNG: <strong id="tel-status">CANLI VAKUM AKIŞI</strong></span>
+          <span class="qtr-tel-label">Rastgelelik: <strong id="tel-status">Henüz ölçülmedi</strong></span>
           <span class="qtr-tel-sep">|</span>
-          <span>Vakum: <strong id="tel-stream" class="qtr-mono">0x4F8A2B0E1C</strong></span>
+          <span>Son baytlar: <strong id="tel-stream" class="qtr-mono">—</strong></span>
           <span class="qtr-tel-sep">|</span>
-          <span>Entropi: <strong id="tel-entropy" class="qtr-mono">7.989 bits/B</strong></span>
+          <span>Entropi (ölçülmedi): <strong id="tel-entropy" class="qtr-mono">—</strong></span>
           <span class="qtr-tel-sep">|</span>
-          <span>Gecikme: <strong id="tel-latency" class="qtr-mono">38ms</strong></span>
+          <span>İstek süresi: <strong id="tel-latency" class="qtr-mono">—</strong></span>
         </div>
         <div class="qtr-tel-right">
           <button class="qtr-cmdk-btn" onclick="openCmdk()" aria-label="Arama Ctrl+K">
@@ -187,8 +187,8 @@
             <kbd>Ctrl+K</kbd>
           </button>
           <div class="qtr-lang-switch">
-            <button class="qtr-lang-btn active" data-lang="tr" onclick="setLangDirect('tr')">TR</button>
-            <button class="qtr-lang-btn" data-lang="en" onclick="setLangDirect('en')">EN</button>
+            <button class="qtr-lang-btn active" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true" onclick="setLangDirect('tr')">TR</button>
+            <button class="qtr-lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="false" onclick="setLangDirect('en')">EN</button>
           </div>
         </div>
       </div>
@@ -219,14 +219,14 @@
         <ul class="nav-links">
           <li><a href="hakkimizda.html" data-i18n="nav.about">Hakkımızda</a></li>
           <li><a href="basarilar.html" data-i18n="nav.achievements">Başarılarımız</a></li>
-          <li><a href="bilim.html">Sözlük</a></li>
+          <li><a href="bilim.html" data-i18n-text="nav.science">Sözlük</a></li>
           <li><a href="arastirma.html" data-i18n="nav.research">Araştırma</a></li>
           <li><a href="simulasyon.html" data-i18n="nav.sim">Simülasyon</a></li>
           <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
           <li><a href="quantro-lab.html" data-i18n="nav.lab">Lab</a></li>
-          <li><a href="classroom.html">Sınıf</a></li>
-          <li><a href="docs.html">Docs</a></li>
-          <li><a href="kurumsal.html">Kurumsal</a></li>
+          <li><a href="classroom.html" data-i18n-text="ux.nav.classroom">Sınıf</a></li>
+          <li><a href="docs.html" data-i18n-text="ux.nav.docs">Dokümanlar</a></li>
+          <li><a href="kurumsal.html" data-i18n-text="ux.nav.enterprise">Kurumsal</a></li>
         </ul>
         <div class="tubelight" id="tubelight">
           <span class="tubelight-glow" id="tlglow" aria-hidden="true"></span>
@@ -249,42 +249,22 @@
               <!-- Sol Kolon: Geliştirici Odaklı Başlık & Kurulum -->
               <div class="qtr-hero-text">
                 <div class="hero-eyebrow">
-                  <span>Open-Core Kuantum Eğitimi · Classroom + MIT SDK v1.0.0</span>
+                  <span data-i18n-text="ux.home.eyebrow">Ücretsiz web laboratuvarı · MIT açık kaynak</span>
                 </div>
                 <h1 class="hero-h1">
-                  <span>Kuantum Kodla.</span><br />
-                  <span class="outline">Doğrudan Terminalde ve Python'da.</span>
+                  <span data-i18n-text="ux.home.titleA">Kuantumu tarayıcında dene.</span><br />
+                  <span class="outline" data-i18n-text="ux.home.titleB">İlk deneyini şimdi yap.</span>
                 </h1>
-                <p class="hero-desc">
-                  MIT lisanslı çekirdek SDK ve 13 derin laboratuvar modülüyle öğrenciden araştırmacıya tek platform:
-                  canlı simülasyon, Python/OpenQASM dışa aktarımı, Quantro Classroom ödev takibi ve ANU vakum entropisi.
+                <p class="hero-desc" data-i18n-text="ux.home.desc">
+                  13 kuantum ve astrofizik modülü. Tarayıcıda simülasyonları keşfet; yöntem ve sonuçları incele. Canlı rastgelelik erişimi kaynağa bağlıdır.
                 </p>
 
-                <!-- Kopyalanabilir Kurulum Kutusu -->
-                <div class="qtr-install-box">
-                  <div class="qtr-install-tabs">
-                    <div>
-                      <button class="qtr-tab-btn active" onclick="switchInstallTab('pip')">pip (Python)</button>
-                      <button class="qtr-tab-btn" onclick="switchInstallTab('npm')">npm (Node.js)</button>
-                    </div>
-                    <span class="qtr-install-tag">v1.0.0 Stable</span>
-                  </div>
-                  <div class="qtr-install-cmd">
-                    <div>
-                      <span class="qtr-cmd-prompt">$</span>
-                      <code id="install-cmd-text">pip install quantro</code>
-                    </div>
-                    <button class="qtr-copy-btn" id="install-copy-btn" onclick="copyInstallCmd()">
-                      <span id="copy-btn-label">Kopyala</span>
-                    </button>
-                  </div>
-                </div>
-
                 <div class="hero-btns">
-                  <a href="#bento-section" class="btn-p">13 Modülü Keşfet</a>
-                  <a href="quantro-lab.html" class="btn-g">Web Playground (Lab) →</a>
-                  <a href="https://github.com/quantro11/quantro" target="_blank" rel="noopener" class="btn-g" style="border-color: rgba(255,255,255,0.15)">GitHub ↗</a>
+                  <a href="#qtr-observatory" class="btn-p" data-i18n-text="ux.home.firstCta">İlk deneyini yap →</a>
+                  <a href="ogretmen.html" class="btn-g" data-i18n-text="ux.home.teacherCta">Öğretmen kaynakları</a>
+                  <a href="docs.html" class="btn-g" data-i18n-text="ux.home.devCta">Geliştirici ve SDK</a>
                 </div>
+                <p class="hero-desc"><a href="#bento-section" data-i18n-text="ux.home.modulesCta">13 modülü keşfet</a> · <a href="https://github.com/quantro11/quantro" target="_blank" rel="noopener">GitHub ↗</a></p>
               </div>
 
               <!-- Sağ Kolon: Canlı Kubit / Bloch Simülatörü Widget'ı -->
@@ -343,13 +323,14 @@
         </div>
       </section>
             <!-- ══ CANLI RASATHANE PANELİ (ANU OSİLOSKOP + İLK KUANTUM ÖLÇÜMÜ + KANIT ŞERİDİ) ══ -->
+      <div class="qtr-tour-anchor" id="qtr-tour-anchor"><p class="ux-language-note" data-i18n-text="ux.locale.partial">Dil kapsamı: TR/EN ana gezinme ve başlıklar; bazı araçlar, teknik terimler ve içerikler farklı dilde kalabilir.</p></div>
       <section class="qobs-section" id="qtr-observatory" aria-label="Canlı Kuantum Rasathanesi">
         <div class="qobs-wrap">
           <div class="qobs-head">
             <div>
               <div class="qobs-eyebrow">Canlı Rasathane · Doğrulanabilir Telemetri</div>
-              <h2 class="qobs-h2">Gerçek vakum verisiyle çalışan açık laboratuvar</h2>
-              <p class="qobs-sub">Aşağıdaki osiloskop doğrudan <code>/api/anu</code> kuantum vakum kaynağını okur (erişim yoksa açıkça etiketlenmiş yerel Web Crypto CSPRNG yedeğine düşer). Hiçbir metrik sabit ya da uydurma değildir.</p>
+              <h2 class="qobs-h2">Canlı kaynak ve yerel eğitim simülasyonu</h2>
+              <p class="qobs-sub">Kaynak erişilebilir olduğunda baytlar alınır; yedek kullanılırsa türü ayrı gösterilir. Kısa örnek metrikleri kaynak entropisi garantisi değildir.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="quantro-lab.html" class="btn btn-p">13 Enstrümanlı Lab'a Geç →</a><a href="classroom.html" class="btn btn-g">Öğretmen &amp; Sınıf Paneli</a></div>
           </div>
@@ -389,7 +370,7 @@
                 </div>
               </div>
               <div style="font-family:var(--fm);font-size:11px;color:#a6a095;line-height:1.5">
-                Her ölçüm, <code>quantro.js</code> durum vektörü üzerinde canlı vakum baytıyla örneklenir; klasik kopyadan farklı olarak |01⟩ ve |10⟩ sonuçları kesinlikle imkânsızdır.
+                Bu simülasyon <code>quantro.js</code> durum vektöründen örnekler. İdeal Bell |Φ⁺⟩ durumunun Z bazında |01⟩ ve |10⟩ olasılıkları sıfırdır. Gerçek bir kuantum işlemci ölçümü değildir.
               </div>
             </div>
           </div>
@@ -425,10 +406,10 @@
       <!-- ══ 13-MODÜL BENTO GRID (Deep-Tech Vitrin & Kompakt Araçlar) ══ -->
       <section id="bento-section" class="qtr-bento-section">
         <div class="qtr-bento-head reveal">
-          <div class="qtr-bento-eyebrow">Açık Kaynak Modül Mimarisi · pip install quantro</div>
+          <div class="qtr-bento-eyebrow">Açık Kaynak Modül Mimarisi</div>
           <h2 class="qtr-bento-title">13 İnteraktif Kuantum &amp; Astrofizik Modülü</h2>
           <p class="qtr-bento-desc">
-            Her araç hem tarayıcıda canlı laboratuvar (Playground) olarak simüle edilir hem de resmi Python paketimizden doğrudan kodunuza aktarılabilir.
+            Tarayıcıda etkileşimli araçları deneyin. Örnek kod ve SDK kapsamını ilgili modülde ve dokümantasyonda inceleyin.
           </p>
         </div>
 
@@ -450,7 +431,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(1)">Model &amp; Matris ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-1" onclick="copyModCode(1)">Python</button>
-                <a href="quantro-lab.html#tb2" class="qtr-card-btn" style="border-color: rgba(209,146,92,0.4)">Lab'da Çalıştır →</a>
+                <a href="quantro-lab.html#mod-2" class="qtr-card-btn" style="border-color: rgba(209,146,92,0.4)">Lab'da Çalıştır →</a>
               </div>
             </div>
           </div>
@@ -472,7 +453,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(2)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-2" onclick="copyModCode(2)">Python</button>
-                <a href="quantro-lab.html#tb1" class="qtr-card-btn" style="border-color: rgba(209,146,92,0.4)">Lab'da Çalıştır →</a>
+                <a href="quantro-lab.html#mod-1" class="qtr-card-btn" style="border-color: rgba(209,146,92,0.4)">Lab'da Çalıştır →</a>
               </div>
             </div>
           </div>
@@ -494,7 +475,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(3)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-3" onclick="copyModCode(3)">Python</button>
-                <a href="quantro-lab.html#tb4" class="qtr-card-btn" style="border-color: rgba(209,146,92,0.4)">Lab'da Çalıştır →</a>
+                <a href="quantro-lab.html#mod-4" class="qtr-card-btn" style="border-color: rgba(209,146,92,0.4)">Lab'da Çalıştır →</a>
               </div>
             </div>
           </div>
@@ -514,7 +495,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(4)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-4" onclick="copyModCode(4)">Python</button>
-                <a href="quantro-lab.html#tb9" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-9" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -534,7 +515,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(5)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-5" onclick="copyModCode(5)">Python</button>
-                <a href="quantro-lab.html#tb5" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-5" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -554,7 +535,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(6)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-6" onclick="copyModCode(6)">Python</button>
-                <a href="quantro-lab.html#tb11" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-11" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -574,7 +555,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(7)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-7" onclick="copyModCode(7)">Python</button>
-                <a href="quantro-lab.html#tb12" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-12" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -594,7 +575,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(8)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-8" onclick="copyModCode(8)">Python</button>
-                <a href="quantro-lab.html#tb8" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-8" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -614,7 +595,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(9)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-9" onclick="copyModCode(9)">Python</button>
-                <a href="quantro-lab.html#tb10" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-10" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -634,7 +615,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(10)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-10" onclick="copyModCode(10)">Python</button>
-                <a href="quantro-lab.html#tb13" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-13" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -654,7 +635,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(11)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-11" onclick="copyModCode(11)">Python</button>
-                <a href="quantro-lab.html#tb6" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-6" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -674,7 +655,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(12)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-12" onclick="copyModCode(12)">Python</button>
-                <a href="quantro-lab.html#tb3" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-3" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -694,7 +675,7 @@
               <button class="qtr-card-btn" onclick="openModelModal(13)">Model ↗</button>
               <div style="display: flex; gap: 6px;">
                 <button class="qtr-card-btn" id="btn-mod-13" onclick="copyModCode(13)">Python</button>
-                <a href="quantro-lab.html#tb7" class="qtr-card-btn">Lab</a>
+                <a href="quantro-lab.html#mod-7" class="qtr-card-btn">Lab</a>
               </div>
             </div>
           </div>
@@ -925,7 +906,7 @@
     <footer>
       <div class="footer-inner">
         <a href="index.html" class="footer-logo">Q<span>U</span>ANTRO</a>
-        <span class="footer-founder">Kurucu · <a href="hakkimizda.html#founder" rel="author">Faruk Hilmi AKPINAR</a></span>
+        <span class="footer-founder"><span data-i18n-text="ux.footer.founder">Kurucu</span> · <a href="hakkimizda.html#founder" rel="author">Faruk Hilmi AKPINAR</a></span>
         <span class="footer-copy" data-i18n="ft.copy"
           >© <span id="fyear">2025</span> Quantro ARGE Merkezi · MIT Açık Kaynak</span
         >
@@ -1557,8 +1538,8 @@
             <span>Canlı Kuantum Laboratuvarı (Web Playground)</span>
             <span style="font-size: 10px; font-family: var(--fm);">GİT ↗</span>
           </div>
-          <div class="qtr-cmdk-item" onclick="copyInstallCmd(); closeCmdk();" style="color: var(--copper-300);">
-            <span>$ pip install quantro (Komutu Kopyala)</span>
+          <div class="qtr-cmdk-item" onclick="window.location.href='docs.html'" style="color: var(--copper-300);">
+            <span>SDK kaynak kurulumu ve dokümantasyon</span>
             <span style="font-size: 10px; font-family: var(--fm);">TERMINAL</span>
           </div>
         </div>

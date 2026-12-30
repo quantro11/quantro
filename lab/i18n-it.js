@@ -3,7 +3,7 @@ I18N["it"] = {
   "nav.home": "← Home",
   "hero.ey": "Quantro Lab · Strumenti Interattivi · 13 Moduli",
   "hero.desc":
-    "Sperimenta in prima persona meccanica quantistica e astrofisica. Il primo kit turco open source (MIT) quantistico + astrofisico.",
+    "Sperimenta in prima persona meccanica quantistica e astrofisica. Un kit open source (MIT) quantistico + astrofisico.",
   "hero.badge": "🇹🇷 Open source (MIT) · 13 strumenti · 8 lingue",
   "hero.scroll": "Esplora",
   "intro.h2": "13 Strumenti<br>Originali",

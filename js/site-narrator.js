@@ -36,7 +36,7 @@
           audioId: "home-0",
           sel: "nav .nl, header a, nav",
           badge: "QUANTRO · AR-GE MERKEZİ",
-          title: "Türkiye'nin İlk Halka Açık Kuantum Paketi",
+          title: "Açık Kaynak Kuantum Simülasyonu",
           text: "Quantro, Kayseri merkezli bağımsız bir Kuantum Mekaniği ve Astrofizik AR-GE platformudur. Tüm simülatörler ve Python/JS paketleri MIT lisansıyla açık kaynaktır.",
         },
         {
@@ -108,7 +108,7 @@
           audioId: "lab-0",
           sel: ".qlab-flagship-ribbon, #hero .hc",
           badge: "QUANTRO LAB · v1.8",
-          title: "Türkiye'nin İlk Halka Açık Kuantum Paketi",
+          title: "Açık Kaynak Kuantum Simülasyonu",
           text: "13 derin enstrümanı tek bir bilimsel kokpitte birleştiren açık kaynak (MIT) kuantum ve astrofizik laboratuvarına hoş geldiniz.",
         },
         {
@@ -568,7 +568,21 @@ color:#0b0a09;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2
     currentTarget = null;
   }
 
-  root.querySelector("#qt-start").addEventListener("click", startTour);
+  const startButton = root.querySelector("#qt-start");
+  startButton.addEventListener("click", startTour);
+  const inlineAnchor = document.getElementById("qtr-tour-anchor");
+  if (inlineAnchor) {
+    dock.classList.add("qtr-tour-inline");
+    inlineAnchor.appendChild(dock);
+  }
+  function syncTourLanguage() {
+    const tr = document.documentElement.lang.startsWith("tr");
+    startButton.lastElementChild.textContent = tr ? "Site Turu" : "Site tour";
+    startButton.setAttribute("aria-label", tr ? "Site tanıtım turunu başlat" : "Start site tour");
+    topBtn.setAttribute("aria-label", tr ? "Başa dön" : "Back to top");
+  }
+  syncTourLanguage();
+  document.addEventListener("quantro:language-change", syncTourLanguage);
   root.querySelector("#qtp-close").addEventListener("click", endTour);
   overlay.addEventListener("click", endTour);
 

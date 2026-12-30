@@ -60,6 +60,10 @@
   var coarse = window.matchMedia("(pointer: coarse)").matches;
 
   var host = document.body || document.documentElement;
+  if (host.classList.contains("qtr-reader-page")) {
+    window.__quantroEntropy = { mode: "reader", disabled: true };
+    return;
+  }
 
   /* Sayfada hero dalga canvas'ı (Three.js) varsa ikinci bir arka plan
      canvas'ı OLUŞTURMA: kaydırırken arka plan değişmesin, hero canvas'ı

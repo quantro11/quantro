@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="author" content="Faruk Hilmi AKPINAR" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Quantro Lab — İlk Türkçe, açık kaynak (MIT) kuantum + astrofizik araç seti: kuantum rastgelelik motoru (ANU), devre simülatörü, BB84 şifreleme, kara delik simülatörü ve daha fazlası.">
-<meta property="og:title" content="Quantro Lab — Kuantum Araçları">
-<meta property="og:description" content="İlk Türkçe, açık kaynak (MIT) kuantum + astrofizik araç seti. Kuantumu tarayıcında dene.">
+<meta name="description" content="Quantro Lab — Açık kaynak (MIT) kuantum + astrofizik araç seti: kuantum rastgelelik motoru (ANU), devre simülatörü, BB84 şifreleme, kara delik simülatörü ve daha fazlası.">
+<meta property="og:title" content="Kuantum Devreleri ve Fizik Simülasyonları | Quantro Lab">
+<meta property="og:description" content="Açık kaynak (MIT) kuantum + astrofizik araç seti. Kuantumu tarayıcında dene.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quantro-1.vercel.app/quantro-lab.html">
 <meta property="og:image" content="https://quantro-1.vercel.app/img/og-quantro.png">
@@ -14,8 +14,8 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Quantro Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quantro Lab — Kuantum Araçları">
-<meta name="twitter:description" content="İlk Türkçe, açık kaynak (MIT) kuantum + astrofizik araç seti. Kuantumu tarayıcında dene.">
+<meta name="twitter:title" content="Kuantum Devreleri ve Fizik Simülasyonları | Quantro Lab">
+<meta name="twitter:description" content="Açık kaynak (MIT) kuantum + astrofizik araç seti. Kuantumu tarayıcında dene.">
 <meta name="twitter:image" content="https://quantro-1.vercel.app/img/og-quantro.png">
 <link rel="alternate" type="application/rss+xml" title="Quantro Blog" href="https://quantro-1.vercel.app/feed.xml">
 <link rel="canonical" href="https://quantro-1.vercel.app/quantro-lab.html">
@@ -58,7 +58,7 @@
 <meta name="theme-color" content="#0b0c0e">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
-<title>Quantro Lab — Kuantum Araçları</title>
+<title>Kuantum Devreleri ve Fizik Simülasyonları | Quantro Lab</title>
 <!-- Google Analytics (GA4) — yalnızca kullanıcı onayı sonrası yüklenir (KVKK) -->
 <script>
 window.__qc={};
@@ -85,7 +85,7 @@ window.__qc={};
 <link rel="stylesheet" href="css/lab.css">
 <link rel="stylesheet" href="css/lab-workbench.css">
 </head>
-<body>
+<body class="qtr-lab-page">
 <a href="#hero" class="skip-link" data-i18n="skip">İçeriğe Geç</a>
 
 <div class="bg"><div class="bg-stars"></div><div class="bg-grid"></div><div class="bg-neb"></div></div>
@@ -93,7 +93,7 @@ window.__qc={};
 <!-- NAV -->
 <nav id="nav">
   <div class="ni">
-    <a href="index.html" class="nl">Q<em>U</em>ANTRO</a>
+    <a href="index.html" class="nl" aria-label="Quantro"><span class="qlab-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="9.4" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="14.2" ry="5.6" stroke="currentColor" stroke-width="1.25" opacity=".45" transform="rotate(-30 16 16)"/><circle cx="26.4" cy="9.6" r="2.2" fill="currentColor"/></svg></span><span>Quantro</span></a>
     <div style="display:flex;gap:10px;align-items:center">
       <a href="index.html" class="nb" data-i18n="nav.home">← Ana Sayfa</a>
       <button class="nb" id="langbtn" onclick="toggleLang()" style="background:none;cursor:pointer">EN</button>
@@ -103,25 +103,20 @@ window.__qc={};
 
 <!-- HERO -->
 <section id="hero">
-  <canvas id="hero-canvas"></canvas>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="hud hud-tl"></div><div class="hud hud-tr"></div>
   <div class="hud hud-bl"></div><div class="hud hud-br"></div>
   <div class="hero-content">
     <div class="hc">
       <div class="qlab-flagship-ribbon">
-        <span>TÜRKİYE'NİN İLK HALKA AÇIK KUANTUM PAKETİ · MIT · v1.8</span>
+        <span>KUANTUM VE ASTROFİZİK EĞİTİMİ · MIT</span>
       </div>
       <div class="hero-ey"><span data-i18n="hero.ey">Quantro Lab · Hesapsal Kuantum Kokpiti · 13 Derin Modül</span></div>
-      <h1 class="hero-h1">QUANTRO<br><span class="o">KUANTUM LAB</span></h1>
+      <h1 class="hero-h1">Quantro <span class="o">Lab</span></h1>
       <div class="hero-row">
-        <p class="hero-desc" data-i18n="hero.desc">Kuantum mekaniğini, kriptografiyi ve astrofiziği tarayıcıda gerçek vakum verileriyle deneyimleyin. Türkiye'nin ilk halka açık, açık kaynak (MIT) kuantum yazılım paketi ve etkileşimli araştırma laboratuvarı.</p>
+        <p class="hero-desc" data-i18n="ux.lab.desc">Kuantum ve astrofizik modellerini inceleyin; tarayıcıda simülasyonları deneyin. Canlı kaynak erişimi bağlantıya bağlıdır.</p>
         <div class="qlab-sdk-bar" id="qlab-sdk-bar">
-          <div class="qlab-sdk-tabs">
-            <button type="button" class="qlab-sdk-tab active" data-sdk-tab="pip">Python</button>
-            <button type="button" class="qlab-sdk-tab" data-sdk-tab="npm">Node / JS</button>
-          </div>
-          <code id="qlab-sdk-cmd">pip install quantro</code>
-          <button type="button" class="qlab-sdk-copy" id="qlab-sdk-copy">Kopyala</button>
+          <a href="docs.html" class="qlab-sdk-tab">SDK ve kaynak kurulumu →</a>
         </div>
       </div>
       <div class="qlab-hud-grid" aria-label="Laboratuvar Canlı Özeti">
@@ -155,8 +150,9 @@ window.__qc={};
 <div class="tools">
 <div class="tw">
   <div class="tools-intro">
-    <h2 data-i18n="intro.h2">13 Derin Kuantum Aracı</h2>
-    <span class="tools-count" data-i18n="intro.count">Türkiye'nin İlk Halka Açık (MIT) Kuantum + Astrofizik Paketi · Quantro ARGE</span>
+    <h2 data-i18n="ux.lab.heading">13 Laboratuvar Aracı</h2>
+    <span class="tools-count" data-i18n="ux.lab.count">Kuantum + astrofizik · eğitim ve simülasyon</span>
+    <p class="ux-language-note" data-i18n="ux.lab.locale">TR ve EN arayüzü kısmi; bazı teknik etiketler başka dilde kalabilir.</p>
   </div>
   <div class="lab-method-strip" role="note" aria-label="Deney türleri">
     <span class="lab-method-title">Deney türleri</span>
@@ -166,6 +162,7 @@ window.__qc={};
     <a href="docs.html#methodology" class="lab-method-link">Yöntemi incele →</a>
   </div>
 
+  <div class="qtr-tour-anchor" id="qtr-tour-anchor"></div>
   <!-- T1: QRNG -->
   <div class="tool-card">
     <div class="tool-header" onclick="tog(1)">
@@ -181,9 +178,9 @@ window.__qc={};
         <div class="qwave"></div>
       </div>
       <div class="qrng-ctrl">
-        <span class="qlbl" data-i18n="t1.min">Min</span><input class="qin" id="qmin" type="number" value="1">
-        <span class="qlbl" data-i18n="t1.max">Max</span><input class="qin" id="qmax" type="number" value="1000000">
-        <span class="qlbl" data-i18n="t1.src">Kaynak</span>
+        <label for="qmin" class="qlbl" data-i18n="t1.min">Min</label><input class="qin" id="qmin" type="number" value="1">
+        <label for="qmax" class="qlbl" data-i18n="t1.max">Max</label><input class="qin" id="qmax" type="number" value="1000000">
+        <label for="qsrc" class="qlbl" data-i18n="t1.src">Kaynak</label>
         <select class="qin" id="qsrc" style="width:auto">
           <option value="quantum" selected data-i18n="src.q">⚛ Gerçek Kuantum (ANU)</option>
           <option value="sim" data-i18n="src.s">◌ Simüle (Web Crypto)</option>
@@ -261,20 +258,20 @@ window.__qc={};
       <div class="univ-grid">
         <div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t3.h0">Hubble Sabiti H₀</span><strong id="h0v">67.4 km/s/Mpc</strong></div>
-            <input class="slider" type="range" id="h0" min="60" max="80" value="67.4" step="0.1" oninput="uU()">
+            <div class="param-lbl"><label for="h0" data-i18n="t3.h0">Hubble Sabiti H₀</label><strong id="h0v">67.4 km/s/Mpc</strong></div>
+            <input class="slider" type="range" id="h0" aria-describedby="h0v" min="60" max="80" value="67.4" step="0.1" oninput="uU()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t3.om">Madde Ωₘ</span><strong id="omv">0.315</strong></div>
-            <input class="slider" type="range" id="om" min="0.1" max="0.9" value="0.315" step="0.001" oninput="uU()">
+            <div class="param-lbl"><label for="om" data-i18n="t3.om">Madde Ωₘ</label><strong id="omv">0.315</strong></div>
+            <input class="slider" type="range" id="om" aria-describedby="omv" min="0.1" max="0.9" value="0.315" step="0.001" oninput="uU()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t3.ol">Karanlık Enerji ΩΛ</span><strong id="olv">0.685</strong></div>
-            <input class="slider" type="range" id="ol" min="0.1" max="0.9" value="0.685" step="0.001" oninput="uU()">
+            <div class="param-lbl"><label for="ol" data-i18n="t3.ol">Karanlık Enerji ΩΛ</label><strong id="olv">0.685</strong></div>
+            <input class="slider" type="range" id="ol" aria-describedby="olv" min="0.1" max="0.9" value="0.685" step="0.001" oninput="uU()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t3.orr">Radyasyon Ωᵣ</span><strong id="orv">0.00009</strong></div>
-            <input class="slider" type="range" id="orr" min="0.00001" max="0.001" value="0.00009" step="0.00001" oninput="uU()">
+            <div class="param-lbl"><label for="orr" data-i18n="t3.orr">Radyasyon Ωᵣ</label><strong id="orv">0.00009</strong></div>
+            <input class="slider" type="range" id="orr" aria-describedby="orv" min="0.00001" max="0.001" value="0.00009" step="0.00001" oninput="uU()">
           </div>
           <button class="btn btn-g" onclick="rU()" data-i18n="t3.planck">↺ Planck 2018 Değerleri</button>
           <div class="explain" style="margin-top:16px"><p data-i18n="t3.explain">Friedmann denklemi: <strong>H²(a) = H₀²(Ωᵣ/a⁴ + Ωₘ/a³ + ΩΛ)</strong> — 10.000 adımlı nümerik integral ile hesaplanır.</p></div>
@@ -348,7 +345,7 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(5)">
       <span class="tn">05</span>
-      <span class="tt" data-i18n="t5.title">Heisenberg Belirsizlik Görselleştiricisi</span>
+      <span class="tt" id="lab-title-5" data-i18n="t5.title">Heisenberg Belirsizlik Görselleştiricisi</span>
       <span class="tb-badge new" data-i18n="badge.new">Yeni</span>
       <span class="tg" id="tg5">+</span>
     </div>
@@ -356,18 +353,18 @@ window.__qc={};
       <div class="heis-wrap">
         <div class="heis-left">
           <div class="heis-param">
-            <div class="param-lbl"><span data-i18n="t5.dx">Konum Belirsizliği Δx</span><strong id="dxv">1.00</strong></div>
-            <input class="slider" type="range" id="dx" min="0.1" max="10" value="1" step="0.01" oninput="uH()">
+            <div class="param-lbl"><label for="dx" data-i18n="t5.dx">Konum Belirsizliği Δx</label><strong id="dxv">1.00</strong></div>
+            <input class="slider" type="range" id="dx" aria-describedby="dxv" min="0.1" max="10" value="1" step="0.01" oninput="uH()">
           </div>
           <div class="heis-canvas-wrap">
-            <canvas id="heis-canvas" data-export="heisenberg" width="400" height="200" style="width:100%;height:auto;display:block"></canvas>
+            <canvas id="heis-canvas" role="img" aria-labelledby="lab-title-5" aria-describedby="heis-text-result" data-export="heisenberg" width="400" height="200" style="width:100%;height:auto;display:block"></canvas>
           </div>
           <div class="explain" style="margin-top:12px">
             <p data-i18n="t5.explain"><strong>Heisenberg Belirsizlik İlkesi:</strong> Bir parçacığın konumunu ne kadar kesin bilirsek, momentumunu o kadar az bileceğiz. <strong>Δx · Δp ≥ ℏ/2</strong> — Bu bir ölçüm hatası değil, doğanın kendisidir.</p>
           </div>
         </div>
         <div>
-          <div class="heis-result">
+          <div class="heis-result" id="heis-text-result">
             <div class="heis-eq">Δx · Δp ≥ ℏ/2</div>
             <div class="heis-vals">
               <div class="hv-item"><div class="hv-val" id="hv-dx">1.00</div><div class="hv-lbl" data-i18n="t5.lbl.dx">Δx (konum)</div></div>
@@ -376,7 +373,7 @@ window.__qc={};
             </div>
             <div class="heis-status" id="heis-status" data-i18n="t5.status.ok" style="border-color:rgba(0,240,160,.3);color:var(--green)">✓ Belirsizlik ilkesi sağlanıyor</div>
           </div>
-          <canvas id="heis3d" class="canvas3d" style="margin-top:12px;height:200px"></canvas>
+          <canvas id="heis3d" role="img" aria-labelledby="lab-title-5" aria-describedby="heis-text-result" class="canvas3d" style="margin-top:12px;height:200px"></canvas>
           <div style="font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:6px" data-i18n="t5.phase3d">3D Faz Uzayı — Kaydır</div>
         </div>
       </div>
@@ -387,20 +384,20 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(6)">
       <span class="tn">06</span>
-      <span class="tt" data-i18n="t6.title">Kara Delik Fizik Simülatörü</span>
+      <span class="tt" id="lab-title-6" data-i18n="t6.title">Kara Delik Fizik Simülatörü</span>
       <span class="tb-badge new" data-i18n="badge.new">Yeni</span>
       <span class="tg" id="tg6">+</span>
     </div>
     <div class="tool-body" id="tb6">
       <div class="bh-ctrl">
-        <span class="qlbl" data-i18n="t6.mass">Kütle (Güneş kütlesi ×)</span>
+        <label for="bh-mass" class="qlbl" data-i18n="t6.mass">Kütle (Güneş kütlesi ×)</label>
         <input class="qin" id="bh-mass" type="number" value="10" min="1" max="1000000000" style="width:120px">
         <button class="btn btn-p" onclick="uBH()" data-i18n="t6.calc">Hesapla</button>
         <button class="btn btn-g" onclick="document.getElementById('bh-mass').value=4000000;uBH();" data-i18n="t6.sgra">Sgr A* (Samanyolu)</button>
         <button class="btn btn-g" onclick="document.getElementById('bh-mass').value=6500000000;uBH();" data-i18n="t6.m87">M87*</button>
       </div>
-      <canvas id="bh-canvas" data-export="kerr-black-hole" class="canvas3d" style="height:320px"></canvas>
-      <div class="bh-info">
+      <canvas id="bh-canvas" role="img" aria-labelledby="lab-title-6" aria-describedby="bh-text-result" data-export="kerr-black-hole" class="canvas3d" style="height:320px"></canvas>
+      <div class="bh-info" id="bh-text-result">
         <div class="bh-stat"><div class="bh-stat-val" id="bh-rs">—</div><div class="bh-stat-lbl" data-i18n="t6.rs">Schwarzschild Yarıçapı</div></div>
         <div class="bh-stat"><div class="bh-stat-val" id="bh-temp">—</div><div class="bh-stat-lbl" data-i18n="t6.temp">Hawking Sıcaklığı</div></div>
         <div class="bh-stat"><div class="bh-stat-val" id="bh-ent">—</div><div class="bh-stat-lbl" data-i18n="t6.entropy">Bekenstein Entropisi</div></div>
@@ -413,7 +410,7 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(7)">
       <span class="tn">07</span>
-      <span class="tt" data-i18n="t7.title">Kozmik Doppler Kayması Hesaplayıcı</span>
+      <span class="tt" id="lab-title-7" data-i18n="t7.title">Kozmik Doppler Kayması Hesaplayıcı</span>
       <span class="tb-badge new" data-i18n="badge.new">Yeni</span>
       <span class="tg" id="tg7">+</span>
     </div>
@@ -421,20 +418,20 @@ window.__qc={};
       <div class="dop-wrap">
         <div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t7.z">Kırmızıya Kayma z</span><strong id="zv">0.1</strong></div>
-            <input class="slider" type="range" id="zs" min="0" max="10" value="0.1" step="0.01" oninput="uD()">
+            <div class="param-lbl"><label for="zs" data-i18n="t7.z">Kırmızıya Kayma z</label><strong id="zv">0.1</strong></div>
+            <input class="slider" type="range" id="zs" aria-describedby="zv" min="0" max="10" value="0.1" step="0.01" oninput="uD()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t7.l0">Kaynak Dalga Boyu λ₀ (nm)</span><strong id="lv">656 nm</strong></div>
-            <input class="slider" type="range" id="ls" min="380" max="780" value="656" step="1" oninput="uD()">
+            <div class="param-lbl"><label for="ls" data-i18n="t7.l0">Kaynak Dalga Boyu λ₀ (nm)</label><strong id="lv">656 nm</strong></div>
+            <input class="slider" type="range" id="ls" aria-describedby="lv" min="380" max="780" value="656" step="1" oninput="uD()">
           </div>
           <div class="dop-canvas-wrap">
-            <canvas id="dop-canvas" data-export="doppler" width="400" height="160" style="width:100%;height:auto;display:block"></canvas>
+            <canvas id="dop-canvas" role="img" aria-labelledby="lab-title-7" aria-describedby="dop-text-result" data-export="doppler" width="400" height="160" style="width:100%;height:auto;display:block"></canvas>
           </div>
           <div class="explain" style="margin-top:12px"><p data-i18n="t7.explain">Kozmolojik kırmızıya kayma: <strong>z = (λ_obs - λ₀)/λ₀</strong>. Hubble yasası: <strong>v = H₀ · d</strong>. Evren genişledikçe uzak galaksilerden gelen ışık kırmızıya kayar.</p></div>
         </div>
         <div>
-          <div class="dop-result">
+          <div class="dop-result" id="dop-text-result">
             <div class="dop-val" id="dv">—<span> nm</span></div>
             <div class="dop-lbl" data-i18n="t7.obs.wl">Gözlemlenen Dalga Boyu</div>
             <div class="upd"><span class="upd-k" data-i18n="t7.velocity">Hız (v/c)</span><span class="upd-v" id="dvc">—</span></div>
@@ -483,25 +480,25 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(9)">
       <span class="tn">09</span>
-      <span class="tt" data-i18n="t9.title">Bloch Küresi</span>
+      <span class="tt" id="lab-title-9" data-i18n="t9.title">Bloch Küresi</span>
       <span class="tb-badge new">New · v1.1</span>
       <span class="tg" id="tg9">+</span>
     </div>
     <div class="tool-body" id="tb9">
       <div class="bloch-grid">
         <div>
-          <div class="bloch-canvas-wrap"><canvas id="bloch-canvas" data-export="bloch-sphere" class="bloch-canvas"></canvas></div>
+          <div class="bloch-canvas-wrap"><canvas id="bloch-canvas" role="img" aria-labelledby="lab-title-9" aria-describedby="bloch-readout" data-export="bloch-sphere" class="bloch-canvas"></canvas></div>
           <div class="explain"><p data-i18n="t9.explain">Bloch küresi bir kübitin durumunu birim küre üzerinde gösterir. <strong>Kuzey kutup |0⟩</strong>, <strong>güney kutup |1⟩</strong>, ekvator saf süperpozisyonlardır (|+⟩, |−⟩, |+i⟩, |−i⟩). θ/φ kaydırıcıları veya ön ayar butonlarıyla durumu değiştirin; küreyi sürükleyerek görünümü döndürebilirsiniz.</p></div>
         </div>
         <div>
           <div class="bloch-sliders">
             <div class="param-item">
-              <div class="param-lbl"><span data-i18n="t9.theta">θ (zenit)</span><strong id="bloch-theta">90°</strong></div>
-              <input class="slider" id="bloch-th" type="range" min="0" max="180" value="90" oninput="blochSet(this.value,phv())">
+              <div class="param-lbl"><label for="bloch-th" data-i18n="t9.theta">θ (zenit)</label><strong id="bloch-theta">90°</strong></div>
+              <input class="slider" id="bloch-th" aria-describedby="bloch-theta" type="range" min="0" max="180" value="90" oninput="blochSet(this.value,phv())">
             </div>
             <div class="param-item">
-              <div class="param-lbl"><span data-i18n="t9.phi">φ (azimut)</span><strong id="bloch-phi">0°</strong></div>
-              <input class="slider" id="bloch-ph" type="range" min="0" max="360" value="0" oninput="blochSet(thv(),this.value)">
+              <div class="param-lbl"><label for="bloch-ph" data-i18n="t9.phi">φ (azimut)</label><strong id="bloch-phi">0°</strong></div>
+              <input class="slider" id="bloch-ph" aria-describedby="bloch-phi" type="range" min="0" max="360" value="0" oninput="blochSet(thv(),this.value)">
             </div>
           </div>
           <div class="bloch-presets">
@@ -522,20 +519,20 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(10)">
       <span class="tn">10</span>
-      <span class="tt" data-i18n="t10.title">Schrödinger'in Kedisi</span>
+      <span class="tt" id="lab-title-10" data-i18n="t10.title">Schrödinger'in Kedisi</span>
       <span class="tb-badge new">New · v1.2</span>
       <span class="tg" id="tg10">+</span>
     </div>
     <div class="tool-body" id="tb10">
       <div class="cat-grid">
         <div>
-          <div class="cat-canvas-wrap"><canvas id="cat-canvas" data-export="schrodinger-cat" class="cat-canvas"></canvas></div>
+          <div class="cat-canvas-wrap"><canvas id="cat-canvas" role="img" aria-labelledby="lab-title-10" aria-describedby="cat-log" data-export="schrodinger-cat" class="cat-canvas"></canvas></div>
           <div class="cat-log" id="cat-log"><span data-i18n="t10.log.ready">Hazır — kutuyu kapatın ve açın.</span></div>
         </div>
         <div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t10.p">Bozunma Olasılığı p</span><strong id="cat-pv">50%</strong></div>
-            <input class="slider" type="range" id="cat-ps" min="0" max="95" value="50" step="1" oninput="catSetP()">
+            <div class="param-lbl"><label for="cat-ps" data-i18n="t10.p">Bozunma Olasılığı p</label><strong id="cat-pv">50%</strong></div>
+            <input class="slider" type="range" id="cat-ps" aria-describedby="cat-pv" min="0" max="95" value="50" step="1" oninput="catSetP()">
           </div>
           <div class="cat-btns">
             <button class="btn btn-p" onclick="catOpen()" id="cat-go" data-i18n="t10.open">🐱 Kutuyu Aç</button>
@@ -554,14 +551,14 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(11)">
       <span class="tn">11</span>
-      <span class="tt" data-i18n="t11.title">Kuantum Tünelleme</span>
+      <span class="tt" id="lab-title-11" data-i18n="t11.title">Kuantum Tünelleme</span>
       <span class="tb-badge new">New · v1.2</span>
       <span class="tg" id="tg11">+</span>
     </div>
     <div class="tool-body" id="tb11">
       <div class="tun-grid">
         <div>
-          <div class="tun-canvas-wrap"><canvas id="tun-canvas" data-export="tunneling" class="tun-canvas"></canvas></div>
+          <div class="tun-canvas-wrap"><canvas id="tun-canvas" role="img" aria-labelledby="lab-title-11" aria-describedby="tun-tv tun-ro" data-export="tunneling" class="tun-canvas"></canvas></div>
           <div class="tun-res">
             <div class="tun-t" id="tun-tv">—</div>
             <div class="tun-lbl" data-i18n="t11.t">İletim Olasılığı (T)</div>
@@ -574,16 +571,16 @@ window.__qc={};
         </div>
         <div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t11.energy">Parçacık Enerjisi E</span><strong id="tun-ev">2.0 eV</strong></div>
-            <input class="slider" type="range" id="tun-es" min="0" max="400" value="200" step="1" oninput="tunCalc()">
+            <div class="param-lbl"><label for="tun-es" data-i18n="t11.energy">Parçacık Enerjisi E</label><strong id="tun-ev">2.0 eV</strong></div>
+            <input class="slider" type="range" id="tun-es" aria-describedby="tun-ev" min="0" max="400" value="200" step="1" oninput="tunCalc()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t11.barrier">Engel Yüksekliği V₀</span><strong id="tun-bv">4.0 eV</strong></div>
-            <input class="slider" type="range" id="tun-bs" min="1" max="600" value="400" step="1" oninput="tunCalc()">
+            <div class="param-lbl"><label for="tun-bs" data-i18n="t11.barrier">Engel Yüksekliği V₀</label><strong id="tun-bv">4.0 eV</strong></div>
+            <input class="slider" type="range" id="tun-bs" aria-describedby="tun-bv" min="1" max="600" value="400" step="1" oninput="tunCalc()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t11.width">Engel Kalınlığı a</span><strong id="tun-wv">0.50 nm</strong></div>
-            <input class="slider" type="range" id="tun-ws" min="1" max="100" value="50" step="1" oninput="tunCalc()">
+            <div class="param-lbl"><label for="tun-ws" data-i18n="t11.width">Engel Kalınlığı a</label><strong id="tun-wv">0.50 nm</strong></div>
+            <input class="slider" type="range" id="tun-ws" aria-describedby="tun-wv" min="1" max="100" value="50" step="1" oninput="tunCalc()">
           </div>
           <div class="cat-readout" id="tun-ro">κ = <b id="tun-kv">—</b><br>R = <b id="tun-rv">—</b></div>
           <div class="explain" style="margin-top:16px"><p data-i18n="t11.explain">Kuantum mekaniğinde bir parçacık, enerjisinden büyük bir engelle karşılaştığında <strong>duvarı delebilir</strong> — buna tünelleme denir. Klasik fizik bunu yasaklar; kuantum dünyasında dalga fonksiyonunun kuyruğu engelin içine sızar: <strong>T ≈ exp(−2κa)</strong>. Güneş'in çekirdeğindeki füzyon, flash bellek yazma ve STM mikroskobu hep tünellemeye dayanır.</p></div>
@@ -596,20 +593,20 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(12)">
       <span class="tn">12</span>
-      <span class="tt" data-i18n="t12.title">Çift Yarık Deneyi</span>
+      <span class="tt" id="lab-title-12" data-i18n="t12.title">Çift Yarık Deneyi</span>
       <span class="tb-badge new">New · v1.3</span>
       <span class="tg" id="tg12">+</span>
     </div>
     <div class="tool-body" id="tb12">
       <div class="ds-wrap">
         <div class="ds-canvas-wrap">
-          <canvas id="ds-canvas" data-export="double-slit" class="ds-canvas"></canvas>
+          <canvas id="ds-canvas" role="img" aria-labelledby="lab-title-12" aria-describedby="ds-count" data-export="double-slit" class="ds-canvas"></canvas>
           <div class="ds-stat" id="ds-stat"></div>
           <div class="ds-count" id="ds-count"><b id="ds-cv">0</b> / <b id="ds-nv">200</b></div>
         </div>
         <div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t12.particles">Parçacık Sayısı</span></div>
+            <div class="param-lbl"><label for="ds-n" data-i18n="t12.particles">Parçacık Sayısı</label></div>
             <select id="ds-n" onchange="dsFire()" style="width:100%;background:var(--deep);color:var(--text);font-family:var(--fm);font-size:12px;border:1px solid rgba(0,200,240,.15);padding:10px;cursor:pointer">
               <option value="1">1</option>
               <option value="20">20</option>
@@ -619,19 +616,19 @@ window.__qc={};
             </select>
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t12.slit">Yarık Genişliği a</span><strong id="ds-av">—</strong></div>
-            <input class="slider" type="range" id="ds-slit" min="5" max="30" value="10" step="1" oninput="dsSet()">
+            <div class="param-lbl"><label for="ds-slit" data-i18n="t12.slit">Yarık Genişliği a</label><strong id="ds-av">—</strong></div>
+            <input class="slider" type="range" id="ds-slit" aria-describedby="ds-av" min="5" max="30" value="10" step="1" oninput="dsSet()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t12.sep">Yarık Aralığı d</span><strong id="ds-dv">—</strong></div>
-            <input class="slider" type="range" id="ds-sep" min="20" max="120" value="45" step="1" oninput="dsSet()">
+            <div class="param-lbl"><label for="ds-sep" data-i18n="t12.sep">Yarık Aralığı d</label><strong id="ds-dv">—</strong></div>
+            <input class="slider" type="range" id="ds-sep" aria-describedby="ds-dv" min="20" max="120" value="45" step="1" oninput="dsSet()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t12.wave">Dalga Boyu λ</span><strong id="ds-lv">—</strong></div>
-            <input class="slider" type="range" id="ds-wave" min="3" max="12" value="6" step="1" oninput="dsSet()">
+            <div class="param-lbl"><label for="ds-wave" data-i18n="t12.wave">Dalga Boyu λ</label><strong id="ds-lv">—</strong></div>
+            <input class="slider" type="range" id="ds-wave" aria-describedby="ds-lv" min="3" max="12" value="6" step="1" oninput="dsSet()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t12.speed">Fırlatma Hızı</span></div>
+            <div class="param-lbl"><label for="ds-speed" data-i18n="t12.speed">Fırlatma Hızı</label></div>
             <input class="slider" type="range" id="ds-speed" min="4" max="80" value="16" step="1">
           </div>
           <div class="ds-which">
@@ -651,23 +648,23 @@ window.__qc={};
   <div class="tool-card">
     <div class="tool-header" onclick="tog(13)">
       <span class="tn">13</span>
-      <span class="tt" data-i18n="t13.title">Kuantum Yürüyüşü</span>
+      <span class="tt" id="lab-title-13" data-i18n="t13.title">Kuantum Yürüyüşü</span>
       <span class="tb-badge new">New · v1.0</span>
       <span class="tg" id="tg13">+</span>
     </div>
     <div class="tool-body" id="tb13">
       <div class="qw-grid">
         <div class="qw-canvas-wrap">
-          <canvas id="qw-canvas" data-export="quantum-walk" class="qw-canvas"></canvas>
+          <canvas id="qw-canvas" role="img" aria-labelledby="lab-title-13" aria-describedby="qw-sv qw-bv" data-export="quantum-walk" class="qw-canvas"></canvas>
         </div>
         <div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t13.steps">Adım Sayısı N</span><strong id="qw-sv">60</strong></div>
-            <input class="slider" type="range" id="qw-steps" min="5" max="160" value="60" step="1" oninput="qwSet()">
+            <div class="param-lbl"><label for="qw-steps" data-i18n="t13.steps">Adım Sayısı N</label><strong id="qw-sv">60</strong></div>
+            <input class="slider" type="range" id="qw-steps" aria-describedby="qw-sv" min="5" max="160" value="60" step="1" oninput="qwSet()">
           </div>
           <div class="param-item">
-            <div class="param-lbl"><span data-i18n="t13.bias">Yazı Olasılığı p</span><strong id="qw-bv">0.50</strong></div>
-            <input class="slider" type="range" id="qw-bias" min="10" max="90" value="50" step="1" oninput="qwSet()">
+            <div class="param-lbl"><label for="qw-bias" data-i18n="t13.bias">Yazı Olasılığı p</label><strong id="qw-bv">0.50</strong></div>
+            <input class="slider" type="range" id="qw-bias" aria-describedby="qw-bv" min="10" max="90" value="50" step="1" oninput="qwSet()">
           </div>
           <div class="param-item">
             <label class="ds-check"><input type="checkbox" id="qw-observe" onchange="qwSet()"><span data-i18n="t13.observe">Her adımda gözlemle (çökert)</span></label>

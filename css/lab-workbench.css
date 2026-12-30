@@ -1744,3 +1744,120 @@ body.qlab-cb .qcomp-fid-badge {
   border-color: #56b4e9;
   color: #b7e2fa;
 }
+
+/* Workbench comes first. Decorative title is intentionally smaller than the instrument panel. */
+.qtr-lab-page #hero {
+  min-height: 0 !important;
+  padding: clamp(88px, 8vw, 108px) 0 28px;
+}
+.qtr-lab-page #hero .hero-content {
+  position: relative;
+  inset: auto;
+  padding-bottom: 0;
+}
+.qtr-lab-page .hero-h1 {
+  font-family: var(--fb);
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.qtr-lab-page .hero-desc {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.qtr-lab-page .hero-row {
+  align-items: center;
+  gap: 16px;
+}
+.qtr-lab-page .qlab-hud-grid {
+  margin-top: 18px;
+}
+.qtr-lab-page .qlab-hud-card {
+  padding: 10px 14px;
+}
+.qtr-lab-page .tools-intro {
+  padding: 28px 0 18px;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.qtr-lab-page .tools-intro h2 {
+  font-family: var(--fb);
+  font-size: clamp(25px, 3.2vw, 36px);
+}
+.qtr-lab-page .tools-intro .ux-language-note {
+  flex-basis: 100%;
+}
+.qtr-lab-page .nl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fb);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.qtr-lab-page .qlab-brand-mark {
+  width: 26px;
+  height: 26px;
+  color: var(--copper-400);
+}
+.qtr-lab-page .qlab-brand-mark svg {
+  width: 100%;
+  height: 100%;
+}
+.qtr-lab-page .qdock-info strong,
+.qtr-lab-page .qstage-btn,
+.qtr-lab-page .qwb-btn,
+.qtr-lab-page .qwb-tab {
+  font-size: 13px;
+}
+.qtr-lab-page .qdock-info small,
+.qtr-lab-page .qdock-num,
+.qtr-lab-page .qdock-prog,
+.qtr-lab-page .qdock-ey,
+.qtr-lab-page .qdock-cat,
+.qtr-lab-page .qlab-hud-k {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.qtr-lab-page .qdock-cat.active,
+.qtr-lab-page .qdock-item.active .qdock-num {
+  color: var(--ql-copper-hi);
+}
+.qtr-lab-page .explain p {
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.qtr-lab-page .lab-method-strip {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.qtr-lab-page .lab-method-strip .lab-method {
+  color: var(--text-2);
+}
+.qtr-lab-page #qtr-tour-anchor {
+  margin: 0 0 10px;
+}
+body.qlab-embed #qtr-tour-anchor {
+  display: none !important;
+}
+@media (max-width: 540px) {
+  .qtr-lab-page .qlab-hud-card {
+    padding: 8px 10px;
+  }
+  .qtr-lab-page .qlab-hud-v {
+    font-size: 16px;
+  }
+  .qtr-lab-page .qlab-flagship-ribbon {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+.qtr-lab-page #hero .scroll-ind {
+  display: none;
+}
+.qtr-lab-page .hero-h1 .o {
+  margin-left: 0;
+}

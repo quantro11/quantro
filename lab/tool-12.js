@@ -26,6 +26,8 @@ var ds = {
   tx: 0,
   ty: 0,
   spawnSlit: 0,
+  generation: 0,
+  timer: null,
 };
 function dsGet(id) {
   return document.getElementById(id);
@@ -105,19 +107,27 @@ function dsSample(cdf) {
 async function dsFire() {
   if (!ds.cv) dsStart();
   if (!ds.cv) return;
-  dsRead();
-  ds.shots = 0;
+  dsReset();
+  const generation = ds.generation;
   ds.pi = 0;
+  let pool = null;
   try {
-    ds.pool = await Qrng.bytes(Math.min(ds.total * 4, 512));
+    pool = await Qrng.bytes(Math.min(ds.total * 4, 512));
   } catch (e) {
-    ds.pool = null;
+    pool = null;
   }
+  if (generation !== ds.generation) return;
+  ds.pool = pool;
   dsDraw();
   dsLaunch();
 }
 function dsReset() {
   if (!ds.cv) dsStart();
+  ds.generation++;
+  clearTimeout(ds.timer);
+  ds.timer = null;
+  ds.flying = false;
+  ds.pool = null;
   ds.bins = new Array(ds.NB).fill(0);
   ds.shots = 0;
   if (dsGet("ds-cv")) dsGet("ds-cv").textContent = 0;
@@ -182,7 +192,7 @@ function dsTick(now) {
     if (p >= 1) {
       const bi = Math.max(
         0,
-        Math.min(ds.NB - 1, Math.round((ds.ty - ds.y0) / ((ds.y1 - ds.y0) / ds.NB))),
+        Math.min(ds.NB - 1, Math.floor((ds.ty - ds.y0) / ((ds.y1 - ds.y0) / ds.NB))),
       );
       ds.bins[bi]++;
       ds.cx.fillStyle = "#00e5ff";
@@ -195,7 +205,10 @@ function dsTick(now) {
       ds.flying = false;
       const el = dsGet("ds-cv");
       if (el) el.textContent = ds.shots;
-      setTimeout(dsLaunchNext, ds.cd);
+      const generation = ds.generation;
+      ds.timer = setTimeout(() => {
+        if (generation === ds.generation) dsLaunchNext();
+      }, ds.cd);
     }
   }
   dsDrawHist();
@@ -290,6 +303,5 @@ function dsDrawHist() {
 function dsSet() {
   if (!ds.cv) dsStart();
   if (!ds.cv) return;
-  dsRead();
-  dsDraw();
+  dsReset();
 }

@@ -1,9 +1,14 @@
 window.I18N = window.I18N || {};
 I18N["tr"] = {
+  "ux.lab.desc":
+    "Kuantum ve astrofizik modellerini inceleyin; tarayıcıda simülasyonları deneyin. Canlı kaynak erişimi bağlantıya bağlıdır.",
+  "ux.lab.heading": "13 Laboratuvar Aracı",
+  "ux.lab.count": "Kuantum + astrofizik · eğitim ve simülasyon",
+  "ux.lab.locale": "Dil kapsamı kısmi; bazı teknik etiketler başka dilde kalabilir.",
   "nav.home": "← Ana Sayfa",
   "hero.ey": "Quantro Lab · Etkileşimli Araçlar · 13 Modül",
   "hero.desc":
-    "Kuantum mekaniğini ve astrofiziki bizzat deneyimleyin. İlk Türkçe, açık kaynak (MIT) kuantum + astrofizik araç seti.",
+    "Kuantum mekaniğini ve astrofiziki bizzat deneyimleyin. Açık kaynak (MIT) kuantum + astrofizik araç seti.",
   "hero.badge": "🇹🇷 Açık Kaynak (MIT) · 13 Araç · 8 Dil",
   "hero.scroll": "Keşfet",
   "intro.h2": "13 Özgün Araç",

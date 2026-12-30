@@ -2907,3 +2907,111 @@ footer {
     max-width: 55vw;
   }
 }
+
+/* Product-first homepage: compact editorial hierarchy, flexible columns, no dock overlap. */
+.qtr-home-page #hero {
+  min-height: 0;
+  padding-bottom: clamp(24px, 4vw, 56px);
+}
+.qtr-home-page #hero .hero-content {
+  padding-bottom: 0;
+}
+.qtr-home-page .qtr-hero-container {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  margin-top: 12px;
+}
+.qtr-home-page .qtr-hero-text,
+.qtr-home-page .qtr-hero-widget {
+  min-width: 0;
+}
+.qtr-home-page .hero-h1 {
+  font-size: clamp(32px, 4.45vw, 68px);
+  line-height: 1.09;
+  max-width: none;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.qtr-home-page .hero-desc {
+  color: var(--text-2);
+  font-weight: 400;
+  opacity: 1;
+  line-height: 1.65;
+}
+.qtr-home-page #qtr-tour-anchor {
+  position: relative;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 0 clamp(24px, 3vw, 40px);
+}
+.qtr-reader-page .page-head,
+.qtr-reader-page .docs {
+  background: var(--ink-950);
+}
+.qtr-reader-page .page-head .ph-sub,
+.qtr-reader-page .sec-sub,
+.qtr-reader-page .pi-desc {
+  color: var(--text-2);
+  opacity: 1;
+}
+.qtr-reader-page .docs pre {
+  overflow-x: auto;
+}
+@media (max-width: 992px) {
+  .qtr-home-page .qtr-hero-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .qtr-home-page .hero-h1 {
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+  .qtr-home-page .hero-eyebrow {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+.qtr-reader-page .ux-docs-language {
+  padding-top: 16px;
+}
+.qtr-reader-page .ach-card a {
+  display: inline-block;
+  color: var(--copper-300);
+  margin-top: 14px;
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+.qtr-home-page #qtr-tour-anchor .ux-language-note {
+  padding: 8px 0 0;
+}
+
+/* Local SDK disclosure remains in the normal reading order after primary CTAs. */
+.qtr-home-page .qtr-source-details {
+  margin-top: 18px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.qtr-home-page .qtr-source-details summary {
+  cursor: pointer;
+  color: var(--text-1);
+  padding: 10px 0;
+  line-height: 1.5;
+}
+.qtr-home-page .qtr-source-details summary:focus-visible {
+  outline: 2px solid var(--copper-300);
+  outline-offset: 4px;
+}
+.qtr-home-page .qtr-source-details pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.qtr-home-page #qtr-tour-anchor {
+  z-index: 1;
+}
+.qtr-home-page #hero .scroll-ind {
+  display: none;
+}
