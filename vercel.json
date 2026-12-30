@@ -89,5 +89,6 @@
       "memory": 1024,
       "maxDuration": 60
     }
-  }
+  },
+  "git": { "deploymentEnabled": { "review-20261230-benign": false } }
 }
