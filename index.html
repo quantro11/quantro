@@ -261,10 +261,8 @@
 
                 <div class="hero-btns">
                   <a href="#qtr-observatory" class="btn-p" data-i18n-text="ux.home.firstCta">İlk deneyini yap →</a>
-                  <a href="ogretmen.html" class="btn-g" data-i18n-text="ux.home.teacherCta">Öğretmen kaynakları</a>
-                  <a href="docs.html" class="btn-g" data-i18n-text="ux.home.devCta">Geliştirici ve SDK</a>
                 </div>
-                <p class="hero-desc"><a href="#bento-section" data-i18n-text="ux.home.modulesCta">13 modülü keşfet</a> · <a href="https://github.com/quantro11/quantro" target="_blank" rel="noopener">GitHub ↗</a></p>
+
               </div>
 
               <!-- Sağ Kolon: Canlı Kubit / Bloch Simülatörü Widget'ı -->
@@ -324,6 +322,56 @@
       </section>
             <!-- ══ CANLI RASATHANE PANELİ (ANU OSİLOSKOP + İLK KUANTUM ÖLÇÜMÜ + KANIT ŞERİDİ) ══ -->
       <div class="qtr-tour-anchor" id="qtr-tour-anchor"><p class="ux-language-note" data-i18n-text="ux.locale.partial">Dil kapsamı: TR/EN ana gezinme ve başlıklar; bazı araçlar, teknik terimler ve içerikler farklı dilde kalabilir.</p></div>
+      <!-- ══ QUANTRO WORKSPACES — role-based access, static and keyboard accessible ══ -->
+      <section id="qtr-workspaces" class="qtr-workspaces" aria-labelledby="qtr-workspaces-title">
+        <div class="qtr-ws-head">
+          <div>
+            <p class="qtr-ws-kicker"><span aria-hidden="true" class="qtr-ws-dot"></span><span data-i18n-text="ux.workspace.kicker">QUANTRO EKOSİSTEMİ</span></p>
+            <h2 id="qtr-workspaces-title" data-i18n-text="ux.workspace.title">Kendi çalışma alanını seç.</h2>
+          </div>
+          <p data-i18n-text="ux.workspace.desc">Tek bir bilim platformu. Keşfetmek, öğretmek veya geliştirmek için üç ayrı yol.</p>
+        </div>
+        <div class="qtr-ws-grid">
+          <article class="qtr-ws-card qtr-ws-featured">
+            <div class="qtr-ws-card-top">
+              <span class="qtr-ws-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="4" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.25" transform="rotate(-38 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.25" transform="rotate(38 20 20)"/><circle cx="32" cy="11" r="2" fill="currentColor"/></svg>
+              </span>
+              <span class="qtr-ws-index">01 / LAB</span>
+            </div>
+            <p class="qtr-ws-tag" data-i18n-text="ux.workspace.labTag">DENEY VE SİMÜLASYON</p>
+            <h3 data-i18n-text="ux.workspace.labTitle">Bilimi keşfet</h3>
+            <p class="qtr-ws-description" data-i18n-text="ux.workspace.labDesc">Kuantum ve astrofizik modellerini tarayıcında incele. 13 etkileşimli araç, tek laboratuvar.</p>
+            <a class="qtr-ws-link" href="#bento-section"><span data-i18n-text="ux.home.modulesCta">13 modülü keşfet</span><span class="qtr-ws-arrow" aria-hidden="true">↗</span></a>
+          </article>
+          <article class="qtr-ws-card">
+            <div class="qtr-ws-card-top">
+              <span class="qtr-ws-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 20 5l16 8-16 8L4 13Z"/><path d="M11 17v10c4 4 14 4 18 0V17M35 14v13"/><circle cx="35" cy="29" r="2"/><path d="M10 34h20"/></svg>
+              </span>
+              <span class="qtr-ws-index">02 / EDU</span>
+            </div>
+            <p class="qtr-ws-tag" data-i18n-text="ux.workspace.eduTag">EĞİTİM VE ÖĞRETİM</p>
+            <h3 data-i18n-text="ux.workspace.eduTitle">Sınıfında bilim</h3>
+            <p class="qtr-ws-description" data-i18n-text="ux.workspace.eduDesc">Ders kaynaklarını, eğitim araçlarını ve sınıf çalışma alanını tek noktadan keşfet.</p>
+            <a class="qtr-ws-link" href="ogretmen.html"><span data-i18n-text="ux.home.teacherCta">Öğretmen kaynakları</span><span class="qtr-ws-arrow" aria-hidden="true">↗</span></a>
+            <a class="qtr-ws-secondary" href="classroom.html" data-i18n-text="ux.workspace.classroom">Sınıf paneli →</a>
+          </article>
+          <article class="qtr-ws-card">
+            <div class="qtr-ws-card-top">
+              <span class="qtr-ws-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="33" height="26" rx="3"/><path d="M4 13h32M11 20l-4 4 4 4m18-8 4 4-4 4m-6-9-6 10"/><path d="M8 10h.01m4 0h.01m4 0h.01"/></svg>
+              </span>
+              <span class="qtr-ws-index">03 / DEV</span>
+            </div>
+            <p class="qtr-ws-tag" data-i18n-text="ux.workspace.devTag">AÇIK KAYNAK GELİŞTİRME</p>
+            <h3 data-i18n-text="ux.workspace.devTitle">Quantro ile geliştir</h3>
+            <p class="qtr-ws-description" data-i18n-text="ux.workspace.devDesc">Dokümantasyonu, Python ve JavaScript SDK kaynaklarını, örnekleri ve açık kodu incele.</p>
+            <a class="qtr-ws-link" href="docs.html"><span data-i18n-text="ux.home.devCta">Geliştirici ve SDK</span><span class="qtr-ws-arrow" aria-hidden="true">↗</span></a>
+            <a class="qtr-ws-secondary" href="https://github.com/quantro11/quantro" target="_blank" rel="noopener" data-i18n-text="ux.workspace.github">GitHub kaynak kodu ↗</a>
+          </article>
+        </div>
+      </section>
       <section class="qobs-section" id="qtr-observatory" aria-label="Canlı Kuantum Rasathanesi">
         <div class="qobs-wrap">
           <div class="qobs-head">
@@ -332,7 +380,7 @@
               <h2 class="qobs-h2">Canlı kaynak ve yerel eğitim simülasyonu</h2>
               <p class="qobs-sub">Kaynak erişilebilir olduğunda baytlar alınır; yedek kullanılırsa türü ayrı gösterilir. Kısa örnek metrikleri kaynak entropisi garantisi değildir.</p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="quantro-lab.html" class="btn btn-p">13 Enstrümanlı Lab'a Geç →</a><a href="classroom.html" class="btn btn-g">Öğretmen &amp; Sınıf Paneli</a></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="quantro-lab.html" class="btn btn-p">13 Enstrümanlı Lab'a Geç →</a></div>
           </div>
           <div class="qobs-grid">
             <div class="qobs-panel">

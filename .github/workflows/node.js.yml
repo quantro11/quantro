@@ -86,7 +86,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: E2E smoke + CSP doğrulaması
-        run: npm run test:e2e
+        run: |
+          mkdir -p test-results
+          set -o pipefail
+          npm run test:e2e 2>&1 | tee test-results/e2e.log
       - name: Sayfa istekleri (kırık varlık / 404 denetimi)
         run: npm run test:requests
       - name: Arka plan görünürlüğü (beyaz ekran regresyonu)

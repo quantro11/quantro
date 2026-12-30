@@ -8,10 +8,10 @@
       "kapsam": "Doğrulanabilen kısım: Türkçe arayüz, MIT lisansı, 13 etkileşimli araç ve bu 13 aracın içinde 3 doğrudan astrofizik aracı (Evren Yaşı, Kara Delik Fizik, Kozmik Doppler).",
       "kanitlar": [
         {
-          "tur": "npm",
-          "etiket": "quantro-js @ npm — değiştirilemez yayın damgası",
-          "url": "https://www.npmjs.com/package/quantro-js",
-          "makineDogrulama": "npm-registry"
+          "tur": "kaynak",
+          "etiket": "SDK kaynak kodu; paket registry sahipliği ayrıca doğrulanmalı",
+          "url": "https://github.com/quantro11/quantro",
+          "makineDogrulama": "yok"
         },
         {
           "tur": "github",
@@ -60,18 +60,18 @@
     },
     {
       "id": "ilk-03",
-      "baslik": "İlk 8 dilli kuantum araç seti ve blog",
-      "kapsam": "Doğrulanabilen kısım: arayüz ve blog 8 dilde sunulur (TR/EN/FR/ES/IT/RU/KO/AR) ve her dilde tüm metinler çevrilidir (8/8 dil tam).",
+      "baslik": "Sekiz dilde kuantum laboratuvarı sözlükleri",
+      "kapsam": "Doğrulanabilen kısım: TR/EN/FR/ES/IT/RU/KO/AR laboratuvar sözlüklerinin ortak anahtarları ve boş olmayan değerleri. Tüm arayüzlerin ve blogun çeviri kapsamı ayrı inceleme gerektirir.",
       "kanitlar": [
         {
           "tur": "kaynak",
-          "etiket": "8 dil dosyası, her biri tam (çeviri boşluğu yok)",
+          "etiket": "8 laboratuvar sözlüğü, ortak anahtar ve boş değer kontrolü",
           "url": "https://github.com/quantro11/quantro/tree/main/lab",
           "makineDogrulama": "i18n-8"
         },
         {
           "tur": "kaynak",
-          "etiket": "Blog 8 dilli",
+          "etiket": "Blog sayfaları; çeviri kapsamı ayrıca doğrulanmalı",
           "url": "https://quantro-1.vercel.app/blog.html",
           "makineDogrulama": "yok"
         }
@@ -80,7 +80,7 @@
   ],
   "_uyari": "ÖNEMLİ: Buradaki kanıtlar iddiaların DAYANDIĞI OLGULARI doğrular (lisans, tarih, araç sayısı, canlı kaynak, dil kapsamı). 'İlk' ÖNCELİĞİNİ hiçbir kurum resmen tescil etmez ve bu dosya onu kanıtlamaz. Amaç: iddiayı denetlenebilir kılmak, sahte belge üretmek değil.",
   "kapsam_disi": [
-    "Doğrulanabilen: paketin MIT lisansı ve yayın tarihi, deponun oluşturma tarihi, 13 araç ve 3 astrofizik aracı, ANU'ya canlı bağlantı, 8 dilde tam çeviri, bağımsız arşiv kaydı.",
+    "Doğrulanabilen: deponun MIT lisansı ve oluşturma tarihi, 13 araç ve 3 astrofizik aracı, ANU'ya canlı bağlantı, 8 dilde sözlük anahtar kapsamı, bağımsız arşiv kaydı.",
     "DOĞRULANAMAYAN: 'Türkiye'de ilk' önceliğinin resmen tescili. Kimse 'daha önce kimse yapmadı' diye belge düzenlemez. Rakip bir erken tarihli kanıt getirirse bu iddia geçersiz sayılmalıdır.",
     "Bu dosya bilinçli olarak 'ilk' kelimesinin kendisini kanıtlamaz; yalnızca onun dayandığı olguları denetler."
   ]

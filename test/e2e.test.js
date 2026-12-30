@@ -85,8 +85,8 @@ test.before(async () => {
 });
 
 test.after(async () => {
-  await browser.close();
-  server.close();
+  if (browser) await browser.close();
+  if (server) await new Promise((resolve) => server.close(resolve));
 });
 
 async function open(pathname, context) {
@@ -98,7 +98,11 @@ async function open(pathname, context) {
       violations.push(m.text());
   });
   page.on("pageerror", (e) => pageErrors.push(String(e)));
-  await page.goto(base + pathname, { waitUntil: "domcontentloaded" });
+  const response = await page.goto(base + pathname, { waitUntil: "domcontentloaded" });
+  assert.ok(
+    response && response.ok(),
+    `${pathname} HTTP ${response ? response.status() : "no response"}`,
+  );
   return { page, violations, pageErrors, close: () => page.close() };
 }
 
@@ -354,6 +358,11 @@ test("flagship: Observatory, Benchmark, MOD-02 Composer ve Classroom akışı ç
 
   const res = await open("/arastirma.html", c);
   await res.page.waitForSelector("#qtr-research-bench");
+  await res.page.waitForFunction(
+    () => document.querySelectorAll("#qres-bench-body tr[data-benchmark-row]").length === 6,
+    null,
+    { timeout: 10000 },
+  );
   const benchRows = await res.page.locator("#qres-bench-body tr").count();
   assert.equal(benchRows, 6, `benchmark satır sayısı 6 olmalı, gelen: ${benchRows}`);
   const benchTxt = (await res.page.textContent("#qres-bench-body")) || "";
@@ -424,4 +433,32 @@ test("flagship: Observatory, Benchmark, MOD-02 Composer ve Classroom akışı ç
   await cls.close();
 
   await c.close();
+});
+
+test("workspace showcase: 320px, 390px and desktop cards are accessible and fit", async () => {
+  for (const width of [320, 390, 1440]) {
+    const c = await browser.newContext({ viewport: { width, height: 900 } });
+    const r = await open("/index.html", c);
+    const section = r.page.locator("#qtr-workspaces");
+    await section.waitFor({ state: "visible" });
+    const cards = await section.locator(".qtr-ws-card").count();
+    assert.equal(cards, 3);
+    for (const href of ["#bento-section", "ogretmen.html", "docs.html"]) {
+      const link = section.locator('a[href="' + href + '"]');
+      assert.equal(await link.count(), 1);
+      assert.ok(await link.isVisible(), href);
+    }
+    const bounds = await section.locator(".qtr-ws-card").evaluateAll((items) =>
+      items.map((el) => {
+        const box = el.getBoundingClientRect();
+        return { x: box.left, right: box.right, y: box.top };
+      }),
+    );
+    assert.ok(bounds.every((b) => b.x >= 0 && b.right <= width + 1));
+    if (width < 821) assert.ok(bounds[0].y < bounds[1].y && bounds[1].y < bounds[2].y);
+    else assert.ok(bounds.every((b) => Math.abs(b.y - bounds[0].y) < 2));
+    assert.equal(r.violations.length, 0, r.violations.join("|"));
+    await r.close();
+    await c.close();
+  }
 });

@@ -13,6 +13,7 @@
 
   const canvas = root.querySelector("#qres-bench-cv");
   const tbody = root.querySelector("#qres-bench-body");
+  const status = root.querySelector("#qres-bench-status");
   const runBtn = root.querySelector("#qres-run-btn");
   const csvBtn = root.querySelector("#qres-csv-btn");
   let lastRows = [];
@@ -83,6 +84,7 @@
         rows.push({
           label: c.label,
           n: c.n,
+          shots,
           dim,
           memBytes: dim * 16,
           buildMs: Number(tBuild.toFixed(3)),
@@ -111,15 +113,26 @@
         rows.push({
           label: c.label,
           n: c.n,
+          shots: cShots,
           dim: Math.pow(2, c.n),
           memBytes: (2 * c.n + 1) * c.n * 2, // Uint8 stabilizer + destabilizer tableau
           buildMs: Number(tBuild.toFixed(3)),
           sampleMs: Number(tSample.toFixed(3)),
-          tvd: Number((1 - valid / cShots).toFixed(4)),
+          tvd: Number(
+            (
+              0.5 *
+              (Math.abs((counts[zeros] || 0) / cShots - 0.5) +
+                Math.abs((counts[ones] || 0) / cShots - 0.5) +
+                1 -
+                valid / cShots)
+            ).toFixed(4),
+          ),
         });
         continue;
       }
-      const fallbackN = Math.min(c.n, 6);
+      // Do not display a small statevector as an unavailable 10/50-qubit backend.
+      if (c.backend !== "sv") continue;
+      const fallbackN = c.n;
       const t0 = performance.now();
       const qc = new window.Quantro.QuantumCircuit(fallbackN);
       if (c.build) c.build(qc);
@@ -142,6 +155,7 @@
       rows.push({
         label: c.label,
         n: fallbackN,
+        shots,
         dim,
         memBytes,
         buildMs: Number(tBuild.toFixed(3)),
@@ -217,26 +231,39 @@
     ctx.fillStyle = "#6ba3be";
     ctx.fillRect(pad.l + 145, 9, 10, 4);
     ctx.fillStyle = "#ece7dd";
-    ctx.fillText("1024 Atış Örnekleme (ms)", pad.l + 160, 14);
+    ctx.fillText("Örnekleme (ms)", pad.l + 160, 14);
   }
 
   function render() {
-    lastRows = runBenchmarkSuite();
+    if (tbody) tbody.setAttribute("aria-busy", "true");
+    if (status) status.textContent = "Ölçüm hazırlanıyor…";
+    try {
+      lastRows = runBenchmarkSuite();
+    } catch {
+      lastRows = [];
+    }
     if (tbody) {
       tbody.innerHTML = lastRows
         .map((r) => {
           const dimStr = r.n >= 20 ? r.dim.toExponential(2) : String(r.dim);
-          return `<tr>
+          return `<tr data-benchmark-row>
             <td>${r.label}</td>
             <td>2<sup>${r.n}</sup> = ${dimStr}</td>
             <td>${r.memBytes} B</td>
             <td>${r.buildMs.toFixed(3)} ms</td>
-            <td>${r.sampleMs.toFixed(3)} ms</td>
+            <td>${r.sampleMs.toFixed(3)} ms · ${r.shots} atış</td>
             <td>${r.tvd.toFixed(4)}</td>
           </tr>`;
         })
         .join("");
+      tbody.setAttribute("aria-busy", "false");
     }
+    if (status)
+      status.textContent =
+        lastRows.length === 6
+          ? "6 devre ölçüldü."
+          : `${lastRows.length}/6 devre ölçüldü; bazı motorlar kullanılamıyor veya ölçüm başarısız.`;
+    if (csvBtn) csvBtn.disabled = lastRows.length === 0;
     drawChart(lastRows);
   }
 
@@ -245,9 +272,11 @@
   if (csvBtn) {
     csvBtn.addEventListener("click", () => {
       if (!lastRows.length) return;
-      const lines = ["circuit,qubits,state_dim,mem_bytes,build_ms,sample_ms,tvd_1024"];
+      const lines = ["circuit,qubits,shots,state_dim,mem_bytes,build_ms,sample_ms,tvd"];
       lastRows.forEach((r) =>
-        lines.push(`${r.label},${r.n},${r.dim},${r.memBytes},${r.buildMs},${r.sampleMs},${r.tvd}`),
+        lines.push(
+          `${r.label},${r.n},${r.shots},${r.dim},${r.memBytes},${r.buildMs},${r.sampleMs},${r.tvd}`,
+        ),
       );
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);

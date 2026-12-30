@@ -1,5 +1,11 @@
 window.I18N = window.I18N || {};
 I18N["it"] = {
+  "ux.lab.desc":
+    "Esplora modelli quantistici e astrofisici nel browser. L’accesso alle fonti in diretta dipende dalla disponibilità.",
+  "ux.lab.heading": "13 strumenti di laboratorio",
+  "ux.lab.count": "Quantistica e astrofisica · istruzione e simulazione",
+  "ux.lab.locale":
+    "La copertura linguistica è parziale; alcune etichette tecniche potrebbero rimanere in un’altra lingua.",
   "nav.home": "← Home",
   "hero.ey": "Quantro Lab · Strumenti Interattivi · 13 Moduli",
   "hero.desc":

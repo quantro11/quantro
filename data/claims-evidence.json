@@ -1,10 +1,10 @@
 {
-  "uretim": "2026-12-30T12:57:45.329Z",
+  "uretim": "2026-12-30T15:19:42.522Z",
   "surum": 1,
   "ozet": {
     "iddia": 3,
-    "dogrulanan": 2,
-    "bilinmiyor": 1,
+    "dogrulanan": 0,
+    "bilinmiyor": 3,
     "yanlis": 0
   },
   "iddaialar": [
@@ -14,30 +14,21 @@
       "kapsam": "Doğrulanabilen kısım: Türkçe arayüz, MIT lisansı, 13 etkileşimli araç ve bu 13 aracın içinde 3 doğrudan astrofizik aracı (Evren Yaşı, Kara Delik Fizik, Kozmik Doppler).",
       "kanitlar": [
         {
-          "tur": "npm",
-          "etiket": "quantro-js @ npm — değiştirilemez yayın damgası",
-          "url": "https://www.npmjs.com/package/quantro-js",
-          "makineDogrulama": "npm-registry",
-          "durum": "dogrulandi",
-          "sonuc": {
-            "dogrulukDogru": true,
-            "deger": "quantro-js@1.0.0 · MIT · yayın: 2026-09-20T10:31:39.289Z",
-            "kanit": "2026-09-20T10:31:39.289Z tarihinde npm'de yayınlandı (değiştirilemez kayıt).",
-            "url": "https://www.npmjs.com/package/quantro-js"
-          }
+          "tur": "kaynak",
+          "etiket": "SDK kaynak kodu; paket registry sahipliği ayrıca doğrulanmalı",
+          "url": "https://github.com/quantro11/quantro",
+          "makineDogrulama": "yok",
+          "durum": "manuel",
+          "sonuc": null
         },
         {
           "tur": "github",
           "etiket": "Depo oluşturma tarihi + MIT lisansı",
           "url": "https://github.com/quantro11/quantro",
           "makineDogrulama": "github-repo",
-          "durum": "dogrulandi",
-          "sonuc": {
-            "dogrulukDogru": true,
-            "deger": "MIT · oluşturma: 2026-07-01T09:31:56Z",
-            "kanit": "Depo 2026-07-01T09:31:56Z tarihinde açıldı, lisans MIT.",
-            "url": "https://github.com/quantro11/quantro"
-          }
+          "durum": "bilinmiyor",
+          "sonuc": null,
+          "hata": "Yerel sürüm adayında ağ doğrulaması yapılmadı"
         },
         {
           "tur": "kaynak",
@@ -59,15 +50,15 @@
           "makineDogrulama": "wayback",
           "durum": "bilinmiyor",
           "sonuc": null,
-          "hata": "arsiv HTTP 429"
+          "hata": "Yerel sürüm adayında ağ doğrulaması yapılmadı"
         }
       ],
       "ozet": {
         "toplam": 4,
-        "dogrulanan": 3,
-        "bilinmiyor": 1,
+        "dogrulanan": 1,
+        "bilinmiyor": 2,
         "yanlis": 0,
-        "durum": "dogrulandi"
+        "durum": "bilinmiyor"
       }
     },
     {
@@ -82,7 +73,7 @@
           "makineDogrulama": "anu-live",
           "durum": "bilinmiyor",
           "sonuc": null,
-          "hata": "fetch failed"
+          "hata": "Yerel sürüm adayında ağ doğrulaması yapılmadı"
         },
         {
           "tur": "canli-api",
@@ -91,7 +82,7 @@
           "makineDogrulama": "anu-proxy",
           "durum": "bilinmiyor",
           "sonuc": null,
-          "hata": "HTTP 502"
+          "hata": "Yerel sürüm adayında ağ doğrulaması yapılmadı"
         },
         {
           "tur": "kaynak",
@@ -112,25 +103,75 @@
     },
     {
       "id": "ilk-03",
-      "baslik": "İlk 8 dilli kuantum araç seti ve blog",
-      "kapsam": "Doğrulanabilen kısım: arayüz ve blog 8 dilde sunulur (TR/EN/FR/ES/IT/RU/KO/AR) ve her dilde tüm metinler çevrilidir (8/8 dil tam).",
+      "baslik": "Sekiz dilde kuantum laboratuvarı sözlükleri",
+      "kapsam": "Doğrulanabilen kısım: TR/EN/FR/ES/IT/RU/KO/AR laboratuvar sözlüklerinin ortak anahtarları ve boş olmayan değerleri. Tüm arayüzlerin ve blogun çeviri kapsamı ayrı inceleme gerektirir.",
       "kanitlar": [
         {
           "tur": "kaynak",
-          "etiket": "8 dil dosyası, her biri tam (çeviri boşluğu yok)",
+          "etiket": "8 laboratuvar sözlüğü, ortak anahtar ve boş değer kontrolü",
           "url": "https://github.com/quantro11/quantro/tree/main/lab",
           "makineDogrulama": "i18n-8",
           "durum": "dogrulandi",
           "sonuc": {
             "dogrulukDogru": true,
-            "deger": "8/8 dil tam (205/205 anahtar)",
-            "kanit": "8 dilin tamamı da 205 anahtarın tamamına sahip; boş çeviri yok.",
-            "url": "https://github.com/quantro11/quantro/tree/main/lab"
+            "deger": "8/8 laboratuvar sözlüğü · 209 ortak anahtar",
+            "kanit": "Yalnızca kayıtlı sözlük anahtarları ve boş olmayan değerleri denetlendi; tüm sayfaların veya blogun çevirisi doğrulanmış değildir.",
+            "url": "https://github.com/quantro11/quantro/tree/main/lab",
+            "kapsam": [
+              {
+                "lang": "tr",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "en",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "fr",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "es",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "it",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "ru",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "ko",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              },
+              {
+                "lang": "ar",
+                "missing": [],
+                "extra": [],
+                "ok": true
+              }
+            ]
           }
         },
         {
           "tur": "kaynak",
-          "etiket": "Blog 8 dilli",
+          "etiket": "Blog sayfaları; çeviri kapsamı ayrıca doğrulanmalı",
           "url": "https://quantro-1.vercel.app/blog.html",
           "makineDogrulama": "yok",
           "durum": "manuel",
@@ -142,7 +183,7 @@
         "dogrulanan": 1,
         "bilinmiyor": 0,
         "yanlis": 0,
-        "durum": "dogrulandi"
+        "durum": "bilinmiyor"
       }
     }
   ]

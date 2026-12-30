@@ -11,6 +11,24 @@ const I18N = {
     "ux.home.teacherCta": "Öğretmen kaynakları",
     "ux.home.devCta": "Geliştirici ve SDK",
     "ux.home.modulesCta": "13 modülü keşfet",
+    "ux.workspace.kicker": "QUANTRO EKOSİSTEMİ",
+    "ux.workspace.title": "Kendi çalışma alanını seç.",
+    "ux.workspace.desc":
+      "Tek bir bilim platformu. Keşfetmek, öğretmek veya geliştirmek için üç ayrı yol.",
+    "ux.workspace.labTag": "DENEY VE SİMÜLASYON",
+    "ux.workspace.labTitle": "Bilimi keşfet",
+    "ux.workspace.labDesc":
+      "Kuantum ve astrofizik modellerini tarayıcında incele. 13 etkileşimli araç, tek laboratuvar.",
+    "ux.workspace.eduTag": "EĞİTİM VE ÖĞRETİM",
+    "ux.workspace.eduTitle": "Sınıfında bilim",
+    "ux.workspace.eduDesc":
+      "Ders kaynaklarını, eğitim araçlarını ve sınıf çalışma alanını tek noktadan keşfet.",
+    "ux.workspace.classroom": "Sınıf paneli →",
+    "ux.workspace.devTag": "AÇIK KAYNAK GELİŞTİRME",
+    "ux.workspace.devTitle": "Quantro ile geliştir",
+    "ux.workspace.devDesc":
+      "Dokümantasyonu, Python ve JavaScript SDK kaynaklarını, örnekleri ve açık kodu incele.",
+    "ux.workspace.github": "GitHub kaynak kodu ↗",
     "ux.nav.classroom": "Sınıf",
     "ux.nav.enterprise": "Kurumsal",
     "ux.nav.docs": "Dokümanlar",
@@ -263,6 +281,23 @@ const I18N = {
     "ux.home.teacherCta": "Teacher resources",
     "ux.home.devCta": "Developer and SDK",
     "ux.home.modulesCta": "Explore 13 modules",
+    "ux.workspace.kicker": "QUANTRO ECOSYSTEM",
+    "ux.workspace.title": "Choose your workspace.",
+    "ux.workspace.desc": "One science platform. Three ways to explore, teach or build.",
+    "ux.workspace.labTag": "EXPERIMENTS AND SIMULATION",
+    "ux.workspace.labTitle": "Explore science",
+    "ux.workspace.labDesc":
+      "Explore quantum and astrophysics models in your browser. 13 interactive tools, one laboratory.",
+    "ux.workspace.eduTag": "EDUCATION AND TEACHING",
+    "ux.workspace.eduTitle": "Science in your classroom",
+    "ux.workspace.eduDesc":
+      "Discover teaching resources, educational tools and the classroom workspace in one place.",
+    "ux.workspace.classroom": "Classroom panel →",
+    "ux.workspace.devTag": "OPEN SOURCE DEVELOPMENT",
+    "ux.workspace.devTitle": "Build with Quantro",
+    "ux.workspace.devDesc":
+      "Explore documentation, Python and JavaScript SDK source, examples and open code.",
+    "ux.workspace.github": "GitHub source code ↗",
     "ux.nav.classroom": "Classroom",
     "ux.nav.enterprise": "For organizations",
     "ux.nav.docs": "Documentation",
